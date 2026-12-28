@@ -37,7 +37,7 @@ CAUTELA = re.compile(r"reportedly|alleged\w*|suspected|claims?\b|claimed|\bsays?
 REAZ = re.compile(r"condemn|condann|denounc|denuncia\b|\breact|reazion|voices? concern|express\w* (?:solidarity|concern)|solidar|in piazza|cgil|sit.?in|calls? for|chied\w+|urges?|divid|disapprov|defends|difende|respond|rispond|commenta|comments on|did not participate|violat|viola\b|violazione|unlikely|precursor|goals and|testimon|witness|recounts|legal|diritto|protest|preoccupa|moderazione|warns?\b|\?$")
 PREVIS = re.compile(r"forecast|expected to|to hit|could (?:bring|become)|warn(?:s|ing) of|in arrivo|previst\w+|allerta meteo|alerta por|heading (?:for|toward)|approaches|s'avvicina|si avvicina")
 GEO = re.compile(r"nuclear|blockade|blocco navale|embargo|sever(?:s|ed)? (?:diplomatic )?ties|rompe le relazioni|recalls? (?:its |the )?ambassador|richiama l'ambasciatore|expels?|espelle|\bnato\b|airspace|spazio aereo|mobili[sz]ation|mobilitazione militare|troops|truppe|annex|ultimatum|martial law|legge marziale|\bcoup\b|colpo di stato|golpe\b|state of emergency|stato di emergenza|sanctions?\b|sanzioni|border clos|chiude il confine|security council|consiglio di sicurezza|treaty|trattato|warship|navi da guerra|military (?:build-?up|drills?|exercises?)")
-GRAVE = re.compile(r"strikes?\b|attack|attacc|ataque|attaque|explosion|esplosion|bomb|missil|gunm|shoot|sparator|tiroteo|clash|scontri|coup\b|golpe\b|colpo di stato|evacuat|evacua|state of emergency|stato di emergenza|crash|derail|deragli|capsiz|naufrag|collaps|croll|landslide|frana|flood|alluvion|inond|inund|raid|frapp")
+GRAVE = re.compile(r"strikes?\b|shelling|bombard|drones? hit|killed|\bdead\b|uccis|\bmorti\b|attack|attacc|ataque|attaque|explosion|esplosion|bomb|missil|gunm|shoot|sparator|tiroteo|clash|scontri|coup\b|golpe\b|colpo di stato|evacuat|evacua|state of emergency|stato di emergenza|crash|derail|deragli|capsiz|naufrag|collaps|croll|landslide|frana|flood|alluvion|inond|inund|raid|frapp")
 
 NUM = {w: n for n, ws in {2:'two due dos deux dois',3:'three tre tres trois',4:'four quattro cuatro quatre quatro',5:'five cinque cinco cinq',6:'six sei seis',7:'seven sette siete sept sete',8:'eight otto ocho huit oito',9:'nine nove nueve neuf',10:'ten dieci diez dix dez',11:'eleven undici once onze',12:'twelve dodici doce douze doze',13:'thirteen tredici trece treize treze',14:'fourteen quattordici catorce quatorze',15:'fifteen quindici quince quinze',20:'twenty venti veinte vingt vinte'}.items() for w in ws.split()}
 N = r"(\d{1,3}(?:[.,]\d{3})+|\d{1,5}|"+'|'.join(sorted(NUM, key=len, reverse=True))+r")"
@@ -52,7 +52,7 @@ def vittime(t):
         g = m.group(1) or m.group(2)
         if re.search(FERITI, m.group(0)): continue
         n = NUM.get(g) or int(re.sub(r'[.,]', '', g))
-        if n < 100000 and not (1900 < n < 2100): out.append(n)
+        if n < 20000 and not (1900 < n < 2100): out.append(n)
     if out: return max(out)
     return 1 if re.search(r"\bone (?:dead|killed|person (?:dead|killed))|kills? (?:one|a |an )|\bun morto\b|\bun muerto\b|\bun mort\b|\buccis[oa]\b|shot dead|(?:stabbed|beaten) to death|shoots? .{0,30}\bdead\b|erschossen|getotet", t) else 0
 
@@ -290,7 +290,7 @@ STRATEG = re.compile(r"evacuat|evacua|state of emergency|stato di emergenza|esta
 ORGANIZZ = re.compile(r"cartel|gang (?:war|violence)|mass shooting|hostage|ostagg|politician|politico ucciso|journalist|giornalist|activist|attivist|ambassador|mayor|sindaco ucciso|minister|candidate|mosque|moschea|synagogue|sinagoga|church (?:attack|shooting)|temple|school shooting|police officers? (?:killed|shot)|jailbreak|prison (?:riot|break)")
 def rilevante(e):
     c = e['c']
-    if c == 'sisma': return e['s'] >= 2
+    if c == 'sisma': return e['s'] >= 2 if e.get('uff') else e['m'] >= 1 or e['nf'] >= 3
     if e.get('uff'): return True
     if e['m'] >= 5 or e.get('tanti') or e['nf'] >= 4: return True
     if c == 'crimine': return bool(e.get('org')) and (e['nf'] >= 2 or e['m'] >= 1) or e['m'] >= 3
@@ -368,6 +368,7 @@ def simile(e, a):
     if luogo and a['c'] == 'conflitto' and len(a.get('kk', [])) == 2 and set(a['kk']) == set(e.get('kk', [])) and abs((a['w']-leggi_iso(e['agg'])).total_seconds()) < 64800: return .55
     return r if (com >= 4 and r >= .5) or (com >= 3 and r >= .6) else 0
 
+MALATTIE = {'middle east respiratory syndrome': 'MERS', 'nipah': 'virus Nipah', 'ebola': 'Ebola', 'yellow fever': 'febbre gialla', 'arboviral': 'malattie da zanzare (chikungunya, dengue, Zika)', 'cholera': 'colera', 'measles': 'morbillo', 'marburg virus': 'virus Marburg', 'mpox clade ia': 'mpox, variante Ia'}
 def ufficiali(salute):
     out = []
     def prova(nome, f):
@@ -412,9 +413,9 @@ def ufficiali(salute):
         r = []
         for x in json.loads(prendi('https://www.who.int/api/news/diseaseoutbreaknews?$orderby=PublicationDate%20desc&$top=12', 40))['value']:
             w = leggi_iso(x['PublicationDate']); t = (x.get('OverrideTitle') or x['Title']).strip()
-            if ORA-w > D.timedelta(days=30): continue
+            if ORA-w > D.timedelta(days=30) or re.search(r'intelligence|activities|annual', t, re.I): continue
             po = posizione(re.sub(r'[-–,]\s*', ' in ', t)); mal = re.split(r'\s*[-–,]\s*(?=[A-Z][a-z]+(?: |$))', t)[0]
-            e = base('oms-'+x['UrlName'], 'salute', 3, po[2] if po else 0, po[3] if po else 0, po[0] if po else None, po[1] if po else 'Più Paesi', iso(w), 'OMS: '+mal, 'Bollettino ufficiale dell\'Organizzazione mondiale della sanità sui focolai di malattia.', 'OMS', 'https://www.who.int/emergencies/disease-outbreak-news/item/'+x['UrlName'], on=True, pos=po[4] if po else 'assente')
+            e = base('oms-'+x['UrlName'], 'salute', 3, po[2] if po else 0, po[3] if po else 0, po[0] if po else None, po[1] if po else 'Più Paesi', iso(w), 'OMS: '+MALATTIE.get(re.sub(r'\s+virus infection| disease.*| - .*|\s*\(.*', '', mal).strip().lower(), mal), 'Bollettino ufficiale dell\'Organizzazione mondiale della sanità sui focolai di malattia.', 'OMS', 'https://www.who.int/emergencies/disease-outbreak-news/item/'+x['UrlName'], on=True, pos=po[4] if po else 'assente')
             if not po: e['lat'] = e['lon'] = None; e['p'] = 'Più Paesi'
             # tiene solo il bollettino piu' recente per malattia e Paese
             if not any(y['t'] == e['t'] and y['iso'] == e['iso'] for y in r): r.append(e)
@@ -434,7 +435,7 @@ def precedente():
         sys.exit('Sito precedente non leggibile: mi fermo per non perdere lo storico.')
     return json.loads(Path(f).read_text()) if f and Path(f).exists() else {'events': []}
 
-VER = 6   # cambiare il numero fa ripartire l'archivio delle notizie
+VER = 7   # cambiare il numero fa ripartire l'archivio delle notizie
 def main():
     vecchio = precedente(); ev = [e for e in vecchio['events'] if not e.get('uff')] if vecchio.get('ver') == VER else []; prec = {e['id']: e for e in vecchio['events'] if e.get('uff')}
     salute, art = [], []
