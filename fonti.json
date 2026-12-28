@@ -127,7 +127,9 @@
 ["Times of India", "en", "https://timesofindia.indiatimes.com/rssfeeds/-2128839596.cms", ["Delhi", "IN", 28.652, 77.231, "zona"]],
 ["Times of India", "en", "https://timesofindia.indiatimes.com/rssfeeds/-2128833038.cms", ["Bengaluru", "IN", 12.972, 77.594, "zona"]],
 ["RTHK", "en", "https://rthk9.rthk.hk/rthk/news/rss/e_expressnews_elocal.xml", ["Hong Kong", "HK", 22.278, 114.175, "zona"]],
-["Channel News Asia", "en", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416", ["Singapore", "SG", 1.29, 103.85, "zona"]]
+["Channel News Asia", "en", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416", ["Singapore", "SG", 1.29, 103.85, "zona"]],
+["ANSA", "it", "https://www.ansa.it/sito/notizie/cronaca/cronaca_rss.xml", ["Italia", "IT", 42.8, 12.6, "paese"]],
+["ANSA", "it", "https://www.ansa.it/sito/notizie/politica/politica_rss.xml", ["Italia", "IT", 42.8, 12.6, "paese"]]
 ],
 "gdelt_citta":[
 ["en", "(homicide OR shooting OR stabbing OR robbery OR kidnapping) (Lagos OR Nairobi OR Johannesburg OR \"Cape Town\" OR Durban) sourcelang:english"],

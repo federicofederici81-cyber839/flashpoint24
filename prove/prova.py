@@ -26,6 +26,7 @@ assert len([e for e in b if e['iso']=='EC'])==1
 assert '21' in c['t'] and any('Posizione precisata' in h['x'] for h in c['h'])
 assert len([e for e in b if e['iso']=='CU'])==1
 feed('ANSAit',[("Camerun, 21 morti nella calca allo stadio di Yaoundé prima del concerto",1),("Attacco russo a Zaporizhzhia, tre morti",1)])
+feed('TrevisoTodayTreviso',[("Scossa di terremoto nell'Alta: 2.8 la magnitudo, epicentro a Grantorto",3),("Incendio in una casa a Treviso, due intossicati",2)])
 feed('ANSALombardia',[("Rissa in corso Como a Milano, un ragazzo di 22 anni è grave in ospedale",4),("Rapina in una farmacia, due arrestati",3)])
 feed('Times of IndiaMumbai',[("Two men stabbed near Andheri station",3),("Suspect arrested after robbery at jewellery shop",2)])
 feed('ABC7 New YorkNew York',[("Man robbed at gunpoint in Brooklyn subway station",3),("Brooklyn subway station robbery: man robbed at gunpoint by two teens",2)])
@@ -45,4 +46,5 @@ u=[e for e in d if e['iso']=='UA'];assert len(u)==2,u
 assert next(e for e in d if e['id']=='us1')['iso']=='GR'
 for e in d: print(e['s'],e['c'],e['p'] or 'senza posizione',e['l'],e['v'],e['nf'],'|',e['t'])
 L={e['t']:e['loc'] for e in d};assert L['Rapina in una farmacia, due arrestati'] and L['Terremoto M 5,3'] and not L['Terremoto M 6,6'] and not c[0]['loc']
+I={e['t']:(e['ita'],e['loc'],e['s']) for e in d if e['iso']=='IT'};assert I["Scossa di terremoto nell'Alta: 2.8 la magnitudo, epicentro a Grantorto"]==(True,True,1) and not I['Incendio in una casa a Treviso, due intossicati'][0]
 print('TUTTO A POSTO')

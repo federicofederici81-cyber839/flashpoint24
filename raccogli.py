@@ -280,6 +280,9 @@ def categoria(t):
 def gravita(e):
     if e.get('uff'): return e['s']
     if e['c'] == 'conflitto' and not e.get('att') and not e['m'] and not e.get('tanti') and e['nf'] < 3: return 1
+    if e['c'] == 'sisma' and not e['m']:
+        g = re.search(r"\b(?:m ?)?([2-9])[.,](\d)\b", piano(e['o'] or e['t'])); M = float('.'.join(g.groups())) if g else 0
+        return 3 if M >= 6.5 else 2 if M >= 5 else 1
     if e['c'] == 'crimine': return 4 if e['m'] >= 10 or e.get('tanti') else 3 if e['m'] >= 3 or e['nf'] >= 5 else 2 if e['m'] >= 1 else 1
     if e['m'] >= 10 or e.get('tanti') or (e['c'] == 'conflitto' and e['nf'] >= 6 and e.get('att')): return 4
     if e['m'] >= 1 or (e.get('att') and e['c'] != 'politica'): return 3
@@ -288,6 +291,16 @@ def gravita(e):
 # ---------- rilevanza: sulla mappa generale solo cio' che conta oltre il luogo in cui accade ----------
 STRATEG = re.compile(r"evacuat|evacua|state of emergency|stato di emergenza|estado de emergencia|nuclear|chemical|chimic|refinery|raffineria|pipeline|gasdotto|oleodotto|power (?:plant|grid)|centrale elettric|blackout|airport|aeroporto|passenger (?:plane|jet)|airliner|aereo di linea|dam (?:collapse|burst)|diga\b|undersea cable|cavo sottomarino|tsunami|displaced|sfollat|desplazad|state of disaster")
 ORGANIZZ = re.compile(r"cartel|gang (?:war|violence)|mass shooting|hostage|ostagg|politician|politico ucciso|journalist|giornalist|activist|attivist|ambassador|mayor|sindaco ucciso|minister|candidate|mosque|moschea|synagogue|sinagoga|church (?:attack|shooting)|temple|school shooting|police officers? (?:killed|shot)|jailbreak|prison (?:riot|break)")
+def locale(a):
+    z = a.get('z'); return bool(z) and not (isinstance(z, tuple) and z[4] == 'paese')
+MINUTO = re.compile(r"incidente (?:stradale|mortale|sul lavoro)|parapendio|in una casa|abitazione|capannone|falegnameria|laboratorio|auto in fiamme|luminarie|scontro (?:tra|fra) (?:auto|due)|investit[oa]|motoscafo|escursionist")
+def italia(e):
+    """Cosa mostrare nella sezione Italia: fatti di interesse nazionale, non la cronaca minuta."""
+    if e['iso'] != 'IT' or e['c'] == 'crimine': return False
+    if e['c'] in ('incidente', 'meteo') and not e.get('uff'):
+        if e['m'] >= 3 or e['nf'] >= 4 or e.get('str'): return True
+        return not MINUTO.search(piano(e['o'] or e['t'])) and (e['c'] == 'meteo' or e['nf'] >= 2)
+    return True
 def rilevante(e):
     c = e['c']
     if c == 'sisma': return e['s'] >= 2 if e.get('uff') else e['m'] >= 1 or e['nf'] >= 3
@@ -314,7 +327,7 @@ def unisci(e, a, nuovo=False):
     e['src'] = (e['src']+[{'n': nome, 'u': a['u'], 'w': iso(a['w']), 't': a.get('ot', a['t'])[:180]}])[-14:]
     p = piano(a['t'])
     e['agg'] = max(e['agg'], iso(a['w'])); e['w'] = min(e['w'], iso(a['w']))
-    e['naz'] = e.get('naz') or not a.get('z'); e['str'] = e.get('str') or bool(STRATEG.search(p)); e['org'] = e.get('org') or bool(ORGANIZZ.search(p)); e['geo'] = e.get('geo') or bool(GEO.search(p))
+    e['naz'] = e.get('naz') or not locale(a); e['str'] = e.get('str') or bool(STRATEG.search(p)); e['org'] = e.get('org') or bool(ORGANIZZ.search(p)); e['geo'] = e.get('geo') or bool(GEO.search(p))
     e['att'] = e.get('att') or (bool(GRAVE.search(p)) and not REAZ.search(p)); e['k'] = sorted(set(e['k'])|a['k'])[:40]; e['tanti'] = e.get('tanti') or bool(TANTI.search(p))
     cnt = e.setdefault('kn', {})
     for x in a.get('kk', []): cnt[x] = cnt.get(x, 0)+1
@@ -452,7 +465,7 @@ def main():
     for a in art:
         if a['u'] in visti or not D.timedelta(minutes=-20) < ORA-a['w'] < D.timedelta(hours=48): continue
         visti.add(a['u']); a['c'] = categoria(a['t'])
-        if not a['c'] or (a.get('z') and a['c'] in ('conflitto', 'politica', 'salute')): continue   # le testate locali valgono solo per la cronaca della loro citta'
+        if not a['c'] or (locale(a) and a['c'] in ('conflitto', 'politica', 'salute')): continue   # le testate locali valgono solo per la cronaca della loro citta'
         a['w'] = min(a['w'], ORA); a['m'] = vittime(piano(a['t'])); a['t'] = re.sub(r'^(?:POL|FW|BPOL)[\w-]*:\s*(?:\d{4,6}[-\d./ ]*)?', '', a['t']); a['pos'] = posizione(a['t']); z = a.get('z')
         if z and (not a['pos'] or (a['pos'][4] == 'paese' and a['pos'][0] == z[1])): a['pos'] = (z[1], z[0], z[2], z[3], z[4])   # il titolo non dice dove: vale la zona seguita dalla testata
         a['nt'] = segno_titolo(a['t']); a['kk'] = nominati(a['t']); nuovi.append(a)
@@ -501,7 +514,7 @@ def main():
     for g in [e for e in uff if e['id'].startswith('gdacs-EQ')]:
         u = next((e for e in uff if e['src'][0]['n'] == 'USGS' and abs(e['lat']-g['lat']) < .7 and abs(e['lon']-g['lon']) < .7 and abs((leggi_iso(e['w'])-leggi_iso(g['w'])).total_seconds()) < 600), None)
         if u: u['s'] = max(u['s'], g['s']); u['src'] += g['src']; u['d'] += ' '+g['d']; u['nf'] = 2; uff.remove(g)
-    for e in uff+ev: e['loc'] = not rilevante(e)
+    for e in uff+ev: e['loc'] = not rilevante(e); e['ita'] = italia(e)
     out = {'ver': VER, 'at': iso(ORA), 'fonti': sorted(salute), 'attesa': sum(1 for e in ev if e.get('nasc')), 'citta': pol, 'events': uff+ev}
     f = QUI/'sito/eventi.json'; tmp = f.with_suffix('.tmp'); tmp.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':'))); tmp.replace(f)
     print(f"{ok}/{len(salute)} fonti, {len(art)} articoli, {len(nuovi)} pertinenti, {creati} eventi nuovi, {agg} aggiornamenti, {len(out['events'])} in archivio")
