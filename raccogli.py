@@ -40,7 +40,7 @@ NUOVE = [
 _c = dict(CAT); _c['politica'] = _c['politica'].replace(r"|protest\w*|manifestation\w*|manifestaz\w+|riots?\b|rivolt\w+|emeutes?", '').replace('|curfew|coprifuoco', '').replace('|ambassador|ambasciatore|', r"|recalls? .{0,20}ambassador|summons? .{0,20}ambassador|convoca .{0,20}ambasciatore|richiama .{0,20}ambasciatore|")
 _c.update(dict(NUOVE)); CAT = [(k, _c[k]) for k in ('salute', 'sisma', 'conflitto', 'disordini', 'trasporti', 'infrastrutture', 'meteo', 'umanitaria', 'crimine', 'incidente', 'politica')]
 CAT = [(k, re.compile(r'(?<!\w)(?:'+v+')')) for k, v in CAT]
-CAT = [(k, re.compile(r.pattern[:-1]+r'|uomini armati|hombres armados|hommes armes|homens armados)') if k == 'conflitto' else r) for k, r in CAT]
+CAT = [(k, re.compile(r.pattern[:-1]+r'|(?:deadly|armed|militant|jihadist|rebel) attacks?|uomini armati|hombres armados|hommes armes|homens armados)') if k == 'conflitto' else r) for k, r in CAT]
 CATR = dict(CAT)
 GUERRA = re.compile(r"missil|drone|air ?strike|air ?raid|shelling|bombard|\bbomb|gunmen|jihad|troops|houthi|hezbollah|hamas|uomini armati|(?:russian|israeli|ukrainian|iranian|saudi|us|u\.s\.) (?:strike|attack|raid)|attacc\w+ (?:russ|israel|usa|american|saudit)")
 SUBT = [('aereo', re.compile(r"plane|aircraft|airliner|\bjet\b|helicopter|elicotter|aereo|avion|aviao|flight|\bvol[oi]\b|airport|aeroporto|helicopt")), ('navale', re.compile(r"ship|vessel|ferry|boat|nave\b|traghetto|barc|bateau|navi|naufrag|capsiz|dinghy|submarine")), ('ferroviario', re.compile(r"train|rail|treno|tren\b|trem\b|tram|metro\b|deragli|descarril|ferroviari")), ('stradale', re.compile(r"\bbus\b|autobus|pullman|autocar"))]
@@ -67,6 +67,8 @@ def vittime(t):
         n = NUM.get(g) or int(re.sub(r'[.,]', '', g))
         if n < 20000 and not (1900 < n < 2100): out.append(n)
     if out: return max(out)
+    a = re.search(r"kills? all (\d{1,3})\b", t)
+    if a: return int(a.group(1))
     return 1 if re.search(r"\bone (?:dead|killed|person (?:dead|killed))|kills? (?:one|a |an )|\bun morto\b|\bun muerto\b|\bun mort\b|\buccis[oa]\b|shot dead|(?:stabbed|beaten) to death|shoots? .{0,30}\bdead\b|erschossen|getotet", t) else 0
 
 # ---------- posizione ----------
@@ -326,6 +328,7 @@ def italia(e):
         return not MINUTO.search(piano(e['o'] or e['t'])) and (e['c'] == 'meteo' or e['nf'] >= 2)
     return True
 COMMENTO = re.compile(r"\u2014|\u2013 |milestone|homegrown|capabilit|deliver(?:y|ies)|delayed|protocol|inspection|no talks|nessun colloquio|negoci|negotiat|nei due mandati|\bafter (?:the |us |u\.s\.|american|trump)|\bapres (?:les |le )|dopo (?:gli |l')attacc|\bbefore\b|\bprima (?:o|dell)|tensions?:|condemn|condann|condamn|denounc|\bdice\b.{0,30}deve|must\b|should\b|could\b|would\b|might\b|potrebbe|rotation|says? (?:he|she|it|they)|: \"|replay|raduni|rassemblements|joy|reactions?|reazioni|return to white house|efforts|sforzi|efforts humanitaires")
+CONTORNO = re.compile(r"\?|\d+ ?%|soars?\b|task force|suspects?\b|goes into effect|case highlights|train for|job|sells?\b|customers|clienti|encourage|latest hit|\bnews:|opportunit|mothers|madri\b|scramble")
 MASSA = re.compile(r"thousands|migliaia|miles de|milliers|milhares|million|milion|\d{2,3}[.,]000|violen|riot|tear gas|lacrimogen|curfew|coprifuoco|clash|scontr|arrest|state of emergency|general strike|sciopero generale|crackdown|\bkilled\b|\bdead\b")
 STRUTT = re.compile(r"building|bridge|factory|plant\b|tower|mall\b|hospital|school|hotel|stadium|highway|palazzo|edificio|ponte\b|fabbrica|stampede|crush|calca")
 def rilevante(e):
@@ -333,7 +336,8 @@ def rilevante(e):
     if e.get('uff'): return e['s'] >= 2 if c == 'sisma' else True
     if e['m'] >= 5 or e.get('tanti') or e['nf'] >= 5: return True
     if e['nf'] < 3 and not e['m'] and COMMENTO.search(T): return False   # commento o reazione, non un fatto
-    if c == 'disordini': return bool(e.get('naz')) and (e['nf'] >= 2 or e['m'] >= 1 or bool(MASSA.search(T)))
+    if e['nf'] < 2 and not e['m'] and CONTORNO.search(T): return False
+    if c == 'disordini': return bool(e.get('naz')) and (e['pos'] != 'assente' or e['nf'] >= 2) and (e['nf'] >= 2 or e['m'] >= 1 or bool(MASSA.search(T)))
     if c == 'trasporti': return bool(e.get('naz')) and (e['m'] >= 3 or e['nf'] >= 2 or bool(re.search(r"airliner|passenger|hijack|ferry|cargo|tanker|missing|suspend|cancel|sospend|cancellat|airport|aeroporto|train|treno|migrant", T)))
     if c == 'infrastrutture': return e['nf'] >= 3 or bool(MASSA.search(T)) or (bool(e.get('naz')) and bool(re.search(r"cyber|hack|ransom|cable|cavo|pipeline|gasdotto|refinery|raffineria|nuclear|national|nazionale|grid|internet", T)))
     if c == 'umanitaria': return bool(e.get('naz')) and (e['nf'] >= 2 or e['m'] >= 1 or bool(re.search(r"famine|carestia|hambruna|starv|flee|fug|thousands|migliaia|million|milion|\d{2,3}[.,]000|catastroph|suspend|sospend", T)))
@@ -383,6 +387,7 @@ def unisci(e, a, nuovo=False):
     # sceglie il titolo piu' informativo: fatto grave, italiano originale, non un commento
     q = 1+2*bool(GRAVE.search(p))+1.5*(a['l'] == 'it')+(not reaz)*2+(a['m'] > 0)*1.5+bool(a['pos'])-1.5*bool(re.search(r"[\"“«?]|^[^:]{3,18}, '", a['t']))-(len(a['t']) > 130)
     q -= 2*bool(re.match(r"(?:prima|dopo|before|after|ahead|come|how|why|perche|cosa|what|i testimoni|when|quando|chi|who|replay|live|watch|tensioni?|the|da|dal|dall)\b", p))
+    q -= 2*bool(COMMENTO.search(p))
     if a.get('t'):
         # tra i titoli candidati vince quello che usa le parole piu' ricorrenti nella vicenda, cioe' il fatto centrale
         fr = e.setdefault('fr', {}); ks = sorted(a['k'])[:14]
@@ -485,7 +490,7 @@ def precedente():
         sys.exit('Sito precedente non leggibile: mi fermo per non perdere lo storico.')
     return json.loads(Path(f).read_text()) if f and Path(f).exists() else {'events': []}
 
-VER = 8   # cambiare il numero fa ripartire l'archivio delle notizie
+VER = 9   # cambiare il numero fa ripartire l'archivio delle notizie
 def main():
     vecchio = precedente(); ev = [e for e in vecchio['events'] if not e.get('uff')] if vecchio.get('ver') == VER else []; prec = {e['id']: e for e in vecchio['events'] if e.get('uff')}
     salute, art = [], []
