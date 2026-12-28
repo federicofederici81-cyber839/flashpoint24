@@ -24,7 +24,7 @@ CAT = [
  ('meteo', r"flood\w*|alluvion\w*|inondazion\w*|inundacion\w*|inondations?|enchente\w*|landslides?|mudslides?|fran[ae]\b|deslizamiento\w*|deslave|glissement de terrain|deslizamento\w*|hurricane|uragano|huracan|ouragan|cyclone?s?\b|ciclone?s?\b|typhoon|tifone?\b|typhon|tornado\w*|wildfires?|bushfires?|incendi (?:boschivi|forestali)|incendios? forestal\w*|heat ?wave|ondata di (?:caldo|calore)|ola de calor|canicule|blizzard|nor'?easter|(?:big|winter|powerful|severe|major|tropical|coastal) storm|bufera|tempest[ae]|tormenta|tempete|drought|siccita|sequia|secheresse|volcan\w*|vulcan\w*|eruption|eruzione|avalanche|valanga"),
  ('incidente', r"explosion|esplosion\w*|explosao|\bblast\b|plane crash|jet crash|air crash|helicopter crash|crash (?:kills?|leaves)|incidente (?:aereo|ferroviario|stradale)|disastro aereo|accidente (?:aereo|de avion)|train (?:crash|collision|derail\w*)|derail\w*|deraglia\w*|descarril\w*|deraill\w*|stampede|crowd crush|calca\b|ressa\b|estampida|bousculade|capsiz\w*|shipwreck|naufrag\w*|sink(?:s|ing)\b|building collapse|bridge collapse|collapses?\b|crollo|crolla\b|derrumbe|factory fire|(?:hotel|hospital|nightclub|market|apartment|school) fire|fire (?:kills?|at|in|engulfs)|incendio\b|incendie\b|mine (?:collapse|accident|blast)|gas leak|bus (?:crash|plunge\w*)|chemical (?:spill|leak)|blackout\b|power outage"),
  ('crimine', r"murder\w*|homicid\w*|omicid\w*|femminicid\w*|feminicid\w*|meurtre\w*|assassin[aeio]\w*|manslaughter|stab(?:bed|bing|s)\b|accoltell\w+|coltellat\w+|apunal\w+|esfaque\w+|poignard\w+|coups? de couteau|messer\w*|(?:mass |deadly |fatal )?shooting\b|shot (?:dead|and|in|at)|gunman|gunfire|sparatoria|tiroteo|balacera|tiroteio|fusillade|erschossen|geschossen|schusse|robber\w*|robbed|rapin\w+|asalto\w*|atraco\w*|assalto\w*|braquage|raub\w*|ausgeraubt|burglar\w*|furt[oi]\b|einbruch\w*|kidnap\w*|abduct\w*|rapiment\w*|sequestro di persona|secuestr\w+|sequestro\b|enleve\w*|carjack\w*|arson\w*|incendio doloso|brandstiftung|rape[ds]?\b|stupr\w+|violenza sessuale|violacion|estupro|vergewaltig\w+|sexual assault|gang (?:war|violence|attack|member)\w*|cartel\w*|narco\w*|mafia|camorra|'ndrangheta|sicari\w*|drug bust|trafficking|spaccio|maxi sequestro|aggression[ei]\b|aggredit\w+|\brissa\b|assaulted|hate crime|rissa|homophob beleidigt|festgenommen|manhunt|caccia all'uomo|baby gang"),
- ('politica', r"\bcoup\b|colpo di stato|golpe\b|coup d'etat|protest\w*|manifestation\w*|manifestaz\w+|riots?\b|rivolt\w+|emeutes?|state of emergency|stato di emergenza|estado de (?:emergencia|excepcion)|martial law|legge marziale|curfew|coprifuoco|elections?\b|elezion\w+|elecciones|presidenzial\w+|referendum|impeach\w*|resigns?\b|si dimette|dimission\w+|renuncia\b|demission\w*|ousted|deposto|sanctions?|sanzioni|airspace|spazio aereo|expels?|espelle|ambassador|ambasciatore|parliament dissolved|snap election|assassinat\w+"),
+ ('politica', r"\bcoup\b|colpo di stato|golpe\b|coup d'etat|protest\w*|manifestation\w*|manifestaz\w+|riots?\b|rivolt\w+|emeutes?|state of emergency|stato di emergenza|estado de (?:emergencia|excepcion)|martial law|legge marziale|curfew|coprifuoco|elections?\b|elezion\w+|elecciones|presidenzial\w+|referendum|impeach\w*|resigns?\b|si dimette|dimission\w+|renuncia\b|demission\w*|ousted|deposto|sanctions?|sanzioni|airspace|spazio aereo|expels?|espelle|ambassador|ambasciatore|nuclear (?:deal|talks|test|site|weapon)\w*|blockade|blocco navale|embargo|diplomatic (?:ties|row|crisis)|crisi diplomatica|security council|consiglio di sicurezza|\bnato\b|warships?|navi da guerra|military (?:build-?up|drills?)|mobili[sz]ation|annex\w*|border clos\w+|parliament dissolved|snap election|assassinat\w+"),
 ]
 PIU = {
  'conflitto': r"|tankers?\b.{0,25}(?:ablaze|fire|attack|seiz)|petrolier\w+.{0,25}(?:fiamme|attacc|sequestr)|(?:hezbollah|hamas|houthi|isis|shabaab|boko haram|\brsf\b)\w*.{0,60}(?:kill|ucci|strike|attack|attac|raid)|(?:kill|ucci|strike|attack|attac|raid)\w*.{0,60}(?:hezbollah|hamas|houthi|isis|shabaab|boko haram|\brsf\b)|aggressor state|stato aggressore|violence (?:forces|displaces|erupts)|plane violation",
@@ -32,10 +32,11 @@ PIU = {
  'politica': r"|election victory|elett[oa] (?:\w+ )?president\w+|wins? (?:\w+ )?(?:presiden\w+|vote)"}
 CAT = [(k, v+PIU.get(k, '')) for k, v in CAT]
 CAT = [(k, re.compile(r'(?<!\w)(?:'+v+')')) for k, v in CAT]
-SCARTA = re.compile(r"funeral\w*|begrab|landslide (?:win|victory|defeat|vote)|tornado ecr|analysts?\b|analysis|analisi\b|expert (?:says|suggests)|l'espert|cosa sappiamo|ce que l'on sait|what we know|lo que sabemos|insight:|appears? in court|cassazione|giudizio immediato|resta in carcere|death penalty|pena di morte|condamnation a mort|executes?\b|in memoria|memorial\b|plaque\b|viewing to be|clothing brand|\bun libro\b|en un libro|lawsuit|excursionistas|how .{5,60} in 20\d\d|storia dei|histor(?:y|ic) of|elecciones .{0,30}20(?:2[7-9]|3\d)|elections? (?:in )?20(?:2[7-9]|3\d)|20(?:2[7-9]|3\d) (?:presidential|elections?)|cat trap|festeggia|celebrat|heart attack|infarto|panic attack|football|soccer|calcio\b|serie a\b|premier league|champions league|world cup|\bnba\b|\bnfl\b|cricket|tennis|box office|film\b|movie|\btrailer\b|album|recipe|ricett|horoscope|oroscopo|\bquiz\b|podcast|\bopinion\b|editorial\b|review:|obituary|anniversar|years? (?:ago|after|since)|anni (?:fa|dopo)|hace \d+ anos|il y a \d+ ans|on this day|explainer|explained|what to know|photos of the|in pictures|\bstock|shares\b|price war|trade war|guerra commerciale|star wars|culture war|war on christmas|simulat|drill\b|exercise\b|esercitazion|video game|crossword|life sentence|sentenced|condannat|on trial|a processo|documentary|documentario|deals? of|^watch:|^video:|as it happened|newsletter|notiziario|news bulletin|daily brief|morning brief|world cup")
+SCARTA = re.compile(r"funeral\w*|begrab|landslide (?:win|victory|defeat|vote)|tornado ecr|analysts?\b|analysis|analisi\b|expert (?:says|suggests)|l'espert|cosa sappiamo|ce que l'on sait|what we know|lo que sabemos|insight:|appears? in court|cassazione|giudizio immediato|resta in carcere|death penalty|pena di morte|condamnation a mort|executes?\b|in memoria|memorial\b|plaque\b|viewing to be|clothing brand|\bun libro\b|en un libro|lawsuit|excursionistas|how .{5,60} in 20\d\d|storia dei|histor(?:y|ic) of|elecciones .{0,30}20(?:2[7-9]|3\d)|elections? (?:in )?20(?:2[7-9]|3\d)|20(?:2[7-9]|3\d) (?:presidential|elections?)|cat trap|festeggia|celebrat|heart attack|infarto|panic attack|football|soccer|calcio\b|serie a\b|premier league|champions league|world cup|\bnba\b|\bnfl\b|cricket|tennis|box office|film\b|movie|\btrailer\b|album|recipe|ricett|horoscope|oroscopo|\bquiz\b|podcast|\bopinion\b|editorial\b|review:|obituary|anniversar|years? (?:ago|after|since)|anni (?:fa|dopo)|hace \d+ anos|il y a \d+ ans|on this day|explainer|explained|what to know|photos of the|in pictures|\bstock|shares\b|price war|trade war|guerra commerciale|star wars|culture war|war on christmas|simulat|fire drill|video game|crossword|life sentence|sentenced|condannat|on trial|a processo|documentary|documentario|deals? of|^watch:|^video:|as it happened|newsletter|notiziario|news bulletin|daily brief|morning brief|world cup")
 CAUTELA = re.compile(r"reportedly|alleged\w*|suspected|claims?\b|claimed|\bsays?\b.{0,30}(?:shot down|destroyed|struck)|unconfirmed|rumou?r|presunt\w+|sospett\w+|sarebbe\w*|avrebbe\w*|secondo quanto|rivendic\w+|supuest\w+|presume\w*|aurai\w*|suposto\w*|\bmay have\b|feared")
 REAZ = re.compile(r"condemn|condann|denounc|denuncia\b|\breact|reazion|voices? concern|express\w* (?:solidarity|concern)|solidar|in piazza|cgil|sit.?in|calls? for|chied\w+|urges?|divid|disapprov|defends|difende|respond|rispond|commenta|comments on|did not participate|violat|viola\b|violazione|unlikely|precursor|goals and|testimon|witness|recounts|legal|diritto|protest|preoccupa|moderazione|warns?\b|\?$")
 PREVIS = re.compile(r"forecast|expected to|to hit|could (?:bring|become)|warn(?:s|ing) of|in arrivo|previst\w+|allerta meteo|alerta por|heading (?:for|toward)|approaches|s'avvicina|si avvicina")
+GEO = re.compile(r"nuclear|blockade|blocco navale|embargo|sever(?:s|ed)? (?:diplomatic )?ties|rompe le relazioni|recalls? (?:its |the )?ambassador|richiama l'ambasciatore|expels?|espelle|\bnato\b|airspace|spazio aereo|mobili[sz]ation|mobilitazione militare|troops|truppe|annex|ultimatum|martial law|legge marziale|\bcoup\b|colpo di stato|golpe\b|state of emergency|stato di emergenza|sanctions?\b|sanzioni|border clos|chiude il confine|security council|consiglio di sicurezza|treaty|trattato|warship|navi da guerra|military (?:build-?up|drills?|exercises?)")
 GRAVE = re.compile(r"strikes?\b|attack|attacc|ataque|attaque|explosion|esplosion|bomb|missil|gunm|shoot|sparator|tiroteo|clash|scontri|coup\b|golpe\b|colpo di stato|evacuat|evacua|state of emergency|stato di emergenza|crash|derail|deragli|capsiz|naufrag|collaps|croll|landslide|frana|flood|alluvion|inond|inund|raid|frapp")
 
 NUM = {w: n for n, ws in {2:'two due dos deux dois',3:'three tre tres trois',4:'four quattro cuatro quatre quatro',5:'five cinque cinco cinq',6:'six sei seis',7:'seven sette siete sept sete',8:'eight otto ocho huit oito',9:'nine nove nueve neuf',10:'ten dieci diez dix dez',11:'eleven undici once onze',12:'twelve dodici doce douze doze',13:'thirteen tredici trece treize treze',14:'fourteen quattordici catorce quatorze',15:'fifteen quindici quince quinze',20:'twenty venti veinte vingt vinte'}.items() for w in ws.split()}
@@ -282,8 +283,21 @@ def gravita(e):
     if e['c'] == 'crimine': return 4 if e['m'] >= 10 or e.get('tanti') else 3 if e['m'] >= 3 or e['nf'] >= 5 else 2 if e['m'] >= 1 else 1
     if e['m'] >= 10 or e.get('tanti') or (e['c'] == 'conflitto' and e['nf'] >= 6 and e.get('att')): return 4
     if e['m'] >= 1 or (e.get('att') and e['c'] != 'politica'): return 3
-    if e['c'] in ('politica',) and not e.get('att'): return 2 if e['nf'] >= 4 else 1
+    if e['c'] in ('politica',) and not e.get('att'): return 3 if e.get('geo') and e['nf'] >= 6 else 2 if e['nf'] >= 4 or (e.get('geo') and e['nf'] >= 2) else 1
     return 2
+# ---------- rilevanza: sulla mappa generale solo cio' che conta oltre il luogo in cui accade ----------
+STRATEG = re.compile(r"evacuat|evacua|state of emergency|stato di emergenza|estado de emergencia|nuclear|chemical|chimic|refinery|raffineria|pipeline|gasdotto|oleodotto|power (?:plant|grid)|centrale elettric|blackout|airport|aeroporto|passenger (?:plane|jet)|airliner|aereo di linea|dam (?:collapse|burst)|diga\b|undersea cable|cavo sottomarino|tsunami|displaced|sfollat|desplazad|state of disaster")
+ORGANIZZ = re.compile(r"cartel|gang (?:war|violence)|mass shooting|hostage|ostagg|politician|politico ucciso|journalist|giornalist|activist|attivist|ambassador|mayor|sindaco ucciso|minister|candidate|mosque|moschea|synagogue|sinagoga|church (?:attack|shooting)|temple|school shooting|police officers? (?:killed|shot)|jailbreak|prison (?:riot|break)")
+def rilevante(e):
+    c = e['c']
+    if c == 'sisma': return e['s'] >= 2
+    if e.get('uff'): return True
+    if e['m'] >= 5 or e.get('tanti') or e['nf'] >= 4: return True
+    if c == 'crimine': return bool(e.get('org')) and (e['nf'] >= 2 or e['m'] >= 1) or e['m'] >= 3
+    if c in ('incidente', 'meteo'): return bool(e.get('naz')) and (e['m'] >= 3 or e['nf'] >= 3 or bool(e.get('str')))
+    if c == 'politica': return e['nf'] >= 2 or bool(e.get('geo'))
+    if c == 'conflitto': return e['nf'] >= 2 or bool(e.get('att')) or e['m'] > 0
+    return True
 def verifica(e):
     if e.get('uff'): return
     n = e['nf']
@@ -300,6 +314,7 @@ def unisci(e, a, nuovo=False):
     e['src'] = (e['src']+[{'n': nome, 'u': a['u'], 'w': iso(a['w']), 't': a.get('ot', a['t'])[:180]}])[-14:]
     p = piano(a['t'])
     e['agg'] = max(e['agg'], iso(a['w'])); e['w'] = min(e['w'], iso(a['w']))
+    e['naz'] = e.get('naz') or not a.get('z'); e['str'] = e.get('str') or bool(STRATEG.search(p)); e['org'] = e.get('org') or bool(ORGANIZZ.search(p)); e['geo'] = e.get('geo') or bool(GEO.search(p))
     e['att'] = e.get('att') or (bool(GRAVE.search(p)) and not REAZ.search(p)); e['k'] = sorted(set(e['k'])|a['k'])[:40]; e['tanti'] = e.get('tanti') or bool(TANTI.search(p))
     cnt = e.setdefault('kn', {})
     for x in a.get('kk', []): cnt[x] = cnt.get(x, 0)+1
@@ -419,7 +434,7 @@ def precedente():
         sys.exit('Sito precedente non leggibile: mi fermo per non perdere lo storico.')
     return json.loads(Path(f).read_text()) if f and Path(f).exists() else {'events': []}
 
-VER = 5   # cambiare il numero fa ripartire l'archivio delle notizie
+VER = 6   # cambiare il numero fa ripartire l'archivio delle notizie
 def main():
     vecchio = precedente(); ev = [e for e in vecchio['events'] if not e.get('uff')] if vecchio.get('ver') == VER else []; prec = {e['id']: e for e in vecchio['events'] if e.get('uff')}
     salute, art = [], []
@@ -436,7 +451,7 @@ def main():
     for a in art:
         if a['u'] in visti or not D.timedelta(minutes=-20) < ORA-a['w'] < D.timedelta(hours=48): continue
         visti.add(a['u']); a['c'] = categoria(a['t'])
-        if not a['c']: continue
+        if not a['c'] or (a.get('z') and a['c'] in ('conflitto', 'politica', 'salute')): continue   # le testate locali valgono solo per la cronaca della loro citta'
         a['w'] = min(a['w'], ORA); a['m'] = vittime(piano(a['t'])); a['t'] = re.sub(r'^(?:POL|FW|BPOL)[\w-]*:\s*(?:\d{4,6}[-\d./ ]*)?', '', a['t']); a['pos'] = posizione(a['t']); z = a.get('z')
         if z and (not a['pos'] or (a['pos'][4] == 'paese' and a['pos'][0] == z[1])): a['pos'] = (z[1], z[0], z[2], z[3], z[4])   # il titolo non dice dove: vale la zona seguita dalla testata
         a['nt'] = segno_titolo(a['t']); a['kk'] = nominati(a['t']); nuovi.append(a)
@@ -463,7 +478,7 @@ def main():
         while j < len(ev):
             a = ev[j]; q = dict(c=a['c'], w=leggi_iso(a['w']), k=set(a['k']), m=a['m'], kk=a.get('kk', []), pos=None if a['pos'] == 'assente' else (a['iso'], a['l'], a['lat'], a['lon'], a['pos']))
             if simile(ev[i], q) > .5:
-                for s in a['src']: unisci(ev[i], dict(ot=s.get('t', ''), nt=segno_titolo(s.get('t', '')), kk=[], it=a['t'] if a['tr'] else None, t=a['o'] or a['t'], n=s['n'], u=s['u'], w=leggi_iso(s['w']), l='xx' if a['tr'] else a['lt'], k=set(a['k']), m=a['m'], pos=q['pos']))
+                for s in a['src']: unisci(ev[i], dict(ot=s.get('t', ''), nt=segno_titolo(s.get('t', '')), kk=[], it=a['t'] if a['tr'] else None, t=a['o'] or a['t'], n=s['n'], u=s['u'], w=leggi_iso(s['w']), l='xx' if a['tr'] else a['lt'], k=set(a['k']), m=a['m'], pos=q['pos'], z=not a.get('naz')))
                 ev.pop(j)
             else: j += 1
         i += 1
@@ -485,6 +500,7 @@ def main():
     for g in [e for e in uff if e['id'].startswith('gdacs-EQ')]:
         u = next((e for e in uff if e['src'][0]['n'] == 'USGS' and abs(e['lat']-g['lat']) < .7 and abs(e['lon']-g['lon']) < .7 and abs((leggi_iso(e['w'])-leggi_iso(g['w'])).total_seconds()) < 600), None)
         if u: u['s'] = max(u['s'], g['s']); u['src'] += g['src']; u['d'] += ' '+g['d']; u['nf'] = 2; uff.remove(g)
+    for e in uff+ev: e['loc'] = not rilevante(e)
     out = {'ver': VER, 'at': iso(ORA), 'fonti': sorted(salute), 'attesa': sum(1 for e in ev if e.get('nasc')), 'citta': pol, 'events': uff+ev}
     f = QUI/'sito/eventi.json'; tmp = f.with_suffix('.tmp'); tmp.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':'))); tmp.replace(f)
     print(f"{ok}/{len(salute)} fonti, {len(art)} articoli, {len(nuovi)} pertinenti, {creati} eventi nuovi, {agg} aggiornamenti, {len(out['events'])} in archivio")

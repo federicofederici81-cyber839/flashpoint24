@@ -44,4 +44,5 @@ c=[e for e in d if e['iso']=='CM'];assert len(c)==1 and c[0]['lt']=='it' and c[0
 u=[e for e in d if e['iso']=='UA'];assert len(u)==2,u
 assert next(e for e in d if e['id']=='us1')['iso']=='GR'
 for e in d: print(e['s'],e['c'],e['p'] or 'senza posizione',e['l'],e['v'],e['nf'],'|',e['t'])
+L={e['t']:e['loc'] for e in d};assert L['Rapina in una farmacia, due arrestati'] and L['Terremoto M 5,3'] and not L['Terremoto M 6,6'] and not c[0]['loc']
 print('TUTTO A POSTO')
