@@ -2,7 +2,7 @@
 import hashlib,json,os,subprocess,sys,tempfile,datetime as D
 from pathlib import Path
 from xml.sax.saxutils import escape
-Q=Path(__file__).parent.parent;F={n+l:u for n,l,u in json.loads((Q/'fonti.json').read_text())['rss']};T=Path(tempfile.mkdtemp());now=D.datetime.now(D.timezone.utc)
+Q=Path(__file__).parent.parent;F={n+l:u for n,l,u in json.loads((Q/'fonti.json').read_text())['rss']}|{n+z[0]:u for n,l,u,z in json.loads((Q/'fonti.json').read_text())['locali']};T=Path(tempfile.mkdtemp());now=D.datetime.now(D.timezone.utc)
 def feed(k,xs):
     u=F[k];i=''.join(f"<item><title>{escape(t)}</title><link>https://{k.replace(' ','').lower()}.example/{hashlib.md5(t.encode()).hexdigest()}</link><pubDate>{(now-D.timedelta(hours=h)).strftime('%a, %d %b %Y %H:%M:%S +0000')}</pubDate></item>" for t,h in xs)
     (T/hashlib.md5(u.encode()).hexdigest()).write_text('<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>'+i+'</channel></rss>')
@@ -26,7 +26,19 @@ assert len([e for e in b if e['iso']=='EC'])==1
 assert '21' in c['t'] and any('Posizione precisata' in h['x'] for h in c['h'])
 assert len([e for e in b if e['iso']=='CU'])==1
 feed('ANSAit',[("Camerun, 21 morti nella calca allo stadio di Yaoundé prima del concerto",1),("Attacco russo a Zaporizhzhia, tre morti",1)])
-d=giro();c=[e for e in d if e['iso']=='CM'];assert len(c)==1 and c[0]['lt']=='it' and c[0]['nf']==4 and c[0]['v']=='ampiamente riportato',c
+feed('ANSALombardia',[("Rissa in corso Como a Milano, un ragazzo di 22 anni è grave in ospedale",4),("Rapina in una farmacia, due arrestati",3)])
+feed('Polizia di BerlinoBerlino',[("Mit Messer und Reizstoff verletzt",3)])
+feed('ABC7 ChicagoChicago',[("Man shot dead outside store on South Side",2),("Bears win again",1)])
+C=json.loads((Q/'fonti.json').read_text())['polizia'][0]
+import urllib.parse
+sys.path.insert(0,str(Q))
+d=giro()
+z={e['t']:(e['c'],e['l'],e['pos'],e['s'],e['gc']) for e in d if e['c']=='crimine'};print(z)
+assert z["Rapina in una farmacia, due arrestati"][:3]==('crimine','Lombardia','regione')
+assert z["Rissa in corso Como a Milano, un ragazzo di 22 anni è grave in ospedale"][1]=='Milano'
+assert z["Mit Messer und Reizstoff verletzt"]==('crimine','Berlino','zona',1,True)
+assert z["Man shot dead outside store on South Side"][1]=='Chicago'
+c=[e for e in d if e['iso']=='CM'];assert len(c)==1 and c[0]['lt']=='it' and c[0]['nf']==4 and c[0]['v']=='ampiamente riportato',c
 u=[e for e in d if e['iso']=='UA'];assert len(u)==2,u
 assert next(e for e in d if e['id']=='us1')['iso']=='GR'
 for e in d: print(e['s'],e['c'],e['p'] or 'senza posizione',e['l'],e['v'],e['nf'],'|',e['t'])
