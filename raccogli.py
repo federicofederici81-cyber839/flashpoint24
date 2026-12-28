@@ -31,8 +31,21 @@ PIU = {
  'incidente': r"|blasts\b|stampedes|concert crush|stadium crush",
  'politica': r"|election victory|elett[oa] (?:\w+ )?president\w+|wins? (?:\w+ )?(?:presiden\w+|vote)"}
 CAT = [(k, v+PIU.get(k, '')) for k, v in CAT]
+NUOVE = [
+ ('disordini', r"protest\w*|demonstrat(?:ion|or)s?\w*|manifestan\w+|manifestation\w*|manifestaz\w+|manifestacion\w*|riot(?:s|ers|ing)?\b|rivolt[ae]\b|sommoss\w+|disordini|disturbios|emeutes?|unrest|looting|saccheggi\w*|general strike|sciopero generale|huelga general|greve generale|tear gas|lacrimogen\w+|curfew|coprifuoco|toque de queda|crackdown|mass (?:rally|march)|rally against|marcia contro|corteo|clashes .{0,40}(?:rally|police|protest)|scontri .{0,40}(?:polizia|corteo|piazza)"),
+ ('trasporti', r"(?:plane|aircraft|airliner|jet|airplane|avion\w*|aereo|aviao)\b.{0,40}(?:crash\w*|collid\w*|collision|missing|vanish\w*|hijack\w*|emergency landing|overrun|skid\w*|precipit\w*|schiant\w*|dispers\w*|dirottat\w*|cai\b|estrell\w*|s'ecrase)|(?:plane|jet|air|aircraft|helicopter|chopper) (?:crash|collision)\w*|(?:helicopter|elicottero|helicoptero|helicoptere)\b.{0,40}(?:crash\w*|precipit\w*|schiant\w*|cad\w+|missing|estrell\w*|s'ecrase)|(?:incidente|disastro|accidente|catastrophe|acidente) (?:aereo|aereo|aerien\w*|ferroviari\w*|navale|maritimo|marittimo|de avion|de tren)|emergency landing|atterraggio d'emergenza|flights? .{0,20}(?:cancel\w*|suspend\w*|divert\w*|ground\w*)|voli (?:cancellati|sospesi)|(?:suspends?|cancels?|sospende) .{0,15}(?:flights|voli)|airport .{0,25}(?:clos\w+|shut\w*|evacuat\w*)|(?:ship|vessel|ferry|boat|dinghy|cargo|trawler|submarine|nave|traghetto|barca|barcone|barco|bateau|navire|navio|lancha)\b.{0,40}(?:sinks?|sank|sunk|sinking|capsiz\w*|collid\w*|collision|aground|missing|on fire|affond\w*|naufrag\w*|ribalt\w*|incagli\w*|volc\w+|hundi\w*|chavir\w*)|(?:incendio|fire) (?:su|on|aboard|a bordo).{0,15}(?:nave|ship|ferry|vessel|traghetto)|shipwreck|naufrag\w*|capsiz\w*|(?:train|rail|tram|metro|treno|tren|trem)\b.{0,40}(?:crash\w*|collid\w*|collision|derail\w*|deragli\w*|scontr\w*|descarril\w*|choque)|derail\w*|deraglia\w*|descarril\w*|deraill\w*|bus (?:crash|plunge\w*|accident)|(?:autobus|pullman|autocar)\b.{0,30}(?:precipit\w*|ribalt\w*|scarpata|vuelc\w*|accident\w*)"),
+ ('infrastrutture', r"cyber ?attack\w*|attacc\w+ (?:hacker|informatic\w+)|ciberataque\w*|cyberattaque\w*|ransomware|hack(?:ed|ers) .{0,30}(?:bank|ministry|government|hospital|airport|grid)|data breach\w*|internet (?:shutdown|blackout|outage)|blackout\b|power (?:outage|cut|grid (?:fail|collaps))\w*|(?:lose|loses|lost|without) power|senza (?:corrente|elettricita)|apagon\w*|panne (?:d'electricite|geante)|undersea cable\w*|cavo sottomarino|cavi sottomarini|pipeline (?:leak|explosion|rupture)|gasdotto|oleodotto|refinery (?:fire|blast|explosion)|raffineria|nuclear (?:plant|reactor) .{0,25}(?:shut\w*|leak|incident|fire)|dam (?:collapse|burst|breach)\w*|gps jamming|water supply .{0,15}cut"),
+ ('umanitaria', r"famine|carestia|hambruna|starvation|malnutrition|malnutrizione|refugees?\b|rifugiat\w*|profugh\w*|refugiad\w*|refugie\w*|displac(?:ed|ement)|sfollat\w*|desplazad\w*|deplaces|humanitarian (?:crisis|catastrophe|disaster|aid)|crisi umanitaria|crisis humanitaria|aid (?:convoy|workers?)|food (?:crisis|insecurity)|migrants?\b .{0,30}(?:dead|die|drown|rescued|missing)|migranti"),
+]
+_c = dict(CAT); _c['politica'] = _c['politica'].replace(r"|protest\w*|manifestation\w*|manifestaz\w+|riots?\b|rivolt\w+|emeutes?", '').replace('|curfew|coprifuoco', '').replace('|ambassador|ambasciatore|', r"|recalls? .{0,20}ambassador|summons? .{0,20}ambassador|convoca .{0,20}ambasciatore|richiama .{0,20}ambasciatore|")
+_c.update(dict(NUOVE)); CAT = [(k, _c[k]) for k in ('salute', 'sisma', 'conflitto', 'disordini', 'trasporti', 'infrastrutture', 'meteo', 'umanitaria', 'crimine', 'incidente', 'politica')]
 CAT = [(k, re.compile(r'(?<!\w)(?:'+v+')')) for k, v in CAT]
-SCARTA = re.compile(r"funeral\w*|begrab|landslide (?:win|victory|defeat|vote)|tornado ecr|analysts?\b|analysis|analisi\b|expert (?:says|suggests)|l'espert|cosa sappiamo|ce que l'on sait|what we know|lo que sabemos|insight:|appears? in court|cassazione|giudizio immediato|resta in carcere|death penalty|pena di morte|condamnation a mort|executes?\b|in memoria|memorial\b|plaque\b|viewing to be|clothing brand|\bun libro\b|en un libro|lawsuit|excursionistas|how .{5,60} in 20\d\d|storia dei|histor(?:y|ic) of|elecciones .{0,30}20(?:2[7-9]|3\d)|elections? (?:in )?20(?:2[7-9]|3\d)|20(?:2[7-9]|3\d) (?:presidential|elections?)|cat trap|festeggia|celebrat|heart attack|infarto|panic attack|football|soccer|calcio\b|serie a\b|premier league|champions league|world cup|\bnba\b|\bnfl\b|cricket|tennis|box office|film\b|movie|\btrailer\b|album|recipe|ricett|horoscope|oroscopo|\bquiz\b|podcast|\bopinion\b|editorial\b|review:|obituary|anniversar|years? (?:ago|after|since)|anni (?:fa|dopo)|hace \d+ anos|il y a \d+ ans|on this day|explainer|explained|what to know|photos of the|in pictures|\bstock|shares\b|price war|trade war|guerra commerciale|star wars|culture war|war on christmas|simulat|fire drill|video game|crossword|life sentence|sentenced|condannat|on trial|a processo|documentary|documentario|deals? of|^watch:|^video:|as it happened|newsletter|notiziario|news bulletin|daily brief|morning brief|world cup")
+CAT = [(k, re.compile(r.pattern[:-1]+r'|uomini armati|hombres armados|hommes armes|homens armados)') if k == 'conflitto' else r) for k, r in CAT]
+CATR = dict(CAT)
+GUERRA = re.compile(r"missil|drone|air ?strike|air ?raid|shelling|bombard|\bbomb|gunmen|jihad|troops|houthi|hezbollah|hamas|uomini armati|(?:russian|israeli|ukrainian|iranian|saudi|us|u\.s\.) (?:strike|attack|raid)|attacc\w+ (?:russ|israel|usa|american|saudit)")
+SUBT = [('aereo', re.compile(r"plane|aircraft|airliner|\bjet\b|helicopter|elicotter|aereo|avion|aviao|flight|\bvol[oi]\b|airport|aeroporto|helicopt")), ('navale', re.compile(r"ship|vessel|ferry|boat|nave\b|traghetto|barc|bateau|navi|naufrag|capsiz|dinghy|submarine")), ('ferroviario', re.compile(r"train|rail|treno|tren\b|trem\b|tram|metro\b|deragli|descarril|ferroviari")), ('stradale', re.compile(r"\bbus\b|autobus|pullman|autocar"))]
+def sottotipo(p): return next((n for n, r in SUBT if r.search(p)), '')
+SCARTA = re.compile(r"tennis|art heist|politics watch|to retain status|trade (?:exceeds|volume)|what .{3,40} means|here's (?:what|why)|\\bpreparedness\\b|early preparation|survivors? (?:say|recall|describe)|one year (?:on|after)|un anno (?:dopo|fa)|un ano (?:despues|de)|the year in|year in review|in numbers|look back|rescues family|si prepara a|prepares? to counter|pre-position|to hold .{0,12}meeting|ex ostaggio|former hostage|funeral\w*|begrab|landslide (?:win|victory|defeat|vote)|tornado ecr|analysts?\b|analysis|analisi\b|expert (?:says|suggests)|l'espert|cosa sappiamo|ce que l'on sait|what we know|lo que sabemos|insight:|appears? in court|cassazione|giudizio immediato|resta in carcere|death penalty|pena di morte|condamnation a mort|executes?\b|in memoria|memorial\b|plaque\b|viewing to be|clothing brand|\bun libro\b|en un libro|lawsuit|excursionistas|how .{5,60} in 20\d\d|storia dei|histor(?:y|ic) of|elecciones .{0,30}20(?:2[7-9]|3\d)|elections? (?:in )?20(?:2[7-9]|3\d)|20(?:2[7-9]|3\d) (?:presidential|elections?)|cat trap|festeggia|celebrat|heart attack|infarto|panic attack|football|soccer|calcio\b|serie a\b|premier league|champions league|world cup|\bnba\b|\bnfl\b|cricket|tennis|box office|film\b|movie|\btrailer\b|album|recipe|ricett|horoscope|oroscopo|\bquiz\b|podcast|\bopinion\b|editorial\b|review:|obituary|anniversar|years? (?:ago|after|since)|anni (?:fa|dopo)|hace \d+ anos|il y a \d+ ans|on this day|explainer|explained|what to know|photos of the|in pictures|\bstock|shares\b|price war|trade war|guerra commerciale|star wars|culture war|war on christmas|simulat|fire drill|video game|crossword|life sentence|sentenced|condannat|on trial|a processo|documentary|documentario|deals? of|^watch:|^video:|as it happened|newsletter|notiziario|news bulletin|daily brief|morning brief|world cup")
 CAUTELA = re.compile(r"reportedly|alleged\w*|suspected|claims?\b|claimed|\bsays?\b.{0,30}(?:shot down|destroyed|struck)|unconfirmed|rumou?r|presunt\w+|sospett\w+|sarebbe\w*|avrebbe\w*|secondo quanto|rivendic\w+|supuest\w+|presume\w*|aurai\w*|suposto\w*|\bmay have\b|feared")
 REAZ = re.compile(r"condemn|condann|denounc|denuncia\b|\breact|reazion|voices? concern|express\w* (?:solidarity|concern)|solidar|in piazza|cgil|sit.?in|calls? for|chied\w+|urges?|divid|disapprov|defends|difende|respond|rispond|commenta|comments on|did not participate|violat|viola\b|violazione|unlikely|precursor|goals and|testimon|witness|recounts|legal|diritto|protest|preoccupa|moderazione|warns?\b|\?$")
 PREVIS = re.compile(r"forecast|expected to|to hit|could (?:bring|become)|warn(?:s|ing) of|in arrivo|previst\w+|allerta meteo|alerta por|heading (?:for|toward)|approaches|s'avvicina|si avvicina")
@@ -84,6 +97,8 @@ ATTORI = [(k, re.compile(r)) for k, r in ATTORI]
 PORTAVOCE = {'Moscow','Mosca','Washington','Tehran','Teheran','Beijing','Pechino','Kyiv','Kiev','Brussels','London','Paris','Berlin','Ankara','Riyadh','Jerusalem','Rome','Roma','Seoul','Tokyo','New Delhi','Islamabad','Khartoum','Caracas'}
 PREP = r"(?:\bin|\bat|\bnear|\bon|\bagainst|\bof|\bfrom|\bacross|\bover|\boutside|\bto|\ba|\bad|\bsu|\bsull[ao']|\bsui|\bnel|\bnell[ao']|\bnei|\bcontro|\bvicino a|\bdi|\bd|\ben|\bcerca de|\bcontra|\bde|\bdu|\bau|\bem|\bno|\bna|\bdans|\bpres de|\bsur|\bhits?|\brocks?|\bstrikes?|\bbatters?|\bslams?|\bcolpisce|\binvades?)['’\s]+(?:\w+(?:ern|al|'s)?\s+){0,2}$"
 SOLOATT = re.compile(r"(?:russian|israeli|ukrainian|american|iranian|saudi|turkish) (?:\w+ )?(?:attacks?|strikes?|drones?|missiles?|raids?|shelling|bomb\w+)|(?:attacc\w+|raid|dron[ei]|missil\w+|bombardament\w+|frappes|ataques?) (?:russ|israel|ucrain|american|iranian|saudit|statunitens|usa)")
+RUSSO = re.compile(r"russian (?:\w+ )?(?:attack|strike|drone|missile|shelling|raid)|(?:attacc\w+|raid|dron[ei]|missil\w+) russ|frappes? russes?")
+PERSONA = re.compile(r"(?:french|american|british|german|italian|russian|chinese|indian|spanish|israeli|iranian) (?:rapper|singer|actor|tourist|citizen|national|man\b|woman|president|minister|pm\b|star|journalist|climber|student)|(?:rapper|cantante|turist\w|cittadin\w) (?:frances|american|ingles|britannic|tedesc|italian|russ)")
 def posizione(t):
     """(codice paese, luogo, lat, lon, precisione) oppure None quando il titolo non basta."""
     t = t.replace('’', "'"); punti = {}
@@ -111,7 +126,7 @@ def posizione(t):
         prep = bool(re.search(PREP, t[:p].lower()))
         for c in cs:
             q = punti.get(c[1], 0)
-            if not q and (c[4] < 400000 and not c[5]): continue
+            if not q and (c[4] < 400000 and not c[5]) and not (prep and c[1] in ('UA', 'PS', 'LB', 'SY', 'SD', 'YE') and len(s) >= 6 and re.search(r"russia|israel|houthi|\brsf\b", t, re.I)): continue
             if s in PORTAVOCE and not prep: continue
             prep = prep or p == 0
             v = q*2+(6 if prep else 0)+min(c[4], 5e6)/5e6+c[5]
@@ -120,7 +135,8 @@ def posizione(t):
         c = best[1]; top = max(punti.values(), default=0)
         if best[2] or punti.get(c[1], 0) >= top or top < 3:
             return c[1], NOMEIT.get(c[0], c[0]), c[2], c[3], 'regione' if c[5] == 2 else 'citta'
-    if punti and max(punti.values()) <= 1 and SOLOATT.search(piano(t)): return None   # "attacco russo" dice chi, non dove
+    if punti and max(punti.values()) <= 1 and (SOLOATT.search(piano(t)) or PERSONA.search(piano(t))): return None
+    if 'RU' in punti and 'UA' in punti and RUSSO.search(piano(t)) and not best: return 'UA', PAESI['UA']['n'], PAESI['UA']['lat'], PAESI['UA']['lon'], 'paese'   # "attacco russo" dice chi, non dove
     if punti:
         o = sorted(punti.items(), key=lambda x: -x[1])
         if len(o) > 1 and o[0][1] == o[1][1] and o[0][1] < 5: 
@@ -273,8 +289,11 @@ def categoria(t):
     p = piano(t)
     if SCARTA.search(p): return None
     ks = [k for k, r in CAT if r.search(p)]
-    if ks and ks[0] == 'conflitto' and not CAT[2][1].search(DEBOLI.sub(' ', p)): ks = [k for k in ks if k != 'conflitto']   # "guerra" da sola non e' un evento
+    if ks and ks[0] == 'conflitto' and not CATR['conflitto'].search(DEBOLI.sub(' ', p)): ks = [k for k in ks if k != 'conflitto']   # "guerra" da sola non e' un evento
     if not ks: return None
+    if 'disordini' in ks and (not GUERRA.search(p) or re.search(r"(?:protest|rall(?:y|ies)|march|manifest|corteo|piazza)\w* .{0,12}(?:against|contro|contra|contre|over)", p)): return 'disordini'
+    if ks[0] == 'conflitto' and 'trasporti' in ks and not GUERRA.search(p): return 'trasporti'
+    if ks[0] == 'infrastrutture' and 'meteo' in ks and not re.search(r'power|blackout|corrente|cyber', p): return 'meteo'
     if 'conflitto' in ks and ks[0] == 'salute' and not re.search('case|cas[io]|outbreak|epidemi', p): return 'conflitto'
     return ks[0]
 def gravita(e):
@@ -284,6 +303,11 @@ def gravita(e):
         g = re.search(r"\b(?:m ?)?([2-9])[.,](\d)\b", piano(e['o'] or e['t'])); M = float('.'.join(g.groups())) if g else 0
         return 3 if M >= 6.5 else 2 if M >= 5 else 1
     if e['c'] == 'crimine': return 4 if e['m'] >= 10 or e.get('tanti') else 3 if e['m'] >= 3 or e['nf'] >= 5 else 2 if e['m'] >= 1 else 1
+    if e['c'] in ('disordini', 'umanitaria', 'infrastrutture', 'trasporti'):
+        if e['m'] >= 10 or e.get('tanti'): return 4
+        if e['m'] >= 1: return 3
+        T = piano(e.get('o') or e['t']); forte = bool(re.search(r"violen|riot|tear gas|lacrimogen|curfew|coprifuoco|clash|scontr|state of emergency|famine|carestia|hijack|cyber|nuclear|national|nazionale|missing|dispers|million|milion", T))
+        return 3 if forte and e['nf'] >= 4 else 2 if forte or e['nf'] >= 2 else 1
     if e['m'] >= 10 or e.get('tanti') or (e['c'] == 'conflitto' and e['nf'] >= 6 and e.get('att')): return 4
     if e['m'] >= 1 or (e.get('att') and e['c'] != 'politica'): return 3
     if e['c'] in ('politica',) and not e.get('att'): return 3 if e.get('geo') and e['nf'] >= 6 else 2 if e['nf'] >= 4 or (e.get('geo') and e['nf'] >= 2) else 1
@@ -297,15 +321,26 @@ MINUTO = re.compile(r"incidente (?:stradale|mortale|sul lavoro)|parapendio|in un
 def italia(e):
     """Cosa mostrare nella sezione Italia: fatti di interesse nazionale, non la cronaca minuta."""
     if e['iso'] != 'IT' or e['c'] == 'crimine': return False
-    if e['c'] in ('incidente', 'meteo') and not e.get('uff'):
+    if e['c'] in ('incidente', 'meteo', 'trasporti', 'infrastrutture') and not e.get('uff'):
         if e['m'] >= 3 or e['nf'] >= 4 or e.get('str'): return True
         return not MINUTO.search(piano(e['o'] or e['t'])) and (e['c'] == 'meteo' or e['nf'] >= 2)
     return True
+COMMENTO = re.compile(r"\u2014|\u2013 |milestone|homegrown|capabilit|deliver(?:y|ies)|delayed|protocol|inspection|no talks|nessun colloquio|negoci|negotiat|nei due mandati|\bafter (?:the |us |u\.s\.|american|trump)|\bapres (?:les |le )|dopo (?:gli |l')attacc|\bbefore\b|\bprima (?:o|dell)|tensions?:|condemn|condann|condamn|denounc|\bdice\b.{0,30}deve|must\b|should\b|could\b|would\b|might\b|potrebbe|rotation|says? (?:he|she|it|they)|: \"|replay|raduni|rassemblements|joy|reactions?|reazioni|return to white house|efforts|sforzi|efforts humanitaires")
+MASSA = re.compile(r"thousands|migliaia|miles de|milliers|milhares|million|milion|\d{2,3}[.,]000|violen|riot|tear gas|lacrimogen|curfew|coprifuoco|clash|scontr|arrest|state of emergency|general strike|sciopero generale|crackdown|\bkilled\b|\bdead\b")
+STRUTT = re.compile(r"building|bridge|factory|plant\b|tower|mall\b|hospital|school|hotel|stadium|highway|palazzo|edificio|ponte\b|fabbrica|stampede|crush|calca")
 def rilevante(e):
-    c = e['c']
+    c = e['c']; T = piano((e.get('o') or e['t']))
+    if e.get('uff'): return e['s'] >= 2 if c == 'sisma' else True
+    if e['m'] >= 5 or e.get('tanti') or e['nf'] >= 5: return True
+    if e['nf'] < 3 and not e['m'] and COMMENTO.search(T): return False   # commento o reazione, non un fatto
+    if c == 'disordini': return bool(e.get('naz')) and (e['nf'] >= 2 or e['m'] >= 1 or bool(MASSA.search(T)))
+    if c == 'trasporti': return bool(e.get('naz')) and (e['m'] >= 3 or e['nf'] >= 2 or bool(re.search(r"airliner|passenger|hijack|ferry|cargo|tanker|missing|suspend|cancel|sospend|cancellat|airport|aeroporto|train|treno|migrant", T)))
+    if c == 'infrastrutture': return e['nf'] >= 3 or bool(MASSA.search(T)) or (bool(e.get('naz')) and bool(re.search(r"cyber|hack|ransom|cable|cavo|pipeline|gasdotto|refinery|raffineria|nuclear|national|nazionale|grid|internet", T)))
+    if c == 'umanitaria': return bool(e.get('naz')) and (e['nf'] >= 2 or e['m'] >= 1 or bool(re.search(r"famine|carestia|hambruna|starv|flee|fug|thousands|migliaia|million|milion|\d{2,3}[.,]000|catastroph|suspend|sospend", T)))
+    if c == 'politica' and e['nf'] < 2: return bool(e.get('geo')) and e['pos'] != 'assente'
+    if c == 'conflitto' and e['nf'] < 2 and e['pos'] == 'assente' and not e['m']: return False
+    if c == 'incidente' and e.get('naz') and e['nf'] >= 2 and STRUTT.search(T) and e.get('att'): return True
     if c == 'sisma': return e['s'] >= 2 if e.get('uff') else e['m'] >= 1 or e['nf'] >= 3
-    if e.get('uff'): return True
-    if e['m'] >= 5 or e.get('tanti') or e['nf'] >= 4: return True
     if c == 'crimine': return bool(e.get('org')) and (e['nf'] >= 2 or e['m'] >= 1) or e['m'] >= 3
     if c in ('incidente', 'meteo'): return bool(e.get('naz')) and (e['m'] >= 3 or e['nf'] >= 3 or bool(e.get('str')))
     if c == 'politica': return e['nf'] >= 2 or bool(e.get('geo'))
@@ -331,7 +366,7 @@ def unisci(e, a, nuovo=False):
     e['att'] = e.get('att') or (bool(GRAVE.search(p)) and not REAZ.search(p)); e['k'] = sorted(set(e['k'])|a['k'])[:40]; e['tanti'] = e.get('tanti') or bool(TANTI.search(p))
     cnt = e.setdefault('kn', {})
     for x in a.get('kk', []): cnt[x] = cnt.get(x, 0)+1
-    e['kk'] = sorted(cnt, key=lambda x: -cnt[x])[:6]; reaz = bool(REAZ.search(p))
+    e['kk'] = sorted(cnt, key=lambda x: -cnt[x])[:6]; reaz = bool(REAZ.search(p)) and e['c'] != 'disordini'
     if a.get('nt') and a['nt'] in e.setdefault('nts', []) and not nuovo and nome not in [x['n'] for x in e['src'][:-1]]: e['nf'] -= 1   # testo d'agenzia identico: non e' una conferma in piu'
     elif a.get('nt'): e['nts'] = (e['nts']+[a['nt']])[-20:]
     if nuovo: e['caut'] = bool(CAUTELA.search(p)); e['prev'] = bool(PREVIS.search(p)) and not a['m']
@@ -368,17 +403,18 @@ def simile(e, a):
     if e.get('uff') or e['c'] != a['c']: return 0
     if a['w']-leggi_iso(e['agg']) > D.timedelta(hours=36) or a['w']-leggi_iso(e['w']) > D.timedelta(days=5) or leggi_iso(e['w'])-a['w'] > D.timedelta(hours=36): return 0
     kk = set(a.get('kk', []))
-    if a['c'] == 'conflitto' and e['nf'] >= 5 and e['iso'] in kk and len(kk & set(e.get('kk', [])[:2])) >= 2 and not a['m'] and not (a['pos'] and a['pos'][4] in FINI and (a['pos'][0] == e['iso'] and a['pos'][1] != e['l'] or a['pos'][0] in FRONTI)): return .52+min(e['nf'], 90)/1000
+    if a['c'] == 'conflitto' and e['nf'] >= 5 and e['iso'] in kk and len(kk & set(e.get('kk', [])[:2])) >= 2 and not set(e.get('kk', [])[:2]) <= FRONTI and not a['m'] and not (a['pos'] and a['pos'][4] in FINI and (a['pos'][0] == e['iso'] and a['pos'][1] != e['l'] or a['pos'][0] in FRONTI)): return .52+min(e['nf'], 90)/1000
     pa = a['pos']; ek = set(e['k']); com = len(ek & a['k']); den = max(1, min(len(ek), len(a['k'])))
     if pa and e['pos'] != 'assente' and pa[0] != e['iso']: return 0
     fine = bool(pa) and pa[4] in FINI and e['pos'] in FINI; stessa = fine and pa[1] == e['l']; diversa = fine and pa[1] != e['l'] and (pa[4] == e['pos'] or abs(pa[2]-e['lat'])+abs(pa[3]-e['lon']) > 2)
     r = com/den
+    if (not pa or e['pos'] == 'assente') and a['m'] >= 5 and a['m'] == e['m'] and com >= 1: return .5+r   # stesso bilancio, uno dei due titoli non dice dove
     if e['c'] == 'crimine': return .6+r if (stessa or (bool(pa) and pa[0] == e['iso'] and not diversa)) and com >= 3 and r >= .45 else r if not pa and com >= 5 and r >= .7 else 0
     luogo = bool(pa) and e['pos'] != 'assente'
     if stessa and (com >= 2 or (a['m'] and a['m'] == e['m'])): return 1+r
     if diversa: return r if com >= 4 and r >= .6 else 0
-    if luogo and ((com >= 3 and r >= .4) or (a['m'] >= 5 and a['m'] == e['m']) or (a['c'] in ('incidente', 'meteo', 'politica', 'salute') and ((com >= 2 and r >= .33) or (com >= 1 and a['m'] >= 2 and a['m'] == e['m'])))): return r+.5
-    if luogo and a['c'] == 'conflitto' and len(a.get('kk', [])) == 2 and set(a['kk']) == set(e.get('kk', [])) and abs((a['w']-leggi_iso(e['agg'])).total_seconds()) < 64800: return .55
+    if luogo and ((com >= 3 and r >= .4) or (a['m'] >= 5 and a['m'] == e['m']) or (a['c'] in ('incidente', 'meteo', 'politica', 'salute', 'disordini', 'trasporti', 'infrastrutture', 'umanitaria') and ((com >= 2 and r >= .33) or (com >= 1 and a['m'] >= 2 and a['m'] == e['m'])))): return r+.5
+    if luogo and a['c'] == 'conflitto' and len(a.get('kk', [])) == 2 and set(a['kk']) == set(e.get('kk', [])) and not (set(a['kk']) <= FRONTI and a['m'] != e['m']) and abs((a['w']-leggi_iso(e['agg'])).total_seconds()) < 64800: return .55
     return r if (com >= 4 and r >= .5) or (com >= 3 and r >= .6) else 0
 
 MALATTIE = {'middle east respiratory syndrome': 'MERS', 'nipah': 'virus Nipah', 'ebola': 'Ebola', 'yellow fever': 'febbre gialla', 'arboviral': 'malattie da zanzare (chikungunya, dengue, Zika)', 'cholera': 'colera', 'measles': 'morbillo', 'marburg virus': 'virus Marburg', 'mpox clade ia': 'mpox, variante Ia'}
@@ -409,9 +445,10 @@ def ufficiali(salute):
             if al not in ('orange', 'red') or ORA-fine > D.timedelta(days=7) or f['geometry']['type'] != 'Point': continue
             x, y = f['geometry']['coordinates'][:2]; ty = p['eventtype']; c, n = T.get(ty, ('meteo', p['eventtype'])); k = i3.get(str(p.get('iso3', '')).upper()); cn = str(p.get('country') or ''); np = [PAESI[NOMI[a.strip()]]['n'] if a.strip() in NOMI else a.strip() for a in cn.split(',') if a.strip()]
             if not k and np: k = next((q for q, v in PAESI.items() if v['n'] == np[0]), None)
+            np = [{'Democratic Republic of Congo': 'RD Congo', 'Congo': 'Congo', 'Viet Nam': 'Vietnam', 'Dominican Republic': 'Repubblica Dominicana', 'Timor Leste': 'Timor Est'}.get(x, x) for x in np]
             col = 'rossa' if al == 'red' else 'arancione'; nome = str(p.get('eventname') or '') if ty in ('TC', 'VO') else ''
             u = p.get('url') or {}; u = (u.get('report') if isinstance(u, dict) else u) or 'https://www.gdacs.org'
-            r.append(base(f"gdacs-{ty}{p['eventid']}", c, 4 if al == 'red' else 2 if ty == 'DR' else 3, y, x, k, ', '.join(np[:4])+('…' if len(np) > 4 else ''), iso(leggi_iso(str(p['fromdate'])[:19]+'+00:00')), f"{n}{' '+nome if nome else ''}: allerta {col}", f"Allerta {col} del sistema ONU-UE GDACS, basata sull'impatto umanitario stimato."+(' Interessa più Paesi, il punto è indicativo.' if len(np) > 1 else ''), 'GDACS', str(u).replace('http://', 'https://'), on=ORA-fine < D.timedelta(days=2) and ty != 'EQ', pos='paese' if len(np) > 1 else 'esatta'))
+            r.append(base(f"gdacs-{ty}{p['eventid']}", c, 4 if al == 'red' else 2 if ty == 'DR' else 3, y, x, k, ', '.join(np[:4])+('…' if len(np) > 4 else ''), iso(leggi_iso(str(p['fromdate'])[:19]+'+00:00')), f"{n}{' '+nome if nome else ''}"+(f' in {len(np)} Paesi' if len(np) > 1 else f' in {np[0]}' if np and ty != 'TC' else '')+f': allerta {col}', f"Allerta {col} del sistema ONU-UE GDACS, basata sull'impatto umanitario stimato."+(' Interessa più Paesi, il punto è indicativo.' if len(np) > 1 else ''), 'GDACS', str(u).replace('http://', 'https://'), on=ORA-fine < D.timedelta(days=2) and ty != 'EQ', pos='paese' if len(np) > 1 else 'esatta'))
             r[-1]['agg'] = min(iso(ORA), iso(fine)) 
         return r
     def eonet():
@@ -448,7 +485,7 @@ def precedente():
         sys.exit('Sito precedente non leggibile: mi fermo per non perdere lo storico.')
     return json.loads(Path(f).read_text()) if f and Path(f).exists() else {'events': []}
 
-VER = 7   # cambiare il numero fa ripartire l'archivio delle notizie
+VER = 8   # cambiare il numero fa ripartire l'archivio delle notizie
 def main():
     vecchio = precedente(); ev = [e for e in vecchio['events'] if not e.get('uff')] if vecchio.get('ver') == VER else []; prec = {e['id']: e for e in vecchio['events'] if e.get('uff')}
     salute, art = [], []
@@ -465,7 +502,7 @@ def main():
     for a in art:
         if a['u'] in visti or not D.timedelta(minutes=-20) < ORA-a['w'] < D.timedelta(hours=48): continue
         visti.add(a['u']); a['c'] = categoria(a['t'])
-        if not a['c'] or (locale(a) and a['c'] in ('conflitto', 'politica', 'salute')): continue   # le testate locali valgono solo per la cronaca della loro citta'
+        if not a['c'] or (locale(a) and a['c'] in ('conflitto', 'politica', 'salute', 'disordini', 'umanitaria')): continue   # le testate locali valgono solo per la cronaca della loro citta'
         a['w'] = min(a['w'], ORA); a['m'] = vittime(piano(a['t'])); a['t'] = re.sub(r'^(?:POL|FW|BPOL)[\w-]*:\s*(?:\d{4,6}[-\d./ ]*)?', '', a['t']); a['pos'] = posizione(a['t']); z = a.get('z')
         if z and (not a['pos'] or (a['pos'][4] == 'paese' and a['pos'][0] == z[1])): a['pos'] = (z[1], z[0], z[2], z[3], z[4])   # il titolo non dice dove: vale la zona seguita dalla testata
         a['nt'] = segno_titolo(a['t']); a['kk'] = nominati(a['t']); nuovi.append(a)
@@ -514,7 +551,12 @@ def main():
     for g in [e for e in uff if e['id'].startswith('gdacs-EQ')]:
         u = next((e for e in uff if e['src'][0]['n'] == 'USGS' and abs(e['lat']-g['lat']) < .7 and abs(e['lon']-g['lon']) < .7 and abs((leggi_iso(e['w'])-leggi_iso(g['w'])).total_seconds()) < 600), None)
         if u: u['s'] = max(u['s'], g['s']); u['src'] += g['src']; u['d'] += ' '+g['d']; u['nf'] = 2; uff.remove(g)
-    for e in uff+ev: e['loc'] = not rilevante(e); e['ita'] = italia(e)
+    grandi = [e for e in ev if e['nf'] >= 15 and ORA-leggi_iso(e['agg']) < D.timedelta(hours=48)]
+    for e in uff+ev:
+        e['loc'] = not rilevante(e); e['ita'] = italia(e); e['sub'] = sottotipo(piano(e.get('o') or e['t'])) if e['c'] == 'trasporti' else ''
+        if not e.get('uff') and e['nf'] < 3 and not e['m'] and e['c'] in ('conflitto', 'politica', 'disordini'):
+            for M in grandi:   # reazioni e seguiti di una grande notizia gia' in mappa
+                if M['iso'] and M['iso'] not in FRONTI and (M['iso'] in e.get('kk', []) or M['iso'] == e['iso']): e['loc'] = True
     out = {'ver': VER, 'at': iso(ORA), 'fonti': sorted(salute), 'attesa': sum(1 for e in ev if e.get('nasc')), 'citta': pol, 'events': uff+ev}
     f = QUI/'sito/eventi.json'; tmp = f.with_suffix('.tmp'); tmp.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':'))); tmp.replace(f)
     print(f"{ok}/{len(salute)} fonti, {len(art)} articoli, {len(nuovi)} pertinenti, {creati} eventi nuovi, {agg} aggiornamenti, {len(out['events'])} in archivio")
