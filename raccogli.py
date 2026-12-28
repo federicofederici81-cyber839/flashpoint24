@@ -327,7 +327,7 @@ def unisci(e, a, nuovo=False):
         if len(fr) > 120: e['fr'] = fr = dict(sorted(fr.items(), key=lambda x: -x[1])[:80])
         c = [q, a.get('it') or a['t'], 'it' if a.get('it') or a['l'] == 'it' else a['l'], a['t'] if a.get('it') else '', a['m'], ks]
         e['cand'] = sorted(e.get('cand', [])+[c], key=lambda c: -c[0])[:12]
-        top = max(fr.values()); val = lambda c: c[0]+4*sum(fr.get(x, 0)/top for x in c[5])/max(4, len(c[5]))+(1.5 if e['m'] and c[4] == e['m'] else 0)
+        top = max(fr.values()); val = lambda c: c[0]+4*sum(fr.get(x, 0)/top for x in c[5])/max(4, len(c[5]))-(3 if c[4] < e['m'] else 0)
         b = max(e['cand'], key=val); e.update(t=b[1], lt=b[2], o=b[3], tr=bool(b[3]))
     e['s'] = gravita(e); verifica(e)
     if not nuovo:
@@ -419,7 +419,7 @@ def precedente():
         sys.exit('Sito precedente non leggibile: mi fermo per non perdere lo storico.')
     return json.loads(Path(f).read_text()) if f and Path(f).exists() else {'events': []}
 
-VER = 4   # cambiare il numero fa ripartire l'archivio delle notizie
+VER = 5   # cambiare il numero fa ripartire l'archivio delle notizie
 def main():
     vecchio = precedente(); ev = [e for e in vecchio['events'] if not e.get('uff')] if vecchio.get('ver') == VER else []; prec = {e['id']: e for e in vecchio['events'] if e.get('uff')}
     salute, art = [], []
