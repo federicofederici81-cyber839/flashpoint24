@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vedetta</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0d3f49"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png"><meta name="apple-mobile-web-app-title" content="Vedetta">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2024);--ink:light-dark(#142a31,#f3ecd6);--mute:light-dark(#4d626a,#a9bcbc);--line:light-dark(#cfdcdd,#254247);--head:light-dark(#0d3f49,#071619);--sea:light-dark(#a9d5dc,#0f3338);--land:light-dark(#f3dfa2,#544a29);--edge:light-dark(#a98b45,#8c7c48);--s4:light-dark(#b4005a,#ff5fa2);--s3:light-dark(#c2410c,#ff8f45);--s2:light-dark(#7d5a00,#e8c04a);--s1:light-dark(#2c6370,#86c3cd);--on:light-dark(#fff,#0b2024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--s4);outline-offset:2px}[hidden]{display:none!important}
+.app{height:100dvh;display:grid;grid-template:auto minmax(200px,44%) minmax(0,1fr)/minmax(0,1fr)}
+@media(min-width:860px){.app{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 400px}.top{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--head);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.top h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}.top p{margin:2px 0 0;font-size:13px;color:#cfe3e5}
+.top div{flex:1}.top button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#ffd65a;color:#1d2a10;font-weight:600}.top button:disabled{opacity:.6}
+</style></head><body><div class="app">
+<header class="top"><div><h1>Vedetta</h1><p id="stato" role="status">Carico gli eventi…</p></div><button id="agg">Ricarica</button></header>
+<style>
+.map{position:relative;background:var(--sea);overflow:hidden}.map canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}.zoom button{width:44px;height:44px;border:0;border-radius:6px;background:var(--bg);font-size:22px;font-weight:600;line-height:1;box-shadow:0 1px 3px #0005}
+.sev{position:absolute;left:10px;bottom:10px;display:flex;background:var(--bg);border-radius:6px;box-shadow:0 1px 3px #0005;overflow:hidden}
+.sev button{border:0;background:none;min-height:44px;padding:0 10px;font-size:14px;font-weight:600}.sev b{font-size:18px;margin-right:4px}.sev button[aria-pressed=false]{opacity:.38;text-decoration:line-through}
+</style>
+<section class="map" aria-label="Mappa mondiale degli eventi"><canvas id="cv" tabindex="0" aria-label="Mappa: trascina per spostarti, pizzica per ingrandire. Gli stessi eventi sono nell'elenco."></canvas>
+<div class="zoom"><button id="zi" aria-label="Ingrandisci">+</button><button id="zo" aria-label="Riduci">−</button><button id="zr" aria-label="Mondo intero"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></button></div>
+<div class="sev" id="sev" role="group" aria-label="Gravità"></div></section>
+<style>
+.side{display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 6px;flex:none;scrollbar-width:none}.chips button{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:none;font-size:15px;font-weight:500}.chips button[aria-pressed=true]{background:var(--head);border-color:var(--head);color:#fff}
+.find{display:flex;gap:6px;padding:4px 16px 10px;flex:none;border-bottom:1px solid var(--line)}.find input{flex:1}.find input,.find select{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px;font-size:16px}
+.body{overflow-y:auto;flex:1;overscroll-behavior:contain}
+.ev{display:grid;grid-template-columns:36px 1fr;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 16px}.ev:hover{background:color-mix(in srgb,var(--sea) 25%,var(--bg))}
+.ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--on)}.ev strong{display:block;font-weight:600;line-height:1.25;font-size:17px}.ev small,.meta{font-size:14px;color:var(--mute)}.new{color:var(--s4);font-weight:600}
+.det{padding:6px 16px 28px}.det h2{font-size:24px;line-height:1.12;margin:8px 0}.det p{margin:8px 0;max-width:65ch}.det a{color:inherit;font-weight:600;display:inline-block;padding:8px 14px 8px 0}.det button,.act{min-height:44px;border:1px solid var(--line);border-radius:6px;background:none;padding:0 14px;font-weight:600}.tag{font-weight:700}
+.warn{font-weight:600;color:var(--ink)}.ic.vuoto{background:none!important;border:2.5px solid}.altri{display:block;margin:14px auto;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:6px;background:none;font-weight:600}.det h3{font-size:17px;margin:18px 0 4px}.det ul{list-style:none;margin:0;padding:0}.det li{padding:8px 0;border-bottom:1px solid var(--line)}.det li a{padding:0}.det li small{color:var(--mute);font-size:14px;display:block}.none,details{padding:16px;color:var(--mute);font-size:15px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink);cursor:pointer}details p{margin:0 0 10px}
+</style>
+<section class="side"><div id="lista" style="display:contents"><div class="chips" id="chips" role="group" aria-label="Categorie"></div>
+<div class="find"><input id="cerca" type="search" placeholder="Paese o parola" aria-label="Cerca Paese o parola"><select id="periodo" aria-label="Periodo"><option value="1">24 h</option><option value="3" selected>3 gg</option><option value="7">7 gg</option></select><select id="conf" aria-label="Livello di conferma"><option value="1">Tutte</option><option value="2">2+ testate</option><option value="4">4+ testate</option></select></div>
+<div class="body" id="sc"><div id="righe"></div>
+<details><summary>Come leggere la mappa</summary>
+<p><b>Simbolo pieno:</b> fonte ufficiale o almeno due testate. <b>Simbolo vuoto:</b> notizia non ancora confermata da altre testate. Più testate possono riprendere la stessa agenzia, quindi il numero indica diffusione, non certezza.</p>
+<p><b>Critico:</b> almeno 10 vittime indicate, oppure attacco riportato da almeno 6 testate, oppure allerta rossa. <b>Alto:</b> vittime, attacchi, allerta arancione o focolai segnalati dall'OMS. <b>Medio</b> e <b>Basso:</b> da seguire. Il calcolo è automatico, basato sui titoli, e può sbagliare.</p>
+<p>Se il titolo cita solo il Paese, il simbolo sta al centro del Paese. Se non cita alcun luogo, la notizia compare solo in elenco con "Posizione non determinata". Gli aggiornamenti successivi correggono luogo, vittime e livello di conferma.</p>
+<p>Non è uno strumento di emergenza: in caso di pericolo segui la Protezione civile e chiama il 112. Per i viaggi, controlla <a href="https://www.viaggiaresicuri.it">Viaggiare Sicuri</a>.</p>
+<p id="attesa"></p></details><details><summary>Stato delle fonti</summary><p id="fsum"></p><ul id="fl" style="margin:0;padding-left:18px"></ul></details></div></div>
+<div class="body" id="dett" hidden></div></section></div>
+<script>{
+const $=i=>document.getElementById(i),mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const CAT={conflitto:['Conflitti','M12 3l2 6 6-2-4 5 4 5-6-2-2 6-2-6-6 2 4-5-4-5 6 2z'],politica:['Politica','M6 21V4h12l-3 4 3 4H6'],sisma:['Terremoti','M3 12h4l2-7 4 14 3-9 1 2h4'],meteo:['Meteo e clima','M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],salute:['Salute','M12 5v14M5 12h14'],incidente:['Incidenti','M12 4l9 16H3zM12 10v4M12 17v.5']};
+const SEV={4:'Critico',3:'Alto',2:'Medio',1:'Basso'};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('vedetta-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('vedetta-'+k,JSON.stringify(v))}catch{}}};
+const st={cat:'tutti',sev:new Set([1,2,3,4]),sel:null,segui:new Set(store.get('segui',[])),visti:new Set(store.get('visti',[])),primo:!store.get('visti',null),max:80};
+let dati={at:null,events:[],fonti:[]},mondo=[],vis=[],vivi=[];
+const VER={ufficiale:'Fonte ufficiale','piu testate':'Riportata da più testate','ampiamente riportato':'Ampiamente riportata','da verificare':'Da verificare: i titoli usano formule di cautela','non confermato':'Non confermata: una sola testata',previsione:'Previsione'};
+const incerto=e=>e.v=='non confermato'||e.v=='da verificare';
+const dove=e=>e.pos=='assente'?'Posizione non determinata':e.l&&e.l!=e.p?e.l+', '+e.p:e.p;
+const icona=(c,z=20)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');for(const[k,v]of Object.entries({width:z,height:z,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':2.2,'stroke-linejoin':'round','stroke-linecap':'round','aria-hidden':'true'}))s.setAttribute(k,v);const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',CAT[c][1]);s.append(p);return s};
+const quando=e=>e.w.length<11?new Date(e.w+'T12:00'):new Date(e.w);
+const fa=e=>{const g=e.w.length<11,d=quando(e);if(g){const o=new Date();o.setHours(12,0,0,0);const n=Math.round((o-d)/864e5);return n<=0?'oggi':n==1?'ieri':d.toLocaleDateString('it-IT',{day:'numeric',month:'long'})}
+ const m=(Date.now()-d)/6e4;return m<60?Math.max(1,Math.round(m))+' min fa':m<1440?(Math.round(m/60)==1?'1 ora fa':Math.round(m/60)+' ore fa'):d.toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+// proiezione Natural Earth, la stessa del file mondo.json
+const proj=(lon,lat)=>{const l=lon*Math.PI/180,p=lat*Math.PI/180,a=p*p,b=a*a;return[1000*l*(.8707-.131979*a+b*(-.013791+b*(.003971*a-.001529*b))),-1000*p*(1.007226+a*(.015085+b*(-.044475+.028874*a-.005916*b)))]};
+const cv=$('cv'),cx=cv.getContext('2d');let W=0,H=0,V={k:.1,x:0,y:0},gruppi=[],raf=0;
+const kmin=()=>Math.min(W/5500,H/2420);
+const lim=()=>{V.k=Math.max(kmin(),Math.min(6,V.k));const bx=Math.max(0,2735-W/2/V.k),t=-1372+H/2/V.k,b=1012-H/2/V.k;V.x=Math.max(-bx,Math.min(bx,V.x));V.y=t<b?Math.max(t,Math.min(b,V.y)):-180};
+const scr=(x,y)=>[(x-V.x)*V.k+W/2,(y-V.y)*V.k+H/2],inv=(x,y)=>[(x-W/2)/V.k+V.x,(y-H/2)/V.k+V.y];
+const zoom=(f,x=W/2,y=H/2)=>{const[a,b]=inv(x,y);V.k=Math.max(kmin(),Math.min(6,V.k*f));V.x=a-(x-W/2)/V.k;V.y=b-(y-H/2)/V.k;draw()};
+const draw=()=>{if(!raf)raf=requestAnimationFrame(paint)};
+let col={};const probe=mk('i');probe.hidden=true;document.body.append(probe);
+const colori=()=>{for(const n of['sea','land','edge','ink','bg','on','s1','s2','s3','s4']){probe.style.color=`var(--${n})`;col[n]=getComputedStyle(probe).color}draw()};
+function paint(){raf=0;if(!W)return;lim();const r=devicePixelRatio||1;cx.setTransform(r,0,0,r,0,0);cx.fillStyle=col.sea;cx.fillRect(0,0,W,H);
+ cx.save();cx.translate(W/2-V.x*V.k,H/2-V.y*V.k);cx.scale(V.k,V.k);cx.fillStyle=col.land;cx.strokeStyle=col.edge;cx.lineWidth=.7/V.k;cx.lineJoin='round';for(const c of mondo){cx.fill(c.p);cx.stroke(c.p)}cx.restore();
+ cx.textAlign='center';cx.textBaseline='middle';cx.font='500 13px Barlow,sans-serif';cx.fillStyle=col.ink;cx.globalAlpha=.75;
+ const occ=[];for(const c of mondo){const w=Math.sqrt(c.a)*V.k,t=c.n.length*6.6;if(w<t*.8||w<34)continue;const[x,y]=scr(...c.c);if(x<0||y<0||x>W||y>H||occ.some(o=>Math.abs(o[0]-x)<(o[2]+t)/2&&Math.abs(o[1]-y)<16))continue;occ.push([x,y,t]);cx.fillText(c.n,x,y)}cx.globalAlpha=1;
+ gruppi=[];for(const e of[...vis].sort((a,b)=>b.s-a.s)){if(!e.xy)continue;const[x,y]=scr(...e.xy);if(x<-20||y<-20||x>W+20||y>H+20)continue;const g=V.k<5.5&&gruppi.find(g=>(g.x-x)**2+(g.y-y)**2<576);if(g)g.e.push(e);else gruppi.push({x,y,e:[e]})}
+ for(const g of[...gruppi].reverse()){const e=g.e[0],n=g.e.length,R=e.s==1&&n==1?9:13,sel=g.e.includes(st.sel);
+  if(sel){cx.beginPath();cx.arc(g.x,g.y,R+7,0,7);cx.strokeStyle=col.ink;cx.lineWidth=3;cx.stroke()}
+  const inc=incerto(e);cx.beginPath();cx.arc(g.x,g.y,R,0,7);cx.fillStyle=inc?col.bg:col['s'+e.s];cx.fill();cx.strokeStyle=inc?col['s'+e.s]:col.bg;cx.lineWidth=inc?2.6:2;cx.stroke();
+  cx.save();cx.translate(g.x,g.y);const z=R/18;cx.scale(z,z);cx.translate(-12,-12);cx.strokeStyle=inc?col['s'+e.s]:col.on;cx.lineWidth=2.6;cx.lineJoin=cx.lineCap='round';cx.stroke(PI[e.c]);cx.restore();
+  if(n>1){const t='+'+(n-1);cx.font='700 13px Barlow,sans-serif';const w=cx.measureText(t).width+8;cx.fillStyle=col.bg;cx.beginPath();cx.roundRect(g.x+7,g.y-21,w,17,4);cx.fill();cx.fillStyle=col.ink;cx.fillText(t,g.x+7+w/2,g.y-12)}}}
+const PI=Object.fromEntries(Object.entries(CAT).map(([k,v])=>[k,new Path2D(v[1])]));
+const vai=(e,k)=>{if(!e.xy)return draw();V.k=Math.max(V.k,k);V.x=e.xy[0];V.y=e.xy[1];draw()};
+const pt=new Map();let mosso=0,ultimo=0;const pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);if(!pt.size)mosso=0;pt.set(e.pointerId,pos(e))});
+cv.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const n=pos(e),altro=[...pt].find(([i])=>i!=e.pointerId)?.[1];mosso+=Math.hypot(n[0]-o[0],n[1]-o[1]);
+ if(altro){const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])||1;V.x-=(n[0]-o[0])/2/V.k;V.y-=(n[1]-o[1])/2/V.k;zoom(d(n,altro)/d(o,altro),(n[0]+altro[0])/2,(n[1]+altro[1])/2);mosso+=9}else if(mosso>5){V.x-=(n[0]-o[0])/V.k;V.y-=(n[1]-o[1])/V.k;draw()}pt.set(e.pointerId,n)});
+const su=e=>{const p=pt.get(e.pointerId);pt.delete(e.pointerId);if(!p||mosso>8||e.type!='pointerup')return;
+ const g=gruppi.map(g=>[Math.hypot(g.x-p[0],g.y-p[1]),g]).sort((a,b)=>a[0]-b[0])[0];
+ if(g&&g[0]<26){if(g[1].e.length>1&&V.k<5)zoom(2.4,g[1].x,g[1].y);else apri(g[1].e[0],0);return}
+ if(Date.now()-ultimo<320){zoom(2,...p);ultimo=0}else ultimo=Date.now()};
+cv.addEventListener('pointerup',su);cv.addEventListener('pointercancel',su);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),...pos(e))},{passive:false});
+cv.addEventListener('keydown',e=>{const d=60/V.k,m={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,-d],ArrowDown:[0,d]}[e.key];if(m){V.x+=m[0];V.y+=m[1];draw();e.preventDefault()}else if(e.key=='+')zoom(1.5);else if(e.key=='-')zoom(.67)});
+$('zi').onclick=()=>zoom(1.7);$('zo').onclick=()=>zoom(.6);$('zr').onclick=()=>{V={k:0,x:0,y:-180};draw()};
+let avvio=0;new ResizeObserver(()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;if(!avvio&&W){avvio=1;V=W<700?{k:Math.max(kmin(),H/2500),x:400,y:-250}:{k:0,x:0,y:-180}}draw()}).observe(cv);
+new MutationObserver(colori).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',colori);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function filtra(){const q=norm($('cerca').value.trim()),g=+$('periodo').value,cf=+$('conf').value;const tempo=e=>(e.on||Date.now()-new Date(e.agg)<g*864e5)&&(e.v=='ufficiale'||e.nf>=cf);const base=dati.events.filter(e=>st.sev.has(e.s)&&tempo(e)&&(!q||norm(e.p+' '+e.l+' '+e.t+' '+(e.o||'')).includes(q)));
+ vis=base.filter(e=>st.cat=='tutti'||(st.cat=='seguiti'?st.segui.has(e.p):st.cat=='ignoti'?e.pos=='assente':e.c==st.cat));vis.sort((a,b)=>b.s-a.s||new Date(b.agg)-new Date(a.agg));
+ const ch=$('chips');const sx=ch.scrollLeft;ch.replaceChildren(...[['tutti','Tutti'],['seguiti','Seguiti'],...Object.entries(CAT).map(([k,v])=>[k,v[0]]),['ignoti','Senza posizione']].map(([k,n])=>{const b=mk('button');if(CAT[k])b.append(icona(k,18));b.append(n+' '+base.filter(e=>k=='tutti'||(k=='seguiti'?st.segui.has(e.p):k=='ignoti'?e.pos=='assente':e.c==k)).length);b.setAttribute('aria-pressed',st.cat==k);b.onclick=()=>{st.cat=k;st.max=80;filtra()};return b}));ch.scrollLeft=sx;
+ $('sev').replaceChildren(...[4,3,2,1].map(s=>{const b=mk('button'),n=mk('b','',dati.events.filter(e=>e.s==s&&tempo(e)).length);b.style.color=`var(--s${s})`;b.append(n,SEV[s]);b.setAttribute('aria-pressed',st.sev.has(s));b.onclick=()=>{st.sev.has(s)?st.sev.delete(s):st.sev.add(s);filtra()};return b}));
+ $('righe').replaceChildren(...(vis.length?vis.slice(0,st.max).map(e=>{const b=mk('button','ev'),i=mk('span','ic'),t=mk('span'),m=mk('small');if(incerto(e)){i.classList.add('vuoto');i.style.color=`var(--s${e.s})`}else i.style.background=`var(--s${e.s})`;i.append(icona(e.c));m.append(`${dove(e)}, ${fa({w:e.agg})}${e.v=='ufficiale'?'':`, ${e.nf} ${e.nf==1?'testata':'testate'}`}`);if(incerto(e))m.append(' · ',mk('span','warn',e.v=='da verificare'?'Da verificare':'Non confermata'));if(!st.primo&&!st.visti.has(e.id))m.append(' ',mk('span','new','Nuovo'));t.append(mk('strong','',e.t),m);b.append(i,t);b.onclick=()=>apri(e,.45);return b}):[mk('p','none',st.cat=='seguiti'&&!st.segui.size?'Non segui ancora nessun Paese. Apri un evento e tocca "Segui".':'Nessun evento con questi filtri. Prova ad allargare il periodo.')]));if(vis.length>st.max){const b=mk('button','altri',`Mostra altri ${Math.min(80,vis.length-st.max)} di ${vis.length}`);b.onclick=()=>{st.max+=80;filtra()};$('righe').append(b)}draw()}
+function apri(e,k){st.sel=e;k?vai(e,k):draw();const d=mk('div','det'),ind=mk('button','','‹ Elenco');ind.onclick=chiudi;const m=mk('p','meta'),t=mk('span','tag',SEV[e.s]);t.style.color=`var(--s${e.s})`;m.append(t,` · ${CAT[e.c][0]} · ${dove(e)} · ${fa(e)}${e.on?' · in corso':''}`);
+ const ora=w=>new Date(w).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});const a=mk('ul');for(const s of[...e.src].reverse()){const r=mk('li'),l=mk('a','',s.n+' ↗');l.href=s.u;l.target='_blank';l.rel='noopener noreferrer';r.append(l,mk('small','',ora(s.w)));a.append(r)}
+ const h=mk('ul');for(const x of[...(e.h||[])].reverse()){const r=mk('li','',x.x);r.append(mk('small','',ora(x.w)));h.append(r)}
+ const pr={paese:'Indicata solo a livello di Paese: il punto è indicativo.',regione:'Indicata a livello di regione o area: il punto è indicativo.',citta:'Città citata nel titolo.',assente:'Il titolo non permette di localizzarla. Un aggiornamento potrà precisarla.',esatta:'Coordinate della fonte ufficiale.'}[e.pos]||'';
+ const f=mk('button');const lab=()=>f.textContent=(st.segui.has(e.p)?'✓ Segui già ':'Segui ')+e.p;lab();f.onclick=()=>{st.segui.has(e.p)?st.segui.delete(e.p):st.segui.add(e.p);store.set('segui',[...st.segui]);lab();filtra()};
+ d.append(ind,m,mk('h2','',e.t));if(e.tr)d.append(mk('p','meta','Traduzione automatica. Titolo originale: '+e.o));if(e.d)d.append(mk('p','',e.d));d.append(mk('p','warn',(VER[e.v]||e.v)+(e.nf>1?` (${e.nf})`:'')));if(e.m)d.append(mk('p','',`Vittime indicate nei titoli: ${e.m}${e.wm?' ('+e.wm+')':''}. Dato provvisorio.`));d.append(mk('p','meta','Posizione: '+pr));if(e.p)d.append(f);if(e.h?.length)d.append(mk('h3','','Come è cambiata la notizia'),h);d.append(mk('h3','','Fonti'),a);$('dett').replaceChildren(d);$('dett').scrollTop=0;$('dett').hidden=false;$('lista').style.display='none';ind.focus({preventScroll:true})}
+function chiudi(){st.sel=null;$('dett').hidden=true;$('lista').style.display='contents';draw()}
+$('cerca').oninput=filtra;$('periodo').onchange=filtra;$('conf').onchange=filtra;
+const valido=e=>{if(!e||typeof e.t!='string'||!CAT[e.c]||!(e.s>=1&&e.s<=4)||isNaN(new Date(e.agg)))return null;e.src=(e.src||[]).filter(x=>/^https:\/\//.test(x.u));if(!e.src.length)return null;e.xy=typeof e.lat=='number'&&typeof e.lon=='number'?proj(e.lon,e.lat):null;return e};
+let ultimoOk=0,errore=false;
+function metti(d){const m=new Map();for(const x of[...d.events,...vivi.filter(v=>!d.events.some(e=>e.id==v.id))]){if(x.nasc)continue;const e=valido(x);if(e)m.set(e.id,e)}dati={...d,events:[...m.values()]};if(st.sel){const n=m.get(st.sel.id);if(n){const y=$('dett').scrollTop;apri(n,0);$('dett').scrollTop=y}else chiudi()}
+ orario();const y=$('sc').scrollTop;filtra();$('sc').scrollTop=y;store.set('visti',[...new Set([...store.get('visti',[]),...m.keys()])].slice(-1500));
+ const ok=(d.fonti||[]).filter(f=>f[1]);$('fsum').textContent=`${ok.length} fonti su ${(d.fonti||[]).length} hanno risposto all'ultimo giro. Tra parentesi, i titoli letti.`;$('fl').replaceChildren(...(d.fonti||[]).map(f=>mk('li','',f[1]?`${f[0]} (${f[1]})`:`${f[0]}: non risponde`)));$('attesa').textContent=d.attesa?`${d.attesa} segnalazioni di testate minori sono in attesa di una conferma e non compaiono.`:''}
+const orario=()=>{if(!dati.at)return;const m=(Date.now()-new Date(dati.at))/6e4;$('stato').textContent=(errore?'Connessione assente. ':'')+(m>90?`Attenzione: dati fermi da ${Math.round(m/60)} ore`:m<1.5?'Aggiornato adesso':`Aggiornato ${Math.round(m)} minuti fa`)};
+async function carica(){$('agg').disabled=true;try{const r=await fetch('eventi.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();errore=false;if(d.at!=dati.at)metti(d);else orario()}catch{errore=true;if(dati.at)orario();else $('stato').textContent='Dati non disponibili. Riprovo tra poco.'}$('agg').disabled=false;ultimoOk=Date.now()}
+// terremoti letti direttamente da USGS, che li aggiorna ogni minuto
+async function scosse(){try{const j=await(await fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson')).json();const n=j.features.map(f=>{const p=f.properties,[lon,lat,z]=f.geometry.coordinates,w=new Date(p.time).toISOString(),q=/^(\d+) km ([NSEW]+) of (.+)$/.exec(p.place||'');return{id:f.id,c:'sisma',s:p.mag>=6.5?3:p.mag>=5.5?2:1,lat,lon,iso:'',p:q?q[3].split(', ').pop():'Mare aperto',l:q?`${q[1]} km a ${q[2].replace(/W/g,'O')} di ${q[3].split(',')[0]}`:p.place,w,agg:w,t:'Terremoto M '+p.mag.toFixed(1).replace('.',','),d:`Profondità circa ${Math.round(z)} km.`,src:[{n:'USGS',u:p.url,w}],nf:1,v:'ufficiale',on:false,pos:'esatta',m:0}});const cambia=n.some(x=>!dati.events.some(e=>e.id==x.id));vivi=n;if(dati.at&&cambia)metti(dati)}catch{}}
+$('agg').onclick=()=>{carica();scosse()};
+setInterval(()=>{if(!document.hidden){orario();if(Date.now()-ultimoOk>18e4){carica();scosse()}}},3e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ultimoOk>6e4){carica();scosse()}});
+colori();filtra();document.fonts?.ready.then(draw);
+fetch('mondo.json').then(r=>r.json()).then(j=>{mondo=j.map(c=>({...c,p:new Path2D(c.d)}));draw()}).catch(()=>{$('stato').textContent='Mappa di sfondo non caricata: gli eventi sono nell\'elenco.'});
+carica().then(scosse);
+}</script></body></html>
