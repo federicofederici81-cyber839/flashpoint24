@@ -2,3 +2,5 @@ feedparser>=6.0.11
 requests>=2.32
 ctranslate2>=4.5
 sentencepiece>=0.2
+sacremoses>=0.1
+subword-nmt>=0.3.8
