@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vedetta</title>
-<meta name="robots" content="noindex"><meta name="theme-color" content="#0d3f49"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png"><meta name="apple-mobile-web-app-title" content="Vedetta">
+<title>Flashpoint24</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0d3f49"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png"><meta name="apple-mobile-web-app-title" content="Flashpoint24">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b2024);--ink:light-dark(#142a31,#f3ecd6);--mute:light-dark(#4d626a,#a9bcbc);--line:light-dark(#cfdcdd,#254247);--head:light-dark(#0d3f49,#071619);--sea:light-dark(#a9d5dc,#0f3338);--land:light-dark(#f3dfa2,#544a29);--edge:light-dark(#a98b45,#8c7c48);--s4:light-dark(#b4005a,#ff5fa2);--s3:light-dark(#c2410c,#ff8f45);--s2:light-dark(#7d5a00,#e8c04a);--s1:light-dark(#2c6370,#86c3cd);--on:light-dark(#fff,#0b2024)}
@@ -14,10 +14,10 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 @media(min-width:860px){.app{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 400px}.top{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .top{background:var(--head);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}
-.top h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}.top p{margin:2px 0 0;font-size:13px;color:#cfe3e5}
+.top h1{margin:0;font-size:25px;line-height:1.05;font-weight:700}.top h1 span{color:#ffd65a}.top p{margin:2px 0 0;font-size:13px;color:#cfe3e5}
 .top div{flex:1}.top button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#ffd65a;color:#1d2a10;font-weight:600}.top button:disabled{opacity:.6}
 </style></head><body><div class="app">
-<header class="top"><div><h1>Vedetta</h1><p id="stato" role="status">Carico gli eventi…</p></div><button id="agg">Ricarica</button></header>
+<header class="top"><div><h1>Flashpoint<span>24</span></h1><p id="stato" role="status">Carico gli eventi…</p></div><button id="agg">Ricarica</button></header>
 <style>
 .map{position:relative;background:var(--sea);overflow:hidden}.map canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}.zoom button{width:44px;height:44px;border:0;border-radius:6px;background:var(--bg);font-size:22px;font-weight:600;line-height:1;box-shadow:0 1px 3px #0005}
@@ -51,7 +51,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 const $=i=>document.getElementById(i),mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 const CAT={conflitto:['Conflitti','M12 3l2 6 6-2-4 5 4 5-6-2-2 6-2-6-6 2 4-5-4-5 6 2z'],politica:['Politica','M6 21V4h12l-3 4 3 4H6'],sisma:['Terremoti','M3 12h4l2-7 4 14 3-9 1 2h4'],meteo:['Meteo e clima','M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],salute:['Salute','M12 5v14M5 12h14'],crimine:['Crimini','M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5zM12 14v3'],incidente:['Incidenti','M12 4l9 16H3zM12 10v4M12 17v.5']};
 const SEV={4:'Critico',3:'Alto',2:'Medio',1:'Basso'};
-const store={get(k,d){try{return JSON.parse(localStorage.getItem('vedetta-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('vedetta-'+k,JSON.stringify(v))}catch{}}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('flashpoint24-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('flashpoint24-'+k,JSON.stringify(v))}catch{}}};
 const st={cat:'tutti',sev:new Set([1,2,3,4]),sel:null,segui:new Set(store.get('segui',[])),visti:new Set(store.get('visti',[])),primo:!store.get('visti',null),max:80,citta:null};
 let dati={at:null,events:[],fonti:[],citta:[]},mondo=[],vis=[],vivi=[];
 const VER={ufficiale:'Fonte ufficiale','piu testate':'Riportata da più testate','ampiamente riportato':'Ampiamente riportata','da verificare':'Da verificare: i titoli usano formule di cautela','non confermato':'Non confermata: una sola testata',previsione:'Previsione'};

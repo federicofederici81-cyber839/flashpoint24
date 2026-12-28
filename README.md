@@ -1,4 +1,4 @@
-# Vedetta
+# Flashpoint24
 
 Mappa mondiale di eventi, notizie urgenti e allerte. Funziona da sola su GitHub, senza chiavi e senza servizi a pagamento.
 

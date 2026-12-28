@@ -1,7 +1,7 @@
 {
- "name": "Vedetta",
- "short_name": "Vedetta",
- "description": "Mappa mondiale di eventi e allerte",
+ "name": "Flashpoint24",
+ "short_name": "Flashpoint24",
+ "description": "Il mondo sotto osservazione, 24 ore su 24",
  "lang": "it",
  "start_url": "./",
  "scope": "./",
