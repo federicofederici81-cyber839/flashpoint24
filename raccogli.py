@@ -284,9 +284,9 @@ def simile(e, a):
     pa = a['pos']; ek = set(e['k']); com = len(ek & a['k']); den = max(1, min(len(ek), len(a['k'])))
     if pa and e['pos'] != 'assente' and pa[0] != e['iso']: return 0
     fine = bool(pa) and pa[4] in FINI and e['pos'] in FINI; stessa = fine and pa[1] == e['l']; diversa = fine and pa[1] != e['l']
+    r = com/den
     if e['c'] == 'crimine': return .6+r if (stessa or (bool(pa) and pa[0] == e['iso'] and not diversa)) and com >= 3 and r >= .45 else r if not pa and com >= 5 and r >= .7 else 0
     luogo = bool(pa) and e['pos'] != 'assente'
-    r = com/den
     if stessa and (com >= 2 or (a['m'] and a['m'] == e['m'])): return 1+r
     if diversa: return r if com >= 4 and r >= .6 else 0
     if luogo and ((com >= 3 and r >= .4) or (a['m'] >= 5 and a['m'] == e['m'])): return r+.5

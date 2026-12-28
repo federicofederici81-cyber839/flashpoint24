@@ -27,6 +27,8 @@ assert '21' in c['t'] and any('Posizione precisata' in h['x'] for h in c['h'])
 assert len([e for e in b if e['iso']=='CU'])==1
 feed('ANSAit',[("Camerun, 21 morti nella calca allo stadio di Yaoundé prima del concerto",1),("Attacco russo a Zaporizhzhia, tre morti",1)])
 feed('ANSALombardia',[("Rissa in corso Como a Milano, un ragazzo di 22 anni è grave in ospedale",4),("Rapina in una farmacia, due arrestati",3)])
+feed('CBCToronto',[("Two men stabbed near Union Station in downtown Toronto",3),("Suspect arrested after robbery at Scarborough bank",2)])
+feed('ABC7 New YorkNew York',[("Man robbed at gunpoint in Brooklyn subway station",3),("Brooklyn subway station robbery: man robbed at gunpoint by two teens",2)])
 feed('Polizia di BerlinoBerlino',[("Mit Messer und Reizstoff verletzt",3)])
 feed('ABC7 ChicagoChicago',[("Man shot dead outside store on South Side",2),("Bears win again",1)])
 C=json.loads((Q/'fonti.json').read_text())['polizia'][0]
