@@ -36,6 +36,9 @@ jobs:
       - name: Raccogli notizie e allerte
         shell: bash   # con pipefail: se il raccoglitore si ferma, il sito precedente resta in linea
         run: python raccogli.py "${{ steps.pages.outputs.base_url }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Rassegna per il controllo
+        if: github.event_name != 'schedule'
+        run: python prove/rassegna.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: sito

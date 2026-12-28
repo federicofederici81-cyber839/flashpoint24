@@ -209,7 +209,7 @@ class Traduttore:
                 zipfile.ZipFile(io.BytesIO(prendi([l for l in x['links'] if l.startswith('https')][0], 180))).extractall(d)
             sp = next(d.rglob('sentencepiece.model')); s.m[a, b] = (ctranslate2.Translator(str(next(d.rglob('model.bin')).parent), device='cpu', compute_type='int8'), sentencepiece.SentencePieceProcessor(str(sp)))
         except Exception as e:
-            print('traduzione', a, b, 'non disponibile:', e); s.ko.add((a, b))
+            print('traduzione', a, b, 'non disponibile:', repr(e), [x.name for x in (s.cart/f'{a}_{b}').rglob('*')][:20]); s.ko.add((a, b))
         return s.m.get((a, b))
     def _uno(s, ts, a, b):
         m = s.modello(a, b)
@@ -254,7 +254,7 @@ def unisci(e, a, nuovo=False):
     nome = a['n']; prima_n, prima_v, prima_s = e['nf'], e.get('v'), e.get('s')
     if any(x['u'] == a['u'] for x in e['src']): return False
     if not any(x['n'] == nome for x in e['src']): e['nf'] += 1
-    e['src'] = (e['src']+[{'n': nome, 'u': a['u'], 'w': iso(a['w'])}])[-14:]
+    e['src'] = (e['src']+[{'n': nome, 'u': a['u'], 'w': iso(a['w']), 't': a.get('ot', a['t'])[:180]}])[-14:]
     p = piano(a['t'])
     e['agg'] = max(e['agg'], iso(a['w'])); e['w'] = min(e['w'], iso(a['w']))
     e['att'] = e.get('att') or bool(GRAVE.search(p)); e['k'] = sorted(set(e['k'])|a['k'])[:40]; e['tanti'] = e.get('tanti') or bool(TANTI.search(p))
@@ -394,7 +394,7 @@ def main():
         while j < len(ev):
             a = ev[j]; q = dict(c=a['c'], w=leggi_iso(a['w']), k=set(a['k']), m=a['m'], kk=a.get('kk', []), pos=None if a['pos'] == 'assente' else (a['iso'], a['l'], a['lat'], a['lon'], a['pos']))
             if simile(ev[i], q) > .5:
-                for s in a['src']: unisci(ev[i], dict(t=a['o'] or a['t'], n=s['n'], u=s['u'], w=leggi_iso(s['w']), l=a['lt'], k=set(a['k']), m=a['m'], pos=q['pos'], kk=a.get('kk', [])))
+                for s in a['src']: unisci(ev[i], dict(ot=s.get('t', ''), t=a['o'] or a['t'], n=s['n'], u=s['u'], w=leggi_iso(s['w']), l=a['lt'], k=set(a['k']), m=a['m'], pos=q['pos'], kk=a.get('kk', [])))
                 ev.pop(j)
             else: j += 1
         i += 1
