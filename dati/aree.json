@@ -92,5 +92,11 @@
 ["Blue Nile", "SD", 11.5, 34.2, ["Nilo Blu"]],
 ["Punjab", "PK", 31, 72.5, []],
 ["Sindh", "PK", 26, 68.7, []],
-["Bavaria", "DE", 48.9, 11.5, ["Baviera"]]
+["Bavaria", "DE", 48.9, 11.5, ["Baviera"]],
+["Vinnytsia", "UA", 49.23, 28.47, ["Vinnytsya", "Vinnitsa"]],
+["Kropyvnytskyi", "UA", 48.51, 32.26, []],
+["Smolensk", "RU", 54.78, 32.05, []],
+["Dnipropetrovsk", "UA", 48.4, 35, ["Dnepropetrovsk"]],
+["Haut-Rhin", "FR", 47.9, 7.3, []],
+["Alto Reno", "FR", 47.9, 7.3, []]
 ]

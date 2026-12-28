@@ -71,7 +71,7 @@ PRINC = {c[0] for c in CITTA}
 IC = {}
 for c in sorted(CITTA, key=lambda c: -c[4]):
     for a in [c[0]]+c[6]:
-        if a != c[0] and c[5] != 2 and (a in PRINC or a in IC or (c[4] < 1e6 and not c[5] and c[1] != 'IT')): continue
+        if a != c[0] and c[5] != 2 and (a in PRINC or a in IC or (c[4] < 3e5 and not c[5] and c[1] != 'IT')): continue
         if a in VUOTE and a not in TIENI and c[5] != 2: continue
         if a in NOMI and c[0] != 'Gaza' and c[5] != 2: continue
         IC.setdefault(a.replace('’', "'"), []).append(c)
@@ -81,6 +81,7 @@ ATTORI = [('US', r"\b(?:trump|pentagon\w*|white house|casa bianca|rubio|usa|u\.s
 ATTORI = [(k, re.compile(r)) for k, r in ATTORI]
 PORTAVOCE = {'Moscow','Mosca','Washington','Tehran','Teheran','Beijing','Pechino','Kyiv','Kiev','Brussels','London','Paris','Berlin','Ankara','Riyadh','Jerusalem','Rome','Roma','Seoul','Tokyo','New Delhi','Islamabad','Khartoum','Caracas'}
 PREP = r"(?:\bin|\bat|\bnear|\bon|\bagainst|\bof|\bfrom|\bacross|\bover|\boutside|\bto|\ba|\bad|\bsu|\bsull[ao']|\bsui|\bnel|\bnell[ao']|\bnei|\bcontro|\bvicino a|\bdi|\bd|\ben|\bcerca de|\bcontra|\bde|\bdu|\bau|\bem|\bno|\bna|\bdans|\bpres de|\bsur|\bhits?|\brocks?|\bstrikes?|\bbatters?|\bslams?|\bcolpisce|\binvades?)['’\s]+(?:\w+(?:ern|al|'s)?\s+){0,2}$"
+SOLOATT = re.compile(r"(?:russian|israeli|ukrainian|american|iranian|saudi|turkish) (?:\w+ )?(?:attacks?|strikes?|drones?|missiles?|raids?|shelling|bomb\w+)|(?:attacc\w+|raid|dron[ei]|missil\w+|bombardament\w+|frappes|ataques?) (?:russ|israel|ucrain|american|iranian|saudit|statunitens|usa)")
 def posizione(t):
     """(codice paese, luogo, lat, lon, precisione) oppure None quando il titolo non basta."""
     t = t.replace('’', "'"); punti = {}
@@ -117,6 +118,7 @@ def posizione(t):
         c = best[1]; top = max(punti.values(), default=0)
         if best[2] or punti.get(c[1], 0) >= top or top < 3:
             return c[1], NOMEIT.get(c[0], c[0]), c[2], c[3], 'regione' if c[5] == 2 else 'citta'
+    if punti and max(punti.values()) <= 1 and SOLOATT.search(piano(t)): return None   # "attacco russo" dice chi, non dove
     if punti:
         o = sorted(punti.items(), key=lambda x: -x[1])
         if len(o) > 1 and o[0][1] == o[1][1] and o[0][1] < 5: 
@@ -256,15 +258,18 @@ GENERICHE = set("after before with from that this have has been were will over i
 def segno_titolo(t): return re.sub(r'\W+', '', piano(t))[:70]
 def segni(t):
     p = piano(t); return {w[:6] for w in re.findall(r"[a-z]{4,}", p) if w not in GENERICHE}
+DEBOLI = re.compile(r"\bwars?\b|\bguerr[ae]\b|\bguerres?\b|terror\w*|invasion\w*|offensiv\w*|combat\w*|militant?\w*|troops|truppe")
 def categoria(t):
     p = piano(t)
     if SCARTA.search(p): return None
     ks = [k for k, r in CAT if r.search(p)]
+    if ks and ks[0] == 'conflitto' and not CAT[2][1].search(DEBOLI.sub(' ', p)): ks = [k for k in ks if k != 'conflitto']   # "guerra" da sola non e' un evento
     if not ks: return None
     if 'conflitto' in ks and ks[0] == 'salute' and not re.search('case|cas[io]|outbreak|epidemi', p): return 'conflitto'
     return ks[0]
 def gravita(e):
     if e.get('uff'): return e['s']
+    if e['c'] == 'conflitto' and not e.get('att') and not e['m'] and not e.get('tanti') and e['nf'] < 3: return 1
     if e['c'] == 'crimine': return 4 if e['m'] >= 10 or e.get('tanti') else 3 if e['m'] >= 3 or e['nf'] >= 5 else 2 if e['m'] >= 1 else 1
     if e['m'] >= 10 or e.get('tanti') or (e['c'] == 'conflitto' and e['nf'] >= 6 and e.get('att')): return 4
     if e['m'] >= 1 or (e.get('att') and e['c'] != 'politica'): return 3
@@ -298,14 +303,23 @@ def unisci(e, a, nuovo=False):
         if a['m'] or not PREVIS.search(p): e['prev'] = False
     if a['m'] > e['m']:
         if not nuovo: nota(e, f"Vittime indicate nei titoli: da {e['m']} a {a['m']}." if e['m'] else f"Prime vittime indicate: {a['m']}.")
-        e['m'] = a['m']; e['wm'] = nome; e['qt'] = 0   # il titolo col bilancio aggiornato ha la precedenza
+        e['m'] = a['m']; e['wm'] = nome
     if a['pos'] and (e['pos'] == 'assente' or (e['pos'] in ('zona', 'regione') and a['pos'][4] == 'citta' and a['pos'][0] == e['iso'] and a['pos'][1] != e['l']) or (e['pos'] == 'paese' and a['pos'][4] in FINI and a['pos'][0] == e['iso'])):
         k, l, la, lo, pr = a['pos']
         if not nuovo: nota(e, f"Posizione precisata: {l}, {PAESI[k]['n']}." if e['pos'] == 'paese' else f"Posizione trovata: {l}.")
         e.update(iso=k, p=PAESI[k]['n'], l=l, lat=la, lon=lo, pos=pr)
     # sceglie il titolo piu' informativo: fatto grave, italiano originale, non un commento
     q = 1+2*bool(GRAVE.search(p))+1.5*(a['l'] == 'it')+(not reaz)*2+(a['m'] > 0)*1.5+bool(a['pos'])-1.5*bool(re.search(r"[\"“«?]|^[^:]{3,18}, '", a['t']))-(len(a['t']) > 130)
-    if a.get('t') and q > e.get('qt', 0): e.update(qt=q, t=a.get('it') or a['t'], lt='it' if a.get('it') or a['l'] == 'it' else a['l'], o=a['t'] if a.get('it') else '', tr=bool(a.get('it')))
+    q -= 2*bool(re.match(r"(?:prima|dopo|before|after|ahead|come|how|why|perche|cosa|what|i testimoni|when|quando|chi|who|replay|live|watch|tensioni?|the|da|dal|dall)\b", p))
+    if a.get('t'):
+        # tra i titoli candidati vince quello che usa le parole piu' ricorrenti nella vicenda, cioe' il fatto centrale
+        fr = e.setdefault('fr', {}); ks = sorted(a['k'])[:14]
+        for x in ks: fr[x] = fr.get(x, 0)+1
+        if len(fr) > 120: e['fr'] = fr = dict(sorted(fr.items(), key=lambda x: -x[1])[:80])
+        c = [q, a.get('it') or a['t'], 'it' if a.get('it') or a['l'] == 'it' else a['l'], a['t'] if a.get('it') else '', a['m'], ks]
+        e['cand'] = sorted(e.get('cand', [])+[c], key=lambda c: -c[0])[:12]
+        top = max(fr.values()); val = lambda c: c[0]+4*sum(fr.get(x, 0)/top for x in c[5])/max(4, len(c[5]))+(1.5 if e['m'] and c[4] == e['m'] else 0)
+        b = max(e['cand'], key=val); e.update(t=b[1], lt=b[2], o=b[3], tr=bool(b[3]))
     e['s'] = gravita(e); verifica(e)
     if not nuovo:
         if e['v'] != prima_v: nota(e, {'piu testate': f"Ora riportata da {e['nf']} testate.", 'ampiamente riportato': f"Ampiamente riportata: {e['nf']} testate.", 'da verificare': f"Riportata da {e['nf']} testate, ma con formule di cautela.", 'non confermato': 'Ancora una sola testata.', 'previsione': 'È una previsione.'}[e['v']])
@@ -396,7 +410,7 @@ def precedente():
         sys.exit('Sito precedente non leggibile: mi fermo per non perdere lo storico.')
     return json.loads(Path(f).read_text()) if f and Path(f).exists() else {'events': []}
 
-VER = 2   # cambiare il numero fa ripartire l'archivio delle notizie
+VER = 3   # cambiare il numero fa ripartire l'archivio delle notizie
 def main():
     vecchio = precedente(); ev = [e for e in vecchio['events'] if not e.get('uff')] if vecchio.get('ver') == VER else []; prec = {e['id']: e for e in vecchio['events'] if e.get('uff')}
     salute, art = [], []
