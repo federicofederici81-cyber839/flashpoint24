@@ -4,6 +4,7 @@ Nessuna chiave, nessun servizio a pagamento. Uso: python raccogli.py [url del si
 import concurrent.futures as cf, datetime as D, hashlib, html, json, os, re, sys, time, unicodedata
 from pathlib import Path
 from urllib.parse import quote
+from collections import Counter
 import feedparser, requests
 QUI = Path(__file__).parent
 FONTI = json.loads((QUI/'fonti.json').read_text())
@@ -224,6 +225,14 @@ class Bpe:
         s.b = BPE(open(f, encoding='utf-8')); s.n = MosesPunctNormalizer(a); s.t = MosesTokenizer(a); s.d = MosesDetokenizer(b)
     def encode(s, t, out_type=str): return s.b.segment_tokens(s.t.tokenize(s.n.normalize(t), escape=True))
     def decode(s, x): return s.d.detokenize(' '.join(x).replace('@@ ', '').split())
+def affidabile(o, t, l, viste):
+    """Scarta le traduzioni inventate dal modello: meglio il titolo originale."""
+    if len(t) < .5*len(o) or viste[t] > 1: return False
+    if set(re.findall(r'\d+', o)) - set(re.findall(r'\d+', t)): return False
+    if l in ('es', 'pt', 'fr'):
+        nomi = {w[:4] for w in re.findall(r'[a-z]{4,}', piano(' '.join(re.findall(r"(?<=\s)[A-ZÀ-Ž][\w-]{3,}", o))))}
+        if nomi and not nomi & {w[:4] for w in re.findall(r'[a-z]{4,}', piano(t))}: return False
+    return True
 class Traduttore:
     INDICE = 'https://raw.githubusercontent.com/argosopentech/argospm-index/main/index.json'
     def __init__(s): s.m = {}; s.ko = set(); s.cart = QUI/'modelli'
@@ -251,7 +260,7 @@ class Traduttore:
         if da != 'en':
             ts = s._uno(ts, da, 'en')
             if not ts: return None
-        return s._uno([prepara(t) for t in ts], 'en', 'it')
+        return [re.sub(r"(?:una |la )?folla (?:di )?schiacci\w+|schiacciamento (?:della|di) folla|cotta di folla", 'calca', t) for t in s._uno([prepara(t) for t in ts], 'en', 'it') or []] or None
 
 # ---------- eventi ----------
 GENERICHE = set("after before with from that this have has been were will over into amid says said dopo prima della delle degli nella sulla dalla sono stato stata news live update updates latest least more than about their they people person persons killed kill kills dead death deaths toll rises injured wounded morti morto feriti almeno persone uccisi ucciso muertos heridos menos morts blesses against attack attacks attacco attacchi strike strikes hits world mondo country officials authorities police first head ahead days least week today oggi".split())
@@ -334,7 +343,7 @@ def simile(e, a):
     if a['c'] == 'conflitto' and e['nf'] >= 5 and e['iso'] in kk and len(kk & set(e.get('kk', [])[:2])) >= 2 and not a['m'] and not (a['pos'] and a['pos'][4] in FINI and (a['pos'][0] == e['iso'] and a['pos'][1] != e['l'] or a['pos'][0] in FRONTI)): return .52+min(e['nf'], 90)/1000
     pa = a['pos']; ek = set(e['k']); com = len(ek & a['k']); den = max(1, min(len(ek), len(a['k'])))
     if pa and e['pos'] != 'assente' and pa[0] != e['iso']: return 0
-    fine = bool(pa) and pa[4] in FINI and e['pos'] in FINI; stessa = fine and pa[1] == e['l']; diversa = fine and pa[1] != e['l'] and pa[4] == e['pos']
+    fine = bool(pa) and pa[4] in FINI and e['pos'] in FINI; stessa = fine and pa[1] == e['l']; diversa = fine and pa[1] != e['l'] and (pa[4] == e['pos'] or abs(pa[2]-e['lat'])+abs(pa[3]-e['lon']) > 2)
     r = com/den
     if e['c'] == 'crimine': return .6+r if (stessa or (bool(pa) and pa[0] == e['iso'] and not diversa)) and com >= 3 and r >= .45 else r if not pa and com >= 5 and r >= .7 else 0
     luogo = bool(pa) and e['pos'] != 'assente'
@@ -410,7 +419,7 @@ def precedente():
         sys.exit('Sito precedente non leggibile: mi fermo per non perdere lo storico.')
     return json.loads(Path(f).read_text()) if f and Path(f).exists() else {'events': []}
 
-VER = 3   # cambiare il numero fa ripartire l'archivio delle notizie
+VER = 4   # cambiare il numero fa ripartire l'archivio delle notizie
 def main():
     vecchio = precedente(); ev = [e for e in vecchio['events'] if not e.get('uff')] if vecchio.get('ver') == VER else []; prec = {e['id']: e for e in vecchio['events'] if e.get('uff')}
     salute, art = [], []
@@ -435,8 +444,10 @@ def main():
     tr = Traduttore()
     for l in ('en', 'es', 'fr', 'pt', 'de'):
         da = [a for a in nuovi if a['l'] == l][:1200]
-        for a, t in zip(da, (tr.italiano([a['t'] for a in da], l) if da else None) or []):
-            if t and len(t) > 8: a['it'] = t[0].upper()+t[1:]
+        fatte = (tr.italiano([a['t'] for a in da], l) if da else None) or []; viste = Counter(t for a, t in {(a['t'], t) for a, t in zip(da, fatte)}); ok = 0
+        for a, t in zip(da, fatte):
+            if t and affidabile(a['t'], t, l, viste): a['it'] = t[0].upper()+t[1:]; ok += 1
+        if da: print(f'traduzioni {l}: {ok} su {len(da)}')
     for a in nuovi: a['k'] = segni(a.get('it') or a['t'])
     nuovi.sort(key=lambda a: (a.get('g', 0), a['w']))
     creati = agg = 0
