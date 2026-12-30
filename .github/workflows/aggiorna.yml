@@ -31,11 +31,22 @@ jobs:
         with:
           path: modelli
           key: modelli-argos-2
+      - name: Riprende gli estratti precedenti
+        uses: actions/cache/restore@v6
+        with:
+          path: stato
+          key: estratti-nuovo
+          restore-keys: estratti-
       - id: pages
         uses: actions/configure-pages@v6
       - name: Raccogli notizie e allerte
         shell: bash   # con pipefail: se il raccoglitore si ferma, il sito precedente resta in linea
         run: python raccogli.py "${{ steps.pages.outputs.base_url }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Conserva gli estratti per i riassunti
+        uses: actions/cache/save@v6
+        with:
+          path: stato
+          key: estratti-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Rassegna per il controllo
         if: github.event_name != 'schedule'
         run: python prove/rassegna.py
@@ -54,3 +65,52 @@ jobs:
             git commit -m "Controllo settimanale"
             git push
           fi
+
+  # Le notizie sono gia' in linea: qui si aggiungono i riassunti e si pubblica di nuovo. Se fallisce, resta tutto com'e'.
+  riassunti:
+    needs: aggiorna
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache/restore@v6
+        with:
+          path: stato
+          key: estratti-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: estratti-
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: pagine
+      - run: tar xf pagine/artifact.tar -C sito && test -s sito/eventi.json
+      - name: Modello aperto Gemma 4 (Apache 2.0)
+        uses: actions/cache@v6
+        with:
+          path: modello
+          key: gemma-4-E4B-Q8-b13368
+      - name: Scrive i riassunti
+        run: |
+          if [ ! -s modello/gemma.gguf ]; then
+            mkdir -p modello
+            curl -sfL https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz | tar xz -C modello
+            curl -sfL --retry 3 -o modello/gemma.gguf https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q8_0.gguf
+          fi
+          S=$(find modello -name llama-server -type f | head -1)
+          nohup "$S" -m modello/gemma.gguf -c 6144 -np 1 -t 4 --reasoning-budget 0 --host 127.0.0.1 --port 8080 > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf 127.0.0.1:8080/health > /dev/null && break; sleep 3; done
+          curl -sf 127.0.0.1:8080/health || { tail -20 server.log; exit 1; }
+          RIASSUNTI_STAMPA=1 python riassumi.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          name: pagine-con-riassunti
+          path: sito
+      - uses: actions/deploy-pages@v5
+        with:
+          artifact_name: pagine-con-riassunti

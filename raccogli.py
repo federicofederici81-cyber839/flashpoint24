@@ -172,7 +172,7 @@ def articoli_rss(nome, lingua, url, zona=None):
         tp = e.get('published_parsed') or e.get('updated_parsed'); t = html.unescape(re.sub('<[^>]+>', '', e.get('title', ''))).strip(); l = e.get('link', '')
         if not tp or not t or not l.startswith('http'): continue
         w = D.datetime(*tp[:6], tzinfo=D.timezone.utc)
-        out.append(dict(t=t, u=l.replace('http://', 'https://', 1), n=nome, w=w, l=lingua, z=zona))
+        out.append(dict(t=t, u=l.replace('http://', 'https://', 1), n=nome, w=w, l=lingua, z=zona, d=re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', e.get('summary') or ''))).strip()[:420]))
     return out
 def articoli_gdelt():
     """Archivio mondiale GDELT: temi generali a ogni giro, grandi citta' a rotazione (tutte in circa due ore)."""
@@ -522,6 +522,13 @@ def main():
     for a in nuovi: a['k'] = segni(a.get('it') or a['t'])
     nuovi.sort(key=lambda a: (a.get('g', 0), a['w']))
     creati = agg = 0
+    # descrizioni delle testate: servono solo a scrivere i riassunti, restano fuori dal sito pubblico
+    fd = QUI/'stato/descrizioni.json'; fd.parent.mkdir(exist_ok=True)
+    try: desc = json.loads(fd.read_text())
+    except Exception: desc = {}
+    for a in nuovi:
+        if len(a.get('d') or '') > 40: desc[a['u']] = [iso(ORA)[:10], a['d']]
+    lim = iso(ORA-D.timedelta(days=8))[:10]; fd.write_text(json.dumps({u: x for u, x in desc.items() if x[0] >= lim}, ensure_ascii=False))
     for a in nuovi:
         c = max(((simile(e, a), i) for i, e in enumerate(ev)), default=(0, 0))
         if c[0] > 0: agg += unisci(ev[c[1]], a); continue
@@ -556,6 +563,9 @@ def main():
     for g in [e for e in uff if e['id'].startswith('gdacs-EQ')]:
         u = next((e for e in uff if e['src'][0]['n'] == 'USGS' and abs(e['lat']-g['lat']) < .7 and abs(e['lon']-g['lon']) < .7 and abs((leggi_iso(e['w'])-leggi_iso(g['w'])).total_seconds()) < 600), None)
         if u: u['s'] = max(u['s'], g['s']); u['src'] += g['src']; u['d'] += ' '+g['d']; u['nf'] = 2; uff.remove(g)
+    for e in ev:   # un riassunto scritto con un bilancio ormai superato non va mostrato
+        if e.get('som') and e['m'] != e.get('somm', e['m']):
+            for k in ('som', 'tit', 'div', 'somh'): e.pop(k, None)
     grandi = [e for e in ev if e['nf'] >= 15 and ORA-leggi_iso(e['agg']) < D.timedelta(hours=48)]
     for e in uff+ev:
         e['loc'] = not rilevante(e); e['ita'] = italia(e); e['sub'] = sottotipo(piano(e.get('o') or e['t'])) if e['c'] == 'trasporti' else ''
