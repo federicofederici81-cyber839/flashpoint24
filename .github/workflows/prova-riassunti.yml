@@ -7,11 +7,11 @@ permissions:
 jobs:
   prova:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
-        modello: ['ggml-org/gemma-4-E4B-it-GGUF', 'unsloth/Qwen3.5-4B-GGUF', 'ggml-org/gemma-3-4b-it-GGUF']
+        modello: ['ggml-org/gemma-4-E4B-it-GGUF', 'unsloth/Qwen3.5-9B-GGUF', 'ggml-org/gemma-4-12B-it-GGUF']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -27,5 +27,5 @@ jobs:
           nohup "$S" -hf "${{ matrix.modello }}" --no-mmproj -c 6144 -np 1 -t 4 --reasoning-budget 0 --port 8080 > server.log 2>&1 &
           for i in $(seq 1 150); do curl -sf localhost:8080/health >/dev/null && break; sleep 4; done
           du -sh modello; curl -s localhost:8080/health; tail -4 server.log | cut -c1-250
-          RIASSUNTI_STAMPA=1 RIASSUNTI_MAX=16 RIASSUNTI_MINUTI=15 python riassumi.py
+          RIASSUNTI_STAMPA=1 RIASSUNTI_MAX=16 RIASSUNTI_MINUTI=20 python riassumi.py
           free -m | head -2; tail -5 server.log | cut -c1-200

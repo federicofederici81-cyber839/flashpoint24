@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scrive un breve riassunto in italiano per gli eventi in mappa, confrontando le testate che ne parlano.
 Usa un modello aperto eseguito sul server di GitHub (llama-server su localhost). Se qualcosa non torna, l'evento resta senza riassunto."""
-import hashlib, json, os, re, sys, time, urllib.request
+import json, os, re, time, urllib.request
 import raccogli as r
 SERVER = os.environ.get('MODELLO_URL', 'http://127.0.0.1:8080')
 MINUTI = float(os.environ.get('RIASSUNTI_MINUTI', '9')); MASSIMO = int(os.environ.get('RIASSUNTI_MAX', '60'))
@@ -12,36 +12,50 @@ SISTEMA = """Sei un redattore di un'agenzia di stampa italiana. Ricevi titoli e 
 "titolo": titolo in italiano corretto e naturale, massimo 85 caratteri, che dice il fatto principale e dove è avvenuto;
 "sommario": 2 o 3 frasi in italiano semplice, massimo 60 parole: che cosa è successo, dove, quando se indicato, conseguenze, e chi lo afferma se la notizia non è confermata;
 "divergenze": una frase se le testate danno numeri o versioni diverse, altrimenti stringa vuota.
+Precisa sempre chi ha compiuto l'azione e chi l'ha subita, senza scambiarli. Il fatto principale deve stare nella prima frase. Non parlare delle testate nel sommario. Non scrivere l'anno.
 Regole: usa solo fatti presenti nei testi; non aggiungere nulla di tuo, nemmeno contesto storico; non copiare frasi intere, riscrivi con parole tue; attribuisci le affermazioni di parte a chi le fa; se i testi parlano di fatti diversi, considera solo quello indicato come principale. Tono neutro, nessun commento. "strike" in contesto militare significa attacco o raid, mai sciopero."""
 SCHEMA = {'type': 'object', 'properties': {k: {'type': 'string', 'maxLength': m} for k, m in (('titolo', 110), ('sommario', 520), ('divergenze', 240))}, 'required': ['titolo', 'sommario', 'divergenze'], 'additionalProperties': False}
-def chiedi(testo, temp):
-    b = json.dumps({'messages': [{'role': 'system', 'content': SISTEMA}, {'role': 'user', 'content': testo}], 'temperature': temp, 'max_tokens': 420, 'response_format': {'type': 'json_schema', 'json_schema': {'name': 'r', 'strict': True, 'schema': SCHEMA}}, 'chat_template_kwargs': {'enable_thinking': False}}).encode()
+VERIFICA = """Sei un verificatore severo. Ricevi delle FONTI e un RIASSUNTO in italiano. Controlla ogni affermazione del riassunto: chi ha fatto cosa, a chi, dove, quante vittime, chi lo dice. Rispondi SOLO con JSON: "errore" = la prima affermazione che le fonti non contengono o contraddicono, citata in poche parole, oppure stringa vuota; "corretto" = true solo se tutte le affermazioni sono sostenute dalle fonti."""
+SCHEMA_V = {'type': 'object', 'properties': {'errore': {'type': 'string', 'maxLength': 160}, 'corretto': {'type': 'boolean'}}, 'required': ['errore', 'corretto'], 'additionalProperties': False}
+def chiedi(testo, temp, sistema=SISTEMA, schema=SCHEMA):
+    b = json.dumps({'messages': [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': testo}], 'temperature': temp, 'max_tokens': 420, 'response_format': {'type': 'json_schema', 'json_schema': {'name': 'r', 'strict': True, 'schema': schema}}, 'chat_template_kwargs': {'enable_thinking': False}}).encode()
     q = urllib.request.Request(SERVER+'/v1/chat/completions', b, {'Content-Type': 'application/json'})
-    with urllib.request.urlopen(q, timeout=150) as x: return json.loads(json.loads(x.read())['choices'][0]['message']['content'])
+    with urllib.request.urlopen(q, timeout=240) as x: return json.loads(json.loads(x.read())['choices'][0]['message']['content'])
 def materiale(e):
-    """Titoli ed estratti, al massimo otto testate diverse, le piu' recenti e quelle con piu' testo per prime."""
+    """Titoli ed estratti di al massimo otto testate: quelli piu' vicini al fatto principale, non i seguiti della vicenda."""
+    base = r.segni(e.get('o') or e['t'])|r.segni(e['t']); ult = max(s['w'] for s in e['src']); lim = r.leggi_iso(ult)-r.D.timedelta(hours=40); cand = []
+    for s in e['src']:
+        t = s.get('t') or ''
+        if not t or r.leggi_iso(s['w']) < lim: continue
+        d = (DESC.get(s['u']) or ['', ''])[1][:330]; tt = t+' '+d; kk = r.nominati(tt); v = len(base & r.segni(tt))+2*bool(r.piano(e['l']) in r.piano(tt))+bool(d)+2*bool(e['m'] and r.vittime(r.piano(t)) == e['m'])
+        if e['iso'] and e['iso'] != 'XX' and kk and e['iso'] not in kk and r.piano(e['l']) not in r.piano(tt): continue
+        cand.append((v, s['w'], s['n'], t, d))
     visti, out = set(), []
-    for s in sorted(e['src'], key=lambda s: (bool(DESC.get(s['u'])), s['w']), reverse=True):
-        t = s.get('t') or ''; k = r.segno_titolo(t)
-        if not t or k in visti or s['n'] in {o[0] for o in out}: continue
-        visti.add(k); out.append((s['n'], s['w'][:16].replace('T', ' '), t, (DESC.get(s['u']) or ['', ''])[1][:330]))
+    for v, w, n, t, d in sorted(cand, reverse=True):
+        k = r.segno_titolo(t)
+        if k in visti or n in {o[0] for o in out} or (out and v < 2): continue
+        visti.add(k); out.append((n, w[:16].replace('T', ' '), t, d))
         if len(out) == 8: break
     return out
 PAROLE = {'un': 1, 'una': 1, 'uno': 1, 'due': 2, 'tre': 3, 'quattro': 4, 'cinque': 5, 'sei': 6, 'sette': 7, 'otto': 8, 'nove': 9, 'dieci': 10, 'undici': 11, 'dodici': 12, 'tredici': 13, 'quattordici': 14, 'quindici': 15, 'venti': 20}
 def numeri(t):
     p = r.piano(t); n = {re.sub(r'[.,](?=\d{3}\b)', '', x).rstrip('.,') for x in re.findall(r'\d[\d.,]*', p)}
     return {x.replace(',', '.') for x in n if x}|{str(v) for w, v in list(r.NUM.items())+list(PAROLE.items()) if v > 1 and re.search(r'\b'+w+r'\b', p)}
-NOTI = {r.piano(w)[:4] for v in r.PAESI.values() for x in [v['n']]+v['a'] for w in x.split()}|{r.piano(w)[:4] for x in list(r.NOMEIT.values())+[a[0] for a in r.CITTA if a[5]] for w in x.split()}|{r.piano(w)[:4] for w in 'Stati Uniti Unione Europea Nazioni Unite Consiglio Sicurezza Organizzazione Mondiale Sanità Natale Capodanno Santo Stefano Casa Bianca Pentagono Cremlino Parlamento Senato Croce Rossa Medio Oriente America Latina Africa Asia Europa Nord Sud Est Ovest Mar Mare Oceano Golfo Stretto Costa Protezione Civile Guardia Costiera Difesa Esteri Interni Ministero Ministro Presidente Governo Esercito Marina Aeronautica Stato Repubblica Onu Oms Ue Nato'.split()}
+NOTI = {r.piano(w)[:4] for x in list(r.NOMEIT.values())+[a[0] for a in r.CITTA if a[5]] for w in x.split()}|{r.piano(w)[:4] for w in 'Stati Uniti Unione Europea Nazioni Unite Consiglio Sicurezza Organizzazione Mondiale Sanità Natale Capodanno Santo Stefano Casa Bianca Pentagono Cremlino Parlamento Senato Croce Rossa Medio Oriente America Latina Africa Asia Europa Nord Sud Est Ovest Mar Mare Oceano Golfo Stretto Costa Protezione Civile Guardia Costiera Difesa Esteri Interni Ministero Ministro Presidente Governo Esercito Marina Aeronautica Stato Repubblica Onu Oms Ue Nato'.split()}
 def controlla(x, fonti, e):
     """Respinge riassunti con numeri o nomi che non compaiono nelle fonti, troppo lunghi o copiati."""
     tutto = ' '.join(a+' '+t+' '+d+' '+w for a, w, t, d in fonti); som = x['sommario'].strip(); par = som.split()
     if not 10 <= len(par) <= 85 or not 12 <= len(x['titolo']) <= 115: return 'lunghezza'
     if not som.endswith(('.', '»', '"')): return 'troncato'
+    # ogni Paese o popolo citato deve esserci anche nelle fonti: ferma errori come 'Svezia' al posto di 'Saudi'
+    pf = set(r.nominati(tutto))|{e['iso']}|{c[1] for w in re.findall(r"[A-ZÀ-Ž][\w'-]+(?: [A-ZÀ-Ž][\w'-]+)?", tutto) for c in r.IC.get(w, [])[:1]}
+    for k in r.nominati(x['titolo']+'. '+som+' '+x['divergenze']):
+        if k not in pf: return 'Paese '+k
     amm = numeri(tutto)|({str(e['m'])} if e['m'] else set())
     for n in numeri(x['titolo']+' '+som+' '+x['divergenze'])-amm:
         if n in ('2', '3') : continue
         return 'numero '+n
-    base = {w[:4] for w in re.findall(r"[a-z0-9]{3,}", r.piano(tutto))}|NOTI
+    base = {r.piano(w)[:4] for k in pf if k in r.PAESI for y in [r.PAESI[k]['n']]+r.PAESI[k]['a']+r.PAESI[k]['cap'] for w in y.split()}|{w[:4] for w in re.findall(r"[a-z0-9]{3,}", r.piano(tutto))}|NOTI
     for f in re.split(r'(?<=[.!?:])\s+', som):
         for w in re.findall(r"(?<=[\s'’(«\"])[A-ZÀ-Ž][\wÀ-ž-]{3,}", f):
             if r.piano(w)[:4] not in base: return 'nome '+w
@@ -67,7 +81,11 @@ def main():
             try: x = chiedi(testo, temp)
             except Exception as err: motivo = repr(err)[:80]; continue
             motivo = controlla(x, fonti, e)
-            if not motivo: break
+            if not motivo:
+                try: v = chiedi('FONTI\n'+testo+'\n\nRIASSUNTO\n'+x['titolo']+'. '+x['sommario']+(' '+x['divergenze'] if x['divergenze'] else ''), 0, VERIFICA, SCHEMA_V)
+                except Exception as err: motivo = 'verifica '+repr(err)[:60]; continue
+                if v['corretto'] or not v['errore'].strip(): break
+                motivo = 'verifica: '+v['errore']
         if motivo: no += 1; print('  scartato:', motivo, '|', e['t'][:70], '|', (x['sommario'] if 'x' in dir() else '')[:200]); continue
         div = x['divergenze'].strip(); div = '' if len(div) < 15 or len(fonti) < 2 or re.search(r'nessun|non (?:ci sono|emergono|si rilevano|presentano)|concord', div.lower()) else div
         e.update(tit=x['titolo'].strip().rstrip('.'), som=x['sommario'].strip(), div=div, somh=impronta(e), somn=len(fonti), somw=r.iso(r.D.datetime.now(r.D.timezone.utc))); ok += 1
