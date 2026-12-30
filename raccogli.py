@@ -563,6 +563,9 @@ def main():
     for g in [e for e in uff if e['id'].startswith('gdacs-EQ')]:
         u = next((e for e in uff if e['src'][0]['n'] == 'USGS' and abs(e['lat']-g['lat']) < .7 and abs(e['lon']-g['lon']) < .7 and abs((leggi_iso(e['w'])-leggi_iso(g['w'])).total_seconds()) < 600), None)
         if u: u['s'] = max(u['s'], g['s']); u['src'] += g['src']; u['d'] += ' '+g['d']; u['nf'] = 2; uff.remove(g)
+    for e in ev:   # un riassunto scritto con un bilancio ormai superato non va mostrato
+        if e.get('som') and e['m'] != e.get('somm', e['m']):
+            for k in ('som', 'tit', 'div', 'somh'): e.pop(k, None)
     grandi = [e for e in ev if e['nf'] >= 15 and ORA-leggi_iso(e['agg']) < D.timedelta(hours=48)]
     for e in uff+ev:
         e['loc'] = not rilevante(e); e['ita'] = italia(e); e['sub'] = sottotipo(piano(e.get('o') or e['t'])) if e['c'] == 'trasporti' else ''

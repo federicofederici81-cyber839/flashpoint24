@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        modello: ['ggml-org/gemma-4-E4B-it-GGUF', 'unsloth/Qwen3.5-9B-GGUF', 'ggml-org/gemma-4-12B-it-GGUF']
+        modello: ['ggml-org/gemma-4-E4B-it-GGUF:Q4_0', 'ggml-org/gemma-4-E4B-it-GGUF:Q8_0']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -23,9 +23,8 @@ jobs:
           B=$(curl -sL https://github.com/ggml-org/llama.cpp/releases/latest/download/nightly-tag.txt); echo "llama.cpp $B"
           mkdir -p modello && curl -sL "https://github.com/ggml-org/llama.cpp/releases/download/$B/llama-$B-bin-ubuntu-x64.tar.gz" | tar xz -C modello
           S=$(find modello -name llama-server -type f | head -1); export LLAMA_CACHE=$PWD/modello/pesi HF_HOME=$PWD/modello/hf
-          curl -s "https://huggingface.co/api/models/${{ matrix.modello }}" | python -c "import json,sys;d=json.load(sys.stdin);print(d.get('error') or [x['rfilename'] for x in d['siblings'] if 'gguf' in x['rfilename']])"
           nohup "$S" -hf "${{ matrix.modello }}" --no-mmproj -c 6144 -np 1 -t 4 --reasoning-budget 0 --port 8080 > server.log 2>&1 &
           for i in $(seq 1 150); do curl -sf localhost:8080/health >/dev/null && break; sleep 4; done
           du -sh modello; curl -s localhost:8080/health; tail -4 server.log | cut -c1-250
-          RIASSUNTI_STAMPA=1 RIASSUNTI_MAX=16 RIASSUNTI_MINUTI=20 python riassumi.py
+          RIASSUNTI_STAMPA=1 RIASSUNTI_MAX=24 RIASSUNTI_MINUTI=16 python riassumi.py
           free -m | head -2; tail -5 server.log | cut -c1-200
