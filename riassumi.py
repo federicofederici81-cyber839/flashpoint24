@@ -15,8 +15,8 @@ SISTEMA = """Sei un redattore di un'agenzia di stampa italiana. Ricevi titoli e 
 Precisa sempre chi ha compiuto l'azione e chi l'ha subita, senza scambiarli. Il fatto principale deve stare nella prima frase. Non parlare delle testate nel sommario. Non scrivere l'anno. Evita frasi vaghe come "ha causato vittime" o "alcune fonti riportano": scrivi il numero e, se cambia tra le testate, scrivi "tra 12 e 28 morti". Se qualcosa è solo minacciato o previsto, non presentarlo come avvenuto. Una calca è una calca, non "una folla".
 Regole: usa solo fatti presenti nei testi; non aggiungere nulla di tuo, nemmeno contesto storico; non copiare frasi intere, riscrivi con parole tue; attribuisci le affermazioni di parte a chi le fa; se i testi parlano di fatti diversi, considera solo quello indicato come principale. Tono neutro, nessun commento. "strike" in contesto militare significa attacco o raid, mai sciopero."""
 SCHEMA = {'type': 'object', 'properties': {k: {'type': 'string', 'maxLength': m} for k, m in (('titolo', 110), ('sommario', 520), ('divergenze', 240))}, 'required': ['titolo', 'sommario', 'divergenze'], 'additionalProperties': False}
-def chiedi(testo, temp):
-    b = json.dumps({'messages': [{'role': 'system', 'content': SISTEMA}, {'role': 'user', 'content': testo}], 'temperature': temp, 'max_tokens': 420, 'response_format': {'type': 'json_schema', 'json_schema': {'name': 'r', 'strict': True, 'schema': SCHEMA}}, 'chat_template_kwargs': {'enable_thinking': False}}).encode()
+def chiedi(testo, temp, sistema=None, schema=None, massimo=420):
+    b = json.dumps({'messages': [{'role': 'system', 'content': sistema or SISTEMA}, {'role': 'user', 'content': testo}], 'temperature': temp, 'max_tokens': massimo, 'response_format': {'type': 'json_schema', 'json_schema': {'name': 'r', 'strict': True, 'schema': schema or SCHEMA}}, 'chat_template_kwargs': {'enable_thinking': False}}).encode()
     q = urllib.request.Request(SERVER+'/v1/chat/completions', b, {'Content-Type': 'application/json'})
     with urllib.request.urlopen(q, timeout=240) as x: return json.loads(json.loads(x.read())['choices'][0]['message']['content'])
 def materiale(e):
@@ -75,10 +75,56 @@ def controlla(x, fonti, e):
         if ' '+' '.join(' '.join(it[i:i+11]).split())+' ' in fonte: return 'copiato'
     if re.search(r'\bscioper', r.piano(som)) and not re.search(r'scioper|general strike|huelga|greve|union|workers', r.piano(tutto)): return 'sciopero'
     return ''
+# ---------- vaglio: entra solo la geopolitica ----------
+SI = ('guerra', 'diplomazia', 'potere', 'sicurezza', 'crisi_umanitaria')
+NO = ('commento', 'storia_o_bilancio', 'cronaca', 'politica_locale', 'disastro_o_salute', 'economia_o_tecnologia', 'costume')
+VAGLIO = """Sei il caporedattore di un osservatorio di geopolitica. Per ogni notizia numerata scegli UN tipo e scrivi il titolo in italiano.
+Tipi che entrano, solo se la notizia racconta un FATTO NUOVO, accaduto o annunciato ora:
+- guerra: attacchi, raid, combattimenti, tregue, terrorismo, gruppi armati, armi e truppe
+- diplomazia: rapporti tra Stati, trattati, sanzioni, dazi, ambasciatori, ONU, NATO, UE, scambi di prigionieri, dichiarazioni ufficiali di un governo verso un altro
+- potere: elezioni nazionali, colpi di Stato, crisi di governo, cambi al vertice di uno Stato, proteste o repressione che toccano il potere nazionale
+- sicurezza: spionaggio, attacchi informatici contro governi, difesa o reti nazionali, sabotaggi, energia strategica, assassinii politici
+- crisi_umanitaria: profughi, carestia, aiuti, ma solo se causati da guerra o da decisioni di Stati
+Tipi che NON entrano:
+- commento: opinioni, analisi, editoriali, interviste, domande, reazioni di esperti, artisti o cittadini, reportage di atmosfera, storie personali dentro una guerra
+- storia_o_bilancio: anniversari, cronologie, fatti di anni passati, riepiloghi di fine anno
+- cronaca: crimini comuni, processi a privati, incidenti, crolli, spettacolo di piazza
+- politica_locale: comuni, regioni, beghe di partito, dimissioni di singoli parlamentari o ministri minori, scandali di biglietti o rimborsi
+- disastro_o_salute: meteo, terremoti, epidemie
+- economia_o_tecnologia: aziende, borsa, consigli contro gli hacker, furti di dati a imprese
+- costume: cultura, sport, religione, curiosita
+Nel dubbio scegli un tipo che NON entra. Attento alle parole usate in senso figurato: "bufera", "terremoto", "guerra", "golpe", "bomba" spesso non sono fatti reali.
+Titolo: italiano corretto e naturale, massimo 100 caratteri, fedele all'originale. Non cambiare chi ha fatto cosa, i numeri, i nomi. Se e' una affermazione di parte, di' chi lo afferma. "strike" militare e' un attacco, "ceasefire" e' cessate il fuoco, "toll" e' il bilancio."""
+VSCHEMA = {'type': 'object', 'properties': {'notizie': {'type': 'array', 'items': {'type': 'object', 'properties': {'n': {'type': 'integer'}, 'tipo': {'type': 'string', 'enum': list(SI+NO)}, 'titolo': {'type': 'string', 'maxLength': 130}}, 'required': ['n', 'tipo', 'titolo'], 'additionalProperties': False}}}, 'required': ['notizie'], 'additionalProperties': False}
+def titolo_ok(x, e):
+    o = ' '.join([e.get('o') or e['t'], e['t']]+[s.get('t') or '' for s in e['src'][-6:]]); t = x.strip().rstrip('.')
+    if not 15 <= len(t) <= 125 or numeri(t)-numeri(o)-{'2', '3'} or set(r.nominati(t))-set(r.nominati(o))-{e['iso']}: return ''
+    if attaccanti(t)-attaccanti(o) and attaccanti(o): return ''
+    v = r.vittime(r.piano(t)); return '' if v and v != e['m'] and v not in {r.vittime(r.piano(y)) for y in [o]+[s.get('t') or '' for s in e['src']]} else t
+def vaglia(d, minuti):
+    """Legge il senso di ogni candidata e scrive il verdetto in 'gv' (fascia di conferme, 1 o 0, tipo)."""
+    ev = [e for e in d['events'] if not e.get('uff') and not e.get('nasc')]; r.mostra(d['events']); da = [e for e in ev if r.da_vagliare(e)]
+    da.sort(key=lambda e: (bool(e.get('gv')), -e['nf'], -e['s'])); t0 = time.time(); fatte = si = 0; print(f'{len(da)} notizie da vagliare')
+    for i in range(0, len(da), 8):
+        if time.time()-t0 > minuti*60: print('vaglio: tempo esaurito'); break
+        lotto = da[i:i+8]; righe = []
+        for n, e in enumerate(lotto, 1):
+            x = next((DESC[s['u']][1] for s in reversed(e['src']) if s['u'] in DESC), ''); righe.append(f"{n}. {(e.get('o') or e['t'])[:190]}"+(f" — {x[:170]}" if x else ''))
+        try: out = chiedi('\n'.join(righe), .1, VAGLIO, VSCHEMA, 700)['notizie']
+        except Exception as err: print('  lotto saltato:', repr(err)[:100]); continue
+        visti = set()
+        for x in out:
+            if not 1 <= x['n'] <= len(lotto) or x['n'] in visti: continue
+            visti.add(x['n']); e = lotto[x['n']-1]; ok = x['tipo'] in SI; e['gv'] = [r.fascia(e), int(ok), x['tipo']]; e['tvk'] = r.segno_titolo(e.get('o') or e['t']); e.pop('tv', None); fatte += 1; si += ok
+            if ok:
+                t = titolo_ok(x['titolo'], e)
+                if t: e['tv'] = t
+            print(f"  {'SI' if ok else 'NO'} {x['tipo'][:12]:12} n{e['nf']} {e['iso'] or '--'} | {(e.get('o') or e['t'])[:110]}"+(f" => {e.get('tv') or 'titolo respinto: '+x['titolo'][:110]}" if ok else ''))
+    r.mostra(d['events']); d['attesa'] = sum(1 for e in ev if e['loc'] and r.da_vagliare(e)); print(f'vaglio: {fatte} lette, {si} geopolitiche, in {time.time()-t0:.0f} secondi')
 def impronta(e): return f"{e['m']}|{e['pos']}|{e['l']}|{min(e['nf'], 3) if e['nf'] < 4 else len(bin(e['nf']))}|{e['v']}"
 def main():
-    d = json.loads(F.read_text()); t0 = time.time(); ok = no = 0
-    da = [e for e in d['events'] if not e.get('uff') and not e.get('nasc') and (not e.get('loc') or e.get('ita')) and e.get('somh') != impronta(e)]
+    d = json.loads(F.read_text()); vaglia(d, float(os.environ.get('VAGLIO_MINUTI', '13'))); F.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':'))); t0 = time.time(); ok = no = 0
+    da = [e for e in d['events'] if not e.get('uff') and not e.get('nasc') and not e.get('loc') and e.get('somh') != impronta(e)]
     da.sort(key=lambda e: (bool(e.get('som')), e['nf'] < 2, -e['s'], -e['nf']))
     print(f'{len(da)} eventi da riassumere')
     for e in da[:MASSIMO]:

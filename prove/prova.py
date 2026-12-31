@@ -45,6 +45,9 @@ c=[e for e in d if e['iso']=='CM'];assert len(c)==1 and c[0]['lt']=='it' and c[0
 u=[e for e in d if e['iso']=='UA'];assert len(u)==2,u
 assert next(e for e in d if e['id']=='us1')['iso']=='GR'
 for e in d: print(e['s'],e['c'],e['p'] or 'senza posizione',e['l'],e['v'],e['nf'],'|',e['t'])
-L={e['t']:e['loc'] for e in d};assert L['Rapina in una farmacia, due arrestati'] and L['Terremoto M 5,3'] and not L['Terremoto M 6,6'] and not c[0]['loc']
-I={e['t']:(e['ita'],e['loc'],e['s']) for e in d if e['iso']=='IT'};assert I["Scossa di terremoto nell'Alta: 2.8 la magnitudo, epicentro a Grantorto"]==(True,True,1) and not I['Incendio in una casa a Treviso, due intossicati'][0]
+L={e['t']:(e['loc'],e['alt']) for e in d};assert L['Rapina in una farmacia, due arrestati']==(True,False) and L['Terremoto M 5,3']==(True,False) and L['Terremoto M 6,6']==(True,True) and (c[0]['loc'],c[0]['alt'])==(True,True)
+assert not next(e for e in d if e['iso']=='CU')['loc'] and all(e['loc'] for e in u),[(e['t'],e['loc'],e['nf']) for e in u]   # due testate: entra; una sola: aspetta il vaglio
+import raccogli as r
+for t in ("Nessun biglietto ai politici, bufera sul concerto di Capodanno","Terremoto nella Lega, Salvini commissaria 18 sezioni"): assert r.categoria(t) is None,t
+assert r.categoria("Bufera di neve su Bologna, strade chiuse")=='meteo' and r.posizione("Uman hospital damaged in Russian attack")[0]=='UA'
 print('TUTTO A POSTO')

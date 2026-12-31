@@ -1,0 +1,28 @@
+name: Prova filtro geopolitico
+on:
+  push:
+    branches: [prova-geo]
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache/restore@v6
+        with: {path: modelli, key: modelli-argos-2}
+      - uses: actions/cache/restore@v6
+        with: {path: stato, key: estratti-nuovo, restore-keys: estratti-}
+      - run: python raccogli.py "https://federicofederici81-cyber839.github.io/flashpoint24"
+      - uses: actions/cache/restore@v6
+        with: {path: modello, key: gemma-4-E4B-Q8-b13368}
+      - run: |
+          S=$(find modello -name llama-server -type f | head -1)
+          nohup "$S" -m modello/gemma.gguf -c 6144 -np 1 -t 4 --reasoning-budget 0 --host 127.0.0.1 --port 8080 > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf 127.0.0.1:8080/health > /dev/null && break; sleep 3; done
+          RIASSUNTI_STAMPA=1 RIASSUNTI_MINUTI=1 VAGLIO_MINUTI=20 python -u riassumi.py
+      - run: python prove/rassegna.py
+      - uses: actions/upload-artifact@v5
+        with: {name: eventi, path: sito/eventi.json}
