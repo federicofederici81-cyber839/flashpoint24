@@ -19,11 +19,13 @@
    },
    "fiducia": "Media nella direzione, bassa nel numero.",
    "punti": [
-    "Le tregue festive non sono l'inizio della pace: Mosca rifiuta un cessate il fuoco permanente prima di un accordo.",
-    "Il fronte favorisce Kiev, le retrovie favoriscono Mosca: l'avanzata russa è quasi ferma, ma energia e difesa aerea ucraine sono molto esposte.",
-    "I fondi europei già approvati per Kiev coprono solo la prima metà del 2027. La decisione sul nuovo prestito è attesa a gennaio.",
+    "Le tregue festive non sono l'inizio della pace. La seconda è in vigore dal 31 dicembre al 2 gennaio, ma Mosca accusa già Kiev di violarla e poche ore prima aveva colpito la rete elettrica ucraina. Lavrov ha escluso un cessate il fuoco permanente prima di un accordo.",
+    "Il fronte favorisce Kiev: tra il 23 novembre e il 21 dicembre la Russia ha perso circa 180 km² netti (dati DeepState). Le retrovie favoriscono Mosca: energia e difesa aerea ucraine sono molto esposte.",
+    "A Kiev mancano circa 64 miliardi di euro per il 2027. I leader europei decidono il 21 gennaio su un prestito da 45 miliardi. Anche con quello, secondo Euromaidan Press, ne mancherebbero circa 19.",
+    "I colloqui producono risultati umanitari, non politici: a dicembre sono tornati a casa più di 3.400 prigionieri, lo scambio più grande della guerra. Un nuovo incontro è previsto ad Abu Dhabi a gennaio.",
     "Il Donbas blocca i negoziati, ma ottenerlo potrebbe non bastare a Putin.",
-    "La prima finestra realistica è la primavera, dopo gli effetti dell'inverno."
+    "La prima finestra realistica è la primavera, dopo gli effetti dell'inverno.",
+    "In Russia il 68% vuole passare ai negoziati, il massimo mai registrato da Levada, ma il 71% sostiene ancora l'esercito."
    ],
    "scenari": [
     [
@@ -115,7 +117,8 @@
      "id": "avanzata",
      "s": "2027-03-31",
      "e": "Guadagno netto russo sotto 400 km² nel trimestre (DeepState)",
-     "p": 80
+     "p": 85,
+     "prima": 80
     },
     {
      "id": "mob-mar",
@@ -170,7 +173,8 @@
      "id": "nato",
      "s": "2027-12-31",
      "e": "Almeno 100 soldati russi entrano in modo ostile in Polonia o nei Baltici",
-     "p": 6
+     "p": 8,
+     "prima": 6
     }
    ],
    "definizione": "Cessate il fuoco generale: entrambi i governi annunciano lo stop alle ostilità di terra, aria e mare, per 30 giorni nessuno lo dichiara finito e almeno due tra ONU, Reuters, AP e ISW lo descrivono come in vigore. Le violazioni locali non lo annullano.",
@@ -198,9 +202,12 @@
     "Le perdite reali: le stime sui russi uccisi vanno da 450 mila a 700 mila."
    ],
    "dubbi": [
-    "Metaculus, un sito di previsioni, implica circa il 47% entro fine 2027: questa scheda è molto più pessimista. Se sbaglia, è probabile che sbagli così.",
+    "Metaculus, un sito di previsioni, implica circa il 47% entro fine 2027 e il 25% già entro aprile: questa scheda è molto più pessimista. Se sbaglia, è probabile che sbagli così.",
     "Le fonti lette sono in maggioranza occidentali o ucraine.",
-    "Imprevisti come la morte di un leader o un incidente nucleare non sono nel calcolo."
+    "Imprevisti come la morte di un leader o un incidente nucleare non sono nel calcolo.",
+    "Sull'ingresso di truppe russe in Polonia o nei Baltici i previsori di Sentinel danno il 14%, qui 8%.",
+    "Dmitrij Trenin, analista vicino alle posizioni russe, vede la fine della guerra entro uno o due anni, ma solo alle condizioni di Mosca.",
+    "Le ultime correzioni non sono state ricontrollate dal secondo agente."
    ],
    "segnali": [
     {
@@ -249,8 +256,12 @@
      "v": "Rischio di allargamento"
     }
    ],
-   "metodo": "52 pagine o documenti aperti, tramite estrazione automatica del testo. Fatti separati dalle affermazioni di parte, ipotesi concorrenti confrontate con le prove contrarie, frequenze storiche da 95 guerre tra Stati. Un secondo agente Claude ha poi cercato di smontare le conclusioni.",
+   "metodo": "52 pagine o documenti aperti in origine, tramite estrazione automatica del testo. Il 31 dicembre 6 testi decisivi sono stati letti per intero. Fatti separati dalle affermazioni di parte, ipotesi concorrenti confrontate con le prove contrarie, frequenze storiche da 95 guerre tra Stati. Un secondo agente Claude ha poi cercato di smontare le conclusioni.",
    "registro": [
+    [
+     "2026-12-31",
+     "Rilettura completa delle fonti decisive. Tregua generale confermata al 27%. Precisati il fronte, dove nell'ultimo mese la Russia ha perso terreno, e il buco nei conti ucraini. Avanzata russa sotto 400 km² dall'80% all'85%, truppe russe in un Paese NATO dal 6% all'8%."
+    ],
     [
      "2026-12-31",
      "Precisata la definizione dei primi due scenari, che non coprivano tutti i casi. Nessuna percentuale cambiata."
@@ -262,7 +273,7 @@
    ],
    "fonti": [
     [
-     "Russia Matters, 23 dicembre",
+     "Russia Matters, 23 dicembre (in parte)",
      "https://www.russiamatters.org/news/russia-ukraine-war-report-card/russia-ukraine-war-report-card-dec-23-2026"
     ],
     [
@@ -274,7 +285,7 @@
      "https://www.levada.ru/2026/12/01/konflikt-s-ukrainoi-v-noyabre-2026-goda/"
     ],
     [
-     "Missione ONU, novembre",
+     "Missione ONU, novembre (estratto)",
      "https://ukraine.ohchr.org/sites/default/files/2026-12/Ukraine_protection_of_civilians_in_armed_conflict_November_ENG.pdf"
     ],
     [
@@ -286,12 +297,20 @@
      "https://euromaidanpress.com/2026/12/23/ukraines-war-budget-still-lacks-tens-of-billions-for-2027-imf-releases-1-6-billion-and-its-new-conditions-start-with-taxes/"
     ],
     [
-     "Fortna, durata delle tregue",
+     "Fortna, durata delle tregue (estratto)",
      "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/70A924CC6B4785C30BADF415244FFA1F/S0020818303572046a.pdf/scraps-of-paper-agreements-and-the-durability-of-peace.pdf"
     ],
     [
      "Previsioni Metaculus e Sentinel",
      "https://confido.institute/predictions-2027.html"
+    ],
+    [
+     "AP su Local10, tregua di Capodanno e prigionieri",
+     "https://www.local10.com/news/world/2026/12/31/russia-and-ukraine-enter-2-day-new-year-ceasefire-and-aim-to-swap-more-prisoners/"
+    ],
+    [
+     "Reuters, accuse di violazione (estratto)",
+     "https://www.internazionale.it/ultime-notizie-reuters/2026/12/31/russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged"
     ]
    ],
    "breve": "Tregua generale entro il 2027: 27%.",
@@ -299,6 +318,16 @@
     "Punto di partenza: le guerre lunghe dopo il 1945 sono finite in circa il 24% dei casi all'anno, il 34% se si parte dal 1823.",
     "Alzano la stima: colloqui attivi, tregue festive, avanzata russa quasi nulla, soglia di soli 30 giorni.",
     "La abbassano: il rifiuto russo di una tregua prima dell'accordo, nessuna concessione di Mosca, un bilancio russo di guerra per il 2027."
+   ],
+   "date": [
+    [
+     "2027-01-06",
+     "Terza tregua festiva, fino all'8 gennaio"
+    ],
+    [
+     "2027-01-21",
+     "I leader europei discutono il prestito da 45 miliardi a Kiev"
+    ]
    ]
   },
   {
@@ -395,7 +424,7 @@
      "s": "2027-03-31",
      "e": "Stati Uniti o Israele riprendono una campagna aerea su larga scala contro l'Iran: attacchi sul territorio iraniano per almeno tre giorni consecutivi (Reuters o AP)",
      "p": 50,
-     "nota": "Sostituisce «bombardano l'Iran» (38%), scritta male: raid americani limitati sono già avvenuti in autunno."
+     "nota": "Sostituisce «bombardano l'Iran» (38%), scritta male: raid americani limitati sono stati segnalati già in autunno."
     },
     {
      "id": "l-g-mar",
