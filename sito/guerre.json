@@ -30,12 +30,12 @@
    "scenari": [
     [
      "Logoramento",
-     54,
+     52,
      "Nessuna tregua generale in vigore da almeno 30 giorni e nessuno degli eventi dell'intensificazione"
     ],
     [
      "Intensificazione",
-     25,
+     27,
      "Nessuna tregua generale in vigore da almeno 30 giorni e nel 2027 c'è stata una mobilitazione russa di almeno 100.000 uomini, la presa di tutto il Donetsk o un attacco con morti in un Paese NATO"
     ],
     [
@@ -173,8 +173,7 @@
      "id": "nato",
      "s": "2027-12-31",
      "e": "Almeno 100 soldati russi entrano in modo ostile in Polonia o nei Baltici",
-     "p": 8,
-     "prima": 6
+     "p": 6
     }
    ],
    "definizione": "Cessate il fuoco generale: entrambi i governi annunciano lo stop alle ostilità di terra, aria e mare, per 30 giorni nessuno lo dichiara finito e almeno due tra ONU, Reuters, AP e ISW lo descrivono come in vigore. Le violazioni locali non lo annullano.",
@@ -202,12 +201,12 @@
     "Le perdite reali: le stime sui russi uccisi vanno da 450 mila a 700 mila."
    ],
    "dubbi": [
-    "Metaculus, un sito di previsioni, implica circa il 47% entro fine 2027 e il 25% già entro aprile: questa scheda è molto più pessimista. Se sbaglia, è probabile che sbagli così.",
+    "Metaculus, un sito di previsioni, indica date da cui ricavo circa il 47% entro fine 2027 e il 25% entro aprile: questa scheda è molto più pessimista. Se sbaglia, è probabile che sbagli così.",
     "Le fonti lette sono in maggioranza occidentali o ucraine.",
     "Imprevisti come la morte di un leader o un incidente nucleare non sono nel calcolo.",
-    "Sull'ingresso di truppe russe in Polonia o nei Baltici i previsori di Sentinel danno il 14%, qui 8%.",
+    "Sull'ingresso di truppe russe in Polonia o nei Baltici i previsori di Sentinel danno il 14%, qui 6%.",
     "Dmitrij Trenin, analista vicino alle posizioni russe, vede la fine della guerra entro uno o due anni, ma solo alle condizioni di Mosca.",
-    "Le ultime correzioni non sono state ricontrollate dal secondo agente."
+    "Il secondo agente, senza vedere la scheda, dà 1,5% a truppe russe in Polonia o nei Baltici e 9% a un accordo politico, qui 5%."
    ],
    "segnali": [
     {
@@ -258,6 +257,10 @@
    ],
    "metodo": "52 pagine o documenti aperti in origine, tramite estrazione automatica del testo. Il 31 dicembre 6 testi decisivi sono stati letti per intero. Fatti separati dalle affermazioni di parte, ipotesi concorrenti confrontate con le prove contrarie, frequenze storiche da 95 guerre tra Stati. Un secondo agente Claude ha poi cercato di smontare le conclusioni.",
    "registro": [
+    [
+     "2026-12-31",
+     "Secondo controllo separato. Intensificazione dal 25% al 27%, logoramento dal 54% al 52%. Annullato l'aumento all'8% sulle truppe russe in un Paese NATO: non c'era un fatto nuovo, torna al 6%."
+    ],
     [
      "2026-12-31",
      "Rilettura completa delle fonti decisive. Tregua generale confermata al 27%. Precisati il fronte, dove nell'ultimo mese la Russia ha perso terreno, e il buco nei conti ucraini. Avanzata russa sotto 400 km² dall'80% all'85%, truppe russe in un Paese NATO dal 6% all'8%."
@@ -340,12 +343,12 @@
    ],
    "cerca": "hezbollah|hizbollah|hizbullah|leban\\w*|\\bliban\\w*|\\bbeirut\\b|litani|unifil|judicial council|israeli (?:strike|army|raid|withdraw)\\w*",
    "agg": "2026-12-31",
-   "breve": "Ritorno alla guerra aperta entro il 2027: 36%.",
+   "breve": "Ritorno alla guerra aperta entro il 2027: 34%.",
    "sintesi": "La tregua di giugno esiste, ma è violata: Israele colpisce e occupa una parte del Sud, Hezbollah non disarma.",
    "chiave": {
-    "p": 36,
-    "da": 19,
-    "a": 56,
+    "p": 34,
+    "da": 18,
+    "a": 54,
     "e": "Probabilità che entro il 31 dicembre 2027 torni la guerra aperta tra Israele e Hezbollah: almeno 150 morti in Libano in 30 giorni."
    },
    "fiducia": "Bassa, perché molto dipende da una nuova campagna contro l'Iran, che Trump sta valutando in questi giorni.",
@@ -353,7 +356,7 @@
     "La guerra ripresa il 2 marzo 2026 ha ucciso 4.397 persone in Libano (ministero della Salute, 27 dicembre). Il ministero non distingue civili e combattenti. Quasi tutte sono morte prima della tregua di giugno.",
     "Da giugno il livello dello scontro è molto più basso. Dal 20 giugno al 20 ottobre Hezbollah non ha rivendicato attacchi, secondo l'ONU, ma ci sono state ostilità sporadiche. Israele ha continuato a colpire.",
     "A fine dicembre Israele ha alzato il tiro. Il 26 ha ucciso il capo militare di Hezbollah a sud di Beirut, il 27 ha colpito la Bekaa e il 30 un autobus nel Nord. Israele dice che portava armi, l'esercito libanese non ne ha trovate a un primo esame.",
-    "Il 30 dicembre Trump ha riunito i consiglieri su un nuovo grande attacco all'Iran. Non ha deciso e i consiglieri sono divisi. Israele, secondo il New York Times, è al massimo livello di allerta. La guerra di marzo in Libano era nata proprio dall'attacco all'Iran.",
+    "Il 30 dicembre Trump ha riunito i consiglieri su un nuovo grande attacco all'Iran. Non ha deciso e i consiglieri sono divisi. Israele, secondo il New York Times, è al massimo livello di allerta. La guerra di marzo in Libano era nata dall'attacco all'Iran; a luglio, però, dodici giorni di raid americani sull'Iran non l'hanno riaperta.",
     "L'accordo del 26 giugno tra Israele, Libano e Stati Uniti lega il ritiro israeliano al disarmo di Hezbollah, che lo ha respinto. Israele ha lasciato una sola località, a luglio, e l'8 agosto vi è rientrato.",
     "Lo scontro si è spostato anche dentro il Libano: dal 1° dicembre Hezbollah protesta contro il governo per un processo su un carico di esplosivi. Oltre 150 agenti feriti. Il 20 dicembre una sparatoria dopo un corteo ha fatto uno o due morti, secondo le fonti.",
     "Dal 1° gennaio la missione ONU UNIFIL non ha più mandato e non c'è ancora un sostituto."
@@ -362,12 +365,12 @@
    "scenari": [
     [
      "Guerra aperta",
-     36,
+     34,
      "In un momento qualsiasi del 2027 almeno 150 morti in Libano in 30 giorni per attacchi israeliani"
     ],
     [
      "Tregua violata",
-     42,
+     46,
      "Niente guerra aperta e Israele resta nel Sud, con meno di cinque nuove località restituite"
     ],
     [
@@ -377,7 +380,7 @@
     ],
     [
      "Ritiro completo",
-     9,
+     7,
      "Niente guerra aperta e Israele annuncia che tutte le truppe hanno lasciato il Libano"
     ]
    ],
@@ -398,8 +401,8 @@
      "id": "l-g-gen",
      "s": "2027-01-31",
      "e": "Torna la guerra aperta: tra il 1° gennaio e la scadenza, almeno 150 morti in Libano in 30 giorni consecutivi per attacchi israeliani",
-     "p": 7,
-     "prima": 5
+     "p": 6,
+     "prima": 7
     },
     {
      "id": "l-onu",
@@ -422,16 +425,16 @@
     {
      "id": "l-iran-campagna",
      "s": "2027-03-31",
-     "e": "Stati Uniti o Israele riprendono una campagna aerea su larga scala contro l'Iran: attacchi sul territorio iraniano per almeno tre giorni consecutivi (Reuters o AP)",
+     "e": "Tra il 1° gennaio e la scadenza Stati Uniti o Israele colpiscono il territorio iraniano per almeno tre giorni consecutivi, e Reuters o AP parlano di campagna o operazione su larga scala, non di soli raid di autodifesa",
      "p": 50,
-     "nota": "Sostituisce «bombardano l'Iran» (38%), scritta male: raid americani limitati sono stati segnalati già in autunno."
+     "nota": "Vale anche una campagna iniziata il 31 dicembre, se i tre giorni cadono nel 2027"
     },
     {
      "id": "l-g-mar",
      "s": "2027-03-31",
      "e": "Torna la guerra aperta: tra il 1° gennaio e la scadenza, almeno 150 morti in Libano in 30 giorni consecutivi per attacchi israeliani",
-     "p": 19,
-     "prima": 14
+     "p": 18,
+     "prima": 19
     },
     {
      "id": "l-civile-mar",
@@ -443,8 +446,8 @@
      "id": "l-g-giu",
      "s": "2027-06-30",
      "e": "Torna la guerra aperta: tra il 1° gennaio e la scadenza, almeno 150 morti in Libano in 30 giorni consecutivi per attacchi israeliani",
-     "p": 27,
-     "prima": 23
+     "p": 25,
+     "prima": 27
     },
     {
      "id": "l-rit-giu",
@@ -456,14 +459,15 @@
      "id": "l-g-dic",
      "s": "2027-12-31",
      "e": "Torna la guerra aperta: tra il 1° gennaio e la scadenza, almeno 150 morti in Libano in 30 giorni consecutivi per attacchi israeliani",
-     "p": 36,
-     "prima": 35
+     "p": 34,
+     "prima": 36
     },
     {
      "id": "l-rit-dic",
      "s": "2027-12-31",
      "e": "Israele annuncia che tutte le truppe hanno lasciato il Libano",
-     "p": 11
+     "p": 8,
+     "prima": 11
     },
     {
      "id": "l-civile-dic",
@@ -482,15 +486,21 @@
      "s": "2027-12-31",
      "e": "Israele e Libano firmano un trattato di pace o di normalizzazione",
      "p": 4
+    },
+    {
+     "id": "l-iran-dic",
+     "s": "2027-12-31",
+     "e": "Nel 2027 Stati Uniti o Israele colpiscono il territorio iraniano per almeno tre giorni consecutivi, e Reuters o AP parlano di campagna o operazione su larga scala",
+     "p": 65
     }
    ],
    "definizione": "Guerra aperta: nel 2027 almeno 150 persone uccise in Libano da attacchi israeliani in 30 giorni consecutivi, secondo il ministero libanese della Salute, escluse le vittime di date precedenti. Per confronto, da inizio luglio a fine dicembre 2026 i morti registrati sono stati circa 80-100 in tutto. La soglia non coglie una campagna breve o attacchi pesanti di Hezbollah con poche vittime in Libano.",
    "perche": [
     "Punto di partenza: dalla tregua di novembre 2024 la guerra è ripresa una volta, a marzo 2026, in circa 21 mesi di tregua: circa il 43% all'anno. La breve tregua di aprile 2026, mai davvero rispettata, non è contata; includerla alzerebbe il valore. Con un solo caso l'incertezza è enorme.",
     "Dal 1993, con date meno precise e una definizione più larga, le riprese sono quattro (1996, 2006, 2023, 2026): circa il 12% all'anno.",
-    "Come si arriva al 36%: stimo al 65% una nuova campagna su larga scala contro l'Iran nel 2027. In quel caso la guerra in Libano avrebbe circa il 45% di probabilità, altrimenti circa il 20%. La media è 36%. Prima l'attacco all'Iran era al 55%. Sono giudizi miei, non misure.",
+    "Come si arriva al 34%: stimo al 65% una nuova campagna su larga scala contro l'Iran nel 2027. In quel caso la guerra in Libano avrebbe circa il 42% di probabilità, altrimenti circa il 20%. La media è 34%. Ho abbassato il 45% iniziale per il precedente di luglio. Sono giudizi miei, non misure.",
     "Alzano la stima il possibile attacco all'Iran, i raid israeliani di fine dicembre e la fine di UNIFIL. La abbassano la debolezza di Hezbollah, che finora ha risposto poco, l'Iran che secondo Critical Threats vuole evitare una guerra piena, e i colloqui ancora aperti.",
-    "Il ritiro israeliano è poco probabile: dipende da un disarmo che Hezbollah rifiuta e Israele è già rientrato nell'unica località lasciata. Polymarket dà il ritiro completo al 19% entro il 2027 (28 dicembre), qui 11%."
+    "Il ritiro israeliano è poco probabile: dipende da un disarmo che Hezbollah rifiuta e Israele è già rientrato nell'unica località lasciata. Polymarket dà il ritiro completo al 19% entro il 2027 (28 dicembre), qui 8%."
    ],
    "parti": [
     [
@@ -548,7 +558,7 @@
     "La base storica recente si regge su una sola ripresa.",
     "Una crisi interna libanese può cambiare tutto e qui pesa poco nel calcolo.",
     "Dopo il 20 ottobre non ho trovato attacchi rivendicati da Hezbollah, ma non è una prova che non ce ne siano stati.",
-    "Le percentuali cambiate con la rilettura non sono state ricontrollate dal secondo agente.",
+    "Il secondo agente, senza vedere la scheda, dà 43% alla guerra aperta. Dopo il confronto ha giudicato difendibile il 36% di allora.",
     "Le notizie su un attacco all'Iran si basano su fonti anonime della stampa americana."
    ],
    "segnali": [
@@ -593,8 +603,12 @@
      "v": "Crisi interna libanese"
     }
    ],
-   "metodo": "Fonti decisive rilette per intero il 31 dicembre: 12 testi. Gli altri sono segnati «estratto» o «in parte». Fonti: parlamento britannico, Crisis Group, Critical Threats, Reuters, stampa araba e israeliana, un centro israeliano di intelligence, una testata vicina a Hezbollah, mercati di previsione. Un secondo agente Claude aveva scritto la propria stima prima di vedere la prima versione, 33%, e poi aveva controllato le fonti.",
+   "metodo": "Fonti decisive rilette per intero il 31 dicembre: 13 testi. Gli altri sono segnati «estratto» o «in parte». Fonti: parlamento britannico, Crisis Group, Critical Threats, Reuters, stampa araba e israeliana, un centro israeliano di intelligence, una testata vicina a Hezbollah, mercati di previsione. Un secondo agente Claude aveva scritto la propria stima prima di vedere la prima versione, 33%, e poi aveva controllato le fonti.",
    "registro": [
+    [
+     "2026-12-31",
+     "Secondo controllo separato. Guerra aperta dal 36% al 34%: mancava che a luglio dodici giorni di raid americani sull'Iran non hanno riaperto la guerra. Ritiro completo dal 9% al 7%. Resa verificabile la previsione sull'Iran e pubblicata la stima del 65% per il 2027."
+    ],
     [
      "2026-12-31",
      "Rilettura completa delle fonti. Guerra aperta dal 35% al 36%, entro marzo dal 14% al 19%: Trump valuta un nuovo grande attacco all'Iran. Corretta la previsione sull'Iran, che non distingueva tra raid limitati, già avvenuti, e una vera campagna. Aggiunti il controllo dell'esercito libanese sull'autobus, i morti del 20 dicembre e le divisioni dentro Hezbollah."
@@ -692,6 +706,10 @@
     [
      "The New Arab, nessuna arma sull'autobus (estratto)",
      "https://www.newarab.com/news/lebanese-army-finds-no-weapons-bus-struck-israel"
+    ],
+    [
+     "Stars and Stripes, dodici giorni di raid sull'Iran a luglio",
+     "https://www.stripes.com/theaters/middle_east/2026-07-22/us-strikes-iran-12th-consecutive-day-22340982.html"
     ]
    ]
   },
@@ -778,7 +796,7 @@
     "I resoconti sul fronte vengono quasi tutti da una delle due parti.",
     "L'esito dipende molto da Stati Uniti e Iran: un nuovo attacco americano o un accordo cambierebbero tutto.",
     "Alcune fonti, soprattutto su petrolio ed economia, restano lette solo in estratto.",
-    "Le percentuali cambiate con la rilettura non sono state ricontrollate dal secondo agente."
+    "Il secondo agente, senza vedere la scheda, dà 35% alla tregua e 13% alla caduta di Taiz, qui 25%. Dopo aver saputo del monte Al-Arous è salito al 21%."
    ],
    "segnali": [
     {
@@ -834,6 +852,10 @@
    ],
    "metodo": "Fonti decisive rilette per intero il 31 dicembre: 14 testi. Gli altri sono segnati «estratto». Fonti: centri studi, parlamento britannico, Banca Mondiale, Reuters, stampa del Qatar, degli Emirati, della Cina, saudita e vicina agli Houthi, un istituto israeliano, analisi sul petrolio, mercati di previsione. Un secondo agente Claude aveva scritto la propria stima prima di vedere la prima versione, 38%, e poi aveva controllato le fonti.",
    "registro": [
+    [
+     "2026-12-31",
+     "Secondo controllo separato. Tregua confermata al 33%. Brent sopra 105 dollari dal 18% al 28%: il prezzo oscilla molto e un attacco all'Iran è possibile. Precisate le definizioni su Taiz, raid americani e blocco navale."
+    ],
     [
      "2026-12-31",
      "Rilettura completa delle fonti. Tregua entro il 2027 dal 35% al 33%; caduta di Taiz dal 20% al 25%; raid americani sugli Houthi dal 21% al 26%. Corretto un errore: la scheda diceva che i separatisti del Sud non combattono, ma alcune loro brigate sono nella controffensiva. Aggiunti la perdita del monte Al-Arous, l'uccisione del generale al-Subaih e gli attacchi alle città saudite."
@@ -1047,7 +1069,7 @@
     {
      "id": "y-taiz-mar",
      "s": "2027-03-31",
-     "e": "Gli Houthi controllano la città di Taiz (ISW-Critical Threats)",
+     "e": "Gli Houthi controllano la città di Taiz in un momento qualsiasi dal 1° gennaio (ISW-Critical Threats)",
      "p": 14,
      "prima": 10
     },
@@ -1067,9 +1089,10 @@
     {
      "id": "y-brent",
      "s": "2027-03-31",
-     "e": "Il Brent chiude almeno un giorno sopra 105 dollari",
-     "p": 18,
-     "prima": 10
+     "e": "Il primo contratto Brent su ICE ha almeno una chiusura ufficiale sopra 105 dollari",
+     "p": 28,
+     "prima": 18,
+     "nota": "Il 31 dicembre era a circa 89 dollari"
     },
     {
      "id": "y-vittime",
@@ -1087,14 +1110,14 @@
     {
      "id": "y-usa-giu",
      "s": "2027-06-30",
-     "e": "Gli Stati Uniti bombardano gli Houthi in Yemen",
+     "e": "Gli Stati Uniti colpiscono il territorio dello Yemen, confermato dal Pentagono o da due tra Reuters, AP e ISW; i droni abbattuti in mare non contano",
      "p": 17,
      "prima": 13
     },
     {
      "id": "y-blocco",
      "s": "2027-06-30",
-     "e": "Gli Stati Uniti annunciano la fine del blocco navale contro l'Iran",
+     "e": "Gli Stati Uniti revocano o sospendono senza scadenza il blocco navale contro l'Iran",
      "p": 32,
      "prima": 40
     },
@@ -1108,7 +1131,7 @@
     {
      "id": "y-taiz-dic",
      "s": "2027-12-31",
-     "e": "Gli Houthi controllano la città di Taiz (ISW-Critical Threats)",
+     "e": "Gli Houthi controllano la città di Taiz in un momento qualsiasi dal 1° gennaio (ISW-Critical Threats)",
      "p": 25,
      "prima": 20
     },
@@ -1121,14 +1144,14 @@
     {
      "id": "y-usa-dic",
      "s": "2027-12-31",
-     "e": "Gli Stati Uniti bombardano gli Houthi in Yemen",
+     "e": "Gli Stati Uniti colpiscono il territorio dello Yemen, confermato dal Pentagono o da due tra Reuters, AP e ISW; i droni abbattuti in mare non contano",
      "p": 26,
      "prima": 21
     }
    ],
    "definizione": "Cessate il fuoco: Houthi e Arabia Saudita annunciano entrambi lo stop agli attacchi reciproci, per 30 giorni nessuno lo dichiara finito e almeno due tra ONU, Reuters, AP e ISW-Critical Threats lo descrivono come in vigore. Gli scontri tra yemeniti non lo annullano. Una tregua del solo Ramadan, che dura 29 o 30 giorni e poi scade, non basta: deve proseguire. L'esito si conosce fino a un mese dopo la scadenza.",
    "perche": [
-    "Punto di partenza: tra marzo 2015 e aprile 2022 le tregue generali accettate da entrambi e durate almeno un mese sono state due. Quella del 2016 resse in parte per circa tre mesi, con molte violazioni; quella del 2022 molto più a lungo. Equivale a circa il 25% all'anno, ma con due soli casi il valore reale può stare tra il 5% e il 59%.",
+    "Punto di partenza: tra marzo 2015 e aprile 2022 le tregue generali accettate da entrambi e durate almeno un mese sono state due. Quella del 2016 resse in parte per circa tre mesi, con molte violazioni; quella del 2022 molto più a lungo. Equivale a circa il 25% all'anno, ma con due soli casi il valore reale può stare tra il 5% e il 59% (intervallo al 90%).",
     "Il confronto è imperfetto: quelle tregue riguardavano tutto lo Yemen, questa previsione solo Houthi e Arabia Saudita, che è più facile.",
     "Alzano la stima: contatti attraverso l'Oman, danni a entrambe le parti, un possibile accordo tra Stati Uniti e Iran. A settembre Riad ha proposto una tregua, ma di sole due settimane; a novembre gli Houthi ne hanno proposta una completa, a condizioni che Riad non ha accettato.",
     "La abbassano: nessun colloquio diretto, Riad che vuole prima recuperare terreno, Houthi che da settembre avanzano e quindi hanno meno fretta. Inoltre dal 30 dicembre Trump valuta un nuovo grande attacco all'Iran, che allontanerebbe un accordo e potrebbe coinvolgere gli Houthi.",
@@ -1158,8 +1181,8 @@
    "fiducia": "Bassa nel numero, media nella direzione.",
    "punti": [
     "In Sudan si combattono dal 2023 l'esercito di Burhan e le RSF di Hemedti. Secondo il quadro di settembre le RSF tenevano quasi tutto il Darfur, l'esercito Khartoum, il Nord e l'Est. Da allora le RSF hanno perso terreno in Kordofan e subito defezioni, ma avanzano nel Nilo Azzurro.",
-    "Il 25 dicembre le RSF hanno aperto un nuovo fronte a Gedaref, entrando dall'Etiopia. Secondo Critical Threats hanno preso Gallabat e due località vicine. Il Sudan ha dichiarato l'Etiopia Stato aggressore. L'Etiopia nega di sostenerle.",
-    "L'esercito sudanese ha risposto colpendo più volte bersagli delle RSF dentro l'Etiopia, soprattutto intorno a Metema. L'Etiopia dice che il 27 dicembre sono morti dei civili. Secondo un osservatore, truppe etiopi si stanno spostando verso il confine sudanese.",
+    "Il 25 dicembre le RSF hanno aperto un nuovo fronte a Gedaref, entrando dall'Etiopia. Secondo Critical Threats hanno preso Gallabat e due località vicine. Il Sudan accusa ufficialmente l'Etiopia di aggressione. L'Etiopia nega di sostenerle.",
+    "L'esercito sudanese colpisce le RSF dentro l'Etiopia, soprattutto intorno a Metema: secondo un funzionario etiope già dal 23-24 dicembre, prima dell'offensiva, e più volte dopo. L'Etiopia dice che il 27 dicembre sono morti dei civili. Secondo un osservatore, truppe etiopi si stanno spostando verso il confine sudanese.",
     "La mediazione è in crisi: il 2 dicembre gli Emirati hanno lasciato il gruppo guidato dagli Stati Uniti. Il 10 dicembre Burhan ha rifiutato una tregua imposta dall'esterno: prima le RSF devono consegnare le armi.",
     "In Etiopia è ripresa la guerra in Tigray e a ottobre l'Eritrea ha rotto le relazioni. ACLED ha riportato combattimenti tra i due eserciti a Badme a metà novembre e nuovi bombardamenti etiopi il 18-19. Nei rapporti di dicembre che ho letto non ci sono scontri diretti confermati. Nessuno dei due governi conferma.",
     "Circa 14 milioni di persone in fuga e quasi 34 milioni bisognose di aiuto. I morti sono stimati in circa 200.000, un numero molto incerto."
@@ -1168,12 +1191,12 @@
    "scenari": [
     [
      "Guerra interna",
-     48,
+     53,
      "Nessuna tregua valida in Sudan e nessuna guerra tra Stati nel 2027"
     ],
     [
      "Allargamento regionale",
-     39,
+     34,
      "Nessuna tregua valida in Sudan e nel 2027 l'Etiopia è entrata in guerra diretta con l'Eritrea o con il Sudan"
     ],
     [
@@ -1204,7 +1227,8 @@
      "id": "s-gedaref",
      "s": "2027-03-31",
      "e": "Le RSF prendono la città di Gedaref (due tra ONU, Reuters, AP e ACLED)",
-     "p": 8
+     "p": 5,
+     "prima": 8
     },
     {
      "id": "s-damazin",
@@ -1234,8 +1258,8 @@
      "id": "s-es-mar",
      "s": "2027-03-31",
      "e": "Etiopia e Sudan in guerra: combattimenti diretti tra i due eserciti in almeno 14 giorni su 30, confermati da due tra ONU, Reuters, AP e ACLED",
-     "p": 14,
-     "prima": 6
+     "p": 10,
+     "prima": 14
     },
     {
      "id": "s-t-mar",
@@ -1277,8 +1301,8 @@
      "id": "s-es-dic",
      "s": "2027-12-31",
      "e": "Etiopia e Sudan in guerra: combattimenti diretti tra i due eserciti in almeno 14 giorni su 30, confermati da due tra ONU, Reuters, AP e ACLED",
-     "p": 28,
-     "prima": 16
+     "p": 20,
+     "prima": 28
     },
     {
      "id": "s-obeid-dic",
@@ -1293,13 +1317,13 @@
      "p": 9
     }
    ],
-   "definizione": "Tregua: esercito e RSF annunciano entrambi lo stop ai combattimenti in tutto il Paese, per 30 giorni nessuno lo dichiara finito e almeno due tra ONU, Reuters, AP e ACLED la descrivono come in vigore. Una tregua dichiarata da una parte sola non basta. L'esito si conosce fino a un mese dopo la scadenza. Guerra tra Stati: combattimenti diretti tra i due eserciti, compresi droni e artiglieria, in almeno 14 giorni su 30 conclusi entro la scadenza; gli scontri con le RSF o con i ribelli del Tigray non contano.",
+   "definizione": "Tregua: esercito e RSF annunciano entrambi lo stop ai combattimenti in tutto il Paese, per 30 giorni nessuno lo dichiara finito e almeno due tra ONU, Reuters, AP e ACLED la descrivono come in vigore. Una tregua dichiarata da una parte sola non basta. L'esito si conosce fino a un mese dopo la scadenza. Guerra tra Stati: combattimenti diretti tra i due eserciti, compresi droni e artiglieria, in almeno 14 giorni su 30 conclusi entro la scadenza; contano solo i giorni dal 1° gennaio 2027 in cui forze o basi di uno Stato sono colpite dalle forze dell'altro. Non contano gli scontri con le RSF o con i ribelli del Tigray, i raid sudanesi contro le RSF in Etiopia e i droni di origine contestata.",
    "perche": [
     "Tregua in Sudan, 15%. Punto di partenza: in quasi quattro anni nessuna tregua accettata da entrambi è durata 30 giorni; quella di Gedda del 2023 durò 12 giorni. Quando un evento non è mai successo in 3,7 anni, una stima prudente va dal 13% al 24% all'anno, secondo il metodo.",
     "Resto nella parte bassa: Burhan rifiuta, l'esercito guadagna terreno in Kordofan e gli Emirati hanno lasciato la mediazione. Non scendo oltre perché i colloqui tra sauditi ed emiratini erano arrivati vicino a un'intesa e l'ONU segnala qualche convergenza.",
     "Etiopia-Eritrea, 28%: gli scontri di Badme mostrano che il rischio è reale e l'Eritrea sta richiamando soldati. Pesa in senso opposto che a dicembre non risultano scontri diretti confermati e che alcune truppe etiopi sarebbero state ritirate dal confine eritreo.",
-    "Etiopia-Sudan, 28% (prima 16%): l'esercito sudanese colpisce già dentro l'Etiopia e ci sono vittime civili. Finora però i bersagli sono le RSF, non l'esercito etiope, e per questo non conta ancora come guerra tra i due eserciti. La frenano le mediazioni di sauditi, Unione Africana e Stati Uniti, e il fatto che entrambi combattono già in casa propria.",
-    "Le due guerre tra Stati possono avvenire insieme, quindi le probabilità non si sommano: lo scenario di allargamento vale 39%, esclusi i casi con una tregua in Sudan.",
+    "Etiopia-Sudan, 20% (16% nella prima versione): l'esercito sudanese colpisce già dentro l'Etiopia, che denuncia vittime civili. Finora però i bersagli sono le RSF, non l'esercito etiope, e per questo non conta ancora come guerra tra i due eserciti. La frenano le mediazioni di sauditi, Unione Africana e Stati Uniti, e il fatto che entrambi combattono già in casa propria.",
+    "Le due guerre tra Stati possono avvenire insieme, quindi le probabilità non si sommano: lo scenario di allargamento vale 34%, esclusi i casi con una tregua in Sudan.",
     "Non ho trovato un mercato di previsione sul 2027 con cui confrontare queste stime."
    ],
    "parti": [
@@ -1406,8 +1430,12 @@
      "v": "Esercito più forte"
     }
    ],
-   "metodo": "13 testi letti per intero e 6 in estratto, indicati nell'elenco. Fatti separati dalle affermazioni di parte. Un secondo agente Claude aveva stimato, prima di vedere la prima versione, tregua 15%, Etiopia-Eritrea 17%, Etiopia-Sudan 14%. L'aumento di Etiopia-Sudan è successivo a quel controllo e non è stato ricontrollato da lui.",
+   "metodo": "13 testi letti per intero e 6 in estratto, indicati nell'elenco. Fatti separati dalle affermazioni di parte. Un secondo agente Claude aveva stimato, prima di vedere la prima versione, tregua 15%, Etiopia-Eritrea 17%, Etiopia-Sudan 14%. In un secondo controllo, di nuovo alla cieca, ha dato 12% a Etiopia-Sudan e poi proposto 20%.",
    "registro": [
+    [
+     "2026-12-31",
+     "Secondo controllo separato. Etiopia-Sudan dal 28% al 20% entro il 2027 e dal 14% al 10% entro marzo: l'aumento era eccessivo, perché tra i due eserciti non risultano scontri diretti. Allargamento dal 39% al 34%, presa di Gedaref dall'8% al 5%. Corretti l'ordine dei fatti di dicembre e la parola «aggressore»."
+    ],
     [
      "2026-12-31",
      "Rilette le fonti per intero. Etiopia-Sudan sale dal 16% al 28% entro il 2027 (dal 6% al 14% entro marzo): i raid sudanesi in territorio etiope non erano nella scheda. Lo scenario di allargamento passa dal 32% al 39%."
