@@ -1341,11 +1341,377 @@
   {
    "id": "usa-cuba",
    "nome": "Stati Uniti-Cuba",
-   "stato": "in studio",
+   "stato": "studiata",
    "iso": [
     "CU"
    ],
-   "cerca": "\\bcuba\\w*|\\bhavana\\b|la habana|l'avana|diaz-canel|guantanamo|castro\\b"
+   "cerca": "\\bcuba\\w*|\\bhavana\\b|la habana|l'avana|diaz-canel|guantanamo|castro\\b",
+   "agg": "2026-12-31",
+   "breve": "Nuovo attacco americano entro il 2027: 54%.",
+   "sintesi": "Dopo il raid del 28 dicembre gli Stati Uniti chiedono un cambio al vertice, Cuba rifiuta di trattare sotto minaccia.",
+   "chiave": {
+    "p": 54,
+    "da": 35,
+    "a": 72,
+    "e": "Probabilità che entro il 31 dicembre 2027 gli Stati Uniti attacchino di nuovo Cuba sul suo territorio."
+   },
+   "fiducia": "Bassa: la crisi ha tre giorni e dipende dalle decisioni di poche persone.",
+   "punti": [
+    "Il 28 dicembre quattro F-35 americani hanno colpito quattro magazzini nel porto dell'Avana. Cuba parla di un ferito.",
+    "Trump dice che lì si costruivano droni e missili pericolosi per gli Stati Uniti. Cuba nega. Secondo due funzionari americani citati da CBS, per la CIA quei droni non potevano raggiungere gli Stati Uniti. Non c'è una conferma indipendente di che cosa contenessero i magazzini.",
+    "Cuba ha rotto le relazioni diplomatiche. Washington parla di ottimi colloqui. L'Avana nega ogni negoziato, ma ammette che c'è stata una comunicazione. Più testate riferiscono una telefonata tra Rubio e il nipote di Raúl Castro.",
+    "Prima dell'attacco, secondo il New York Times, Washington aveva offerto ai massimi dirigenti cubani l'esilio in Turchia, con la minaccia di un'azione militare in caso di rifiuto.",
+    "Dall'inizio del 2026 un blocco americano del petrolio ha tolto a Cuba circa tre quarti del greggio (CFR). Blackout nazionali e carenza di cibo sono frequenti.",
+    "Dal 3 gennaio i Democratici controllano il Congresso e preparano un voto per vietare nuovi attacchi. Se passa una risoluzione congiunta, Trump può mettere il veto."
+   ],
+   "scenari_al": "31 dicembre 2027",
+   "scenari": [
+    [
+     "Stallo sotto pressione",
+     30,
+     "Il Partito comunista governa ancora, nessun nuovo attacco dopo il 28 dicembre 2026 e nessun accordo"
+    ],
+    [
+     "Nuovi attacchi, stesso governo",
+     36,
+     "Almeno un nuovo attacco americano, ma il Partito comunista governa ancora e non c'è un accordo"
+    ],
+    [
+     "Accordo",
+     21,
+     "Accordo annunciato da entrambi i governi, con il Partito comunista ancora al potere. Può arrivare anche dopo nuovi attacchi"
+    ],
+    [
+     "Cambio di regime",
+     13,
+     "Il Partito comunista non governa più Cuba, con o senza nuovi attacchi"
+    ]
+   ],
+   "previsioni": [
+    {
+     "id": "c-camera",
+     "s": "2027-01-15",
+     "e": "La Camera americana approva una risoluzione di qualunque tipo per vietare o limitare nuove azioni militari contro Cuba",
+     "p": 88
+    },
+    {
+     "id": "c-a-gen",
+     "s": "2027-01-31",
+     "e": "Nuovo attacco militare degli Stati Uniti sul territorio o nelle acque territoriali di Cuba, dopo quello del 28 dicembre 2026",
+     "p": 18
+    },
+    {
+     "id": "c-dc-gen",
+     "s": "2027-01-31",
+     "e": "Díaz-Canel ha lasciato la presidenza di Cuba: dimissioni effettive, rimozione, cattura o morte",
+     "p": 5
+    },
+    {
+     "id": "c-colloqui",
+     "s": "2027-03-31",
+     "e": "Entrambi i governi confermano colloqui ufficiali tra Stati Uniti e Cuba",
+     "p": 35
+    },
+    {
+     "id": "c-a-mar",
+     "s": "2027-03-31",
+     "e": "Nuovo attacco militare degli Stati Uniti sul territorio o nelle acque territoriali di Cuba, dopo quello del 28 dicembre 2026",
+     "p": 31
+    },
+    {
+     "id": "c-dc-mar",
+     "s": "2027-03-31",
+     "e": "Díaz-Canel ha lasciato la presidenza di Cuba: dimissioni effettive, rimozione, cattura o morte",
+     "p": 13
+    },
+    {
+     "id": "c-buio",
+     "s": "2027-03-31",
+     "e": "Nuovo blackout totale della rete elettrica cubana, confermato dalla compagnia elettrica",
+     "p": 72
+    },
+    {
+     "id": "c-a-giu",
+     "s": "2027-06-30",
+     "e": "Nuovo attacco militare degli Stati Uniti sul territorio o nelle acque territoriali di Cuba, dopo quello del 28 dicembre 2026",
+     "p": 43
+    },
+    {
+     "id": "c-dc-giu",
+     "s": "2027-06-30",
+     "e": "Díaz-Canel ha lasciato la presidenza di Cuba: dimissioni effettive, rimozione, cattura o morte",
+     "p": 23
+    },
+    {
+     "id": "c-risposta",
+     "s": "2027-06-30",
+     "e": "Cuba attacca con armi forze o territorio degli Stati Uniti, confermato da Washington o L'Avana. Non contano attacchi informatici o di alleati",
+     "p": 4
+    },
+    {
+     "id": "c-a-dic",
+     "s": "2027-12-31",
+     "e": "Nuovo attacco militare degli Stati Uniti sul territorio o nelle acque territoriali di Cuba, dopo quello del 28 dicembre 2026",
+     "p": 54
+    },
+    {
+     "id": "c-dc-dic",
+     "s": "2027-12-31",
+     "e": "Díaz-Canel ha lasciato la presidenza di Cuba: dimissioni effettive, rimozione, cattura o morte",
+     "p": 34
+    },
+    {
+     "id": "c-accordo",
+     "s": "2027-12-31",
+     "e": "I due governi annunciano entrambi un accordo su governo, elezioni, sanzioni, petrolio o investimenti. Non contano intese solo su migranti, prigionieri o aiuti",
+     "p": 26
+    },
+    {
+     "id": "c-petrolio",
+     "s": "2027-12-31",
+     "e": "Gli Stati Uniti annunciano la fine generale del blocco del petrolio verso Cuba. Non contano permessi parziali",
+     "p": 28
+    },
+    {
+     "id": "c-custodia",
+     "s": "2027-12-31",
+     "e": "Díaz-Canel è in custodia degli Stati Uniti",
+     "p": 11
+    },
+    {
+     "id": "c-terra",
+     "s": "2027-12-31",
+     "e": "Almeno 1.000 soldati americani a terra a Cuba, fuori da Guantánamo",
+     "p": 6
+    }
+   ],
+   "definizione": "Nuovo attacco: missili, bombe, droni armati o incursioni di forze americane sul territorio o nelle acque territoriali cubane, confermati da Washington oppure da due tra Reuters, AP e ONU. Non contano il blocco navale, i sequestri di petroliere in alto mare e gli attacchi informatici. Attacchi e accordi possono avvenire in più scenari: per questo le previsioni singole hanno percentuali più alte degli scenari con lo stesso nome.",
+   "perche": [
+    "Punto di partenza: dopo un primo attacco sul territorio, gli Stati Uniti hanno colpito di nuovo l'Iran dopo circa otto mesi (giugno 2025 e febbraio 2026) e il Venezuela dopo pochi giorni (un molo a fine dicembre 2025, il raid su Maduro il 3 gennaio 2026). Un esperto del CFR paragona il raid su Cuba proprio a quello sul molo: un avvertimento. I casi simili sono però solo due.",
+    "Alzano la stima: Trump dice «non abbiamo finito» e vuole un cambio di governo. Rubio, secondo Bloomberg, ha minacciato nuovi attacchi.",
+    "La abbassano: Trump dice anche di non cercare altri attacchi se Cuba non reagisce, il nuovo Congresso è contrario e molte forze americane sono impegnate contro l'Iran.",
+    "Díaz-Canel fuori, 34%: 13 punti vengono da un cambio di regime e 21 da un ricambio interno, cioè il Partito che lo sostituisce per ridurre la pressione. A favore: Washington ne chiede l'uscita e, secondo il New York Times, almeno un dirigente cubano sarebbe disposto a partire. Contro: il vertice appare unito e un colpo di palazzo è giudicato poco probabile.",
+    "Cambio di regime, 13%: CSIS, Crisis Group e CFR concordano che il sistema è solido e che non esiste un'opposizione organizzata. Per il CSIS, togliere un leader porterebbe più probabilmente a una linea dura che al crollo. A favore pesano la crisi energetica e la fame.",
+    "Accordo, 26%: secondo USA Today un negoziato segreto è già fallito sulla privatizzazione di grandi beni statali. Cuba si dice aperta a un dialogo tra pari, ma non sotto minaccia né sul proprio sistema politico.",
+    "Invasione, 6%: per il centro studi CSIS servirebbero almeno 100.000 uomini e mesi di preparazione visibile.",
+    "Mercato di previsione Polymarket: Díaz-Canel fuori entro marzo tra 26% e 30% (30-31 dicembre), in custodia americana entro giugno 16,5%, regime caduto entro marzo 11,5%. Subito dopo il raid dava la caduta del regime entro giugno al 30%. Qui le stime sono più basse: il mercato oscilla di oltre 10 punti al giorno e le sue regole sono più larghe. È uno scarto da tenere presente, non una prova che il mercato sbagli."
+   ],
+   "parti": [
+    [
+     "Stati Uniti",
+     "Chiedono nuovi dirigenti e aperture economiche. Dicono di preferire un accordo, ma minacciano altri attacchi."
+    ],
+    [
+     "Cuba",
+     "Nega di avere armi offensive. Non tratta sotto minaccia e non accetta che Washington controlli la sua economia."
+    ],
+    [
+     "Democratici americani",
+     "Dicono che non sono state mostrate prove di una minaccia imminente. Vogliono un voto del Congresso. Anche alcuni repubblicani sono critici."
+    ],
+    [
+     "Russia",
+     "Condanna l'attacco ed esprime solidarietà. Gli analisti ritengono improbabile un aiuto militare diretto."
+    ],
+    [
+     "Cina",
+     "Condanna l'attacco e chiede di fermarsi. È il primo partner commerciale di Cuba e manda aiuti economici."
+    ],
+    [
+     "America Latina",
+     "Divisa: Colombia e Argentina hanno appoggiato l'attacco. Messico e Brasile lo hanno condannato e chiedono di non farne altri. Il Messico valuterebbe di accogliere dirigenti cubani, se servisse a chiudere la crisi (Reuters)."
+    ]
+   ],
+   "divergenze": [
+    "Colloqui: Washington dice che sono in corso, L'Avana lo nega. Fonti di stampa parlano di una telefonata breve.",
+    "Minaccia dei droni: per Trump era diretta. Secondo la CIA, i droni fatti a Cuba non arrivavano negli Stati Uniti. Fonti Reuters dicono invece che l'intelligence israeliana aveva avvisato Trump di droni iraniani inviati a Cuba e capaci di farlo. Alcuni esperti vedono un rischio per le navi e per Guantánamo.",
+    "Vittime: un ferito secondo Cuba, nessuna secondo l'ambasciatore americano all'ONU.",
+    "Bersagli: impianto militare per Washington; in parte magazzini di elettrodomestici per L'Avana."
+   ],
+   "date": [
+    [
+     "2027-01-03",
+     "Si insedia il nuovo Congresso americano a maggioranza democratica"
+    ],
+    [
+     "2027-01-04",
+     "Termine chiesto dai senatori democratici per avere spiegazioni sull'attacco"
+    ],
+    [
+     "2027-01-05",
+     "Voto previsto alla Camera per vietare nuovi attacchi a Cuba, secondo Politico e Bloomberg"
+    ]
+   ],
+   "ignoto": [
+    "Quali condizioni precise Washington abbia posto dopo l'attacco.",
+    "Se i vertici cubani siano divisi tra loro.",
+    "Se le armi denunciate da Trump esistano davvero."
+   ],
+   "dubbi": [
+    "Sono stati letti per intero 14 testi e in estratto altre 13 pagine. L'evento principale ha tre giorni: le informazioni cambiano in fretta.",
+    "Il punto di partenza poggia su due soli casi, Iran e Venezuela, molto diversi da Cuba.",
+    "I siti ufficiali cubani (Granma, Cubadebate) non erano raggiungibili: la voce del governo arriva da agenzie, da CBS, da Al Jazeera e da un giornale cubano d'opposizione.",
+    "Un controllo separato, prima di vedere la scheda, aveva stimato: nuovo attacco 54%, Díaz-Canel fuori 35%, cambio di regime 14%, accordo 22%."
+   ],
+   "segnali": [
+    {
+     "id": "c-attacco",
+     "t": "Gli Stati Uniti attaccano di nuovo Cuba",
+     "v": "Verso l'escalation"
+    },
+    {
+     "id": "c-truppe",
+     "t": "Gli Stati Uniti concentrano migliaia di soldati vicino a Cuba",
+     "v": "Verso l'escalation"
+    },
+    {
+     "id": "c-reazione",
+     "t": "Cuba colpisce forze o interessi americani",
+     "v": "Verso l'escalation"
+    },
+    {
+     "id": "c-tavolo",
+     "t": "Cuba conferma colloqui ufficiali con gli Stati Uniti",
+     "v": "Verso l'accordo"
+    },
+    {
+     "id": "c-blocco",
+     "t": "Gli Stati Uniti allentano il blocco del petrolio",
+     "v": "Verso l'accordo"
+    },
+    {
+     "id": "c-vertice",
+     "t": "Díaz-Canel si dimette o lascia Cuba",
+     "v": "Verso il cambio al vertice"
+    },
+    {
+     "id": "c-rivolta",
+     "t": "Grandi proteste o defezioni militari a Cuba",
+     "v": "Verso il cambio al vertice"
+    },
+    {
+     "id": "c-congresso",
+     "t": "Il Congresso americano approva il divieto di nuovi attacchi",
+     "v": "Freno agli attacchi"
+    }
+   ],
+   "metodo": "14 testi letti per intero (di Crisis Group la sola sezione su Cuba) e 13 pagine viste in estratto, indicate nell'elenco delle fonti. Fatti separati dalle affermazioni di parte. Un secondo controllo ha scritto le proprie stime prima di vedere queste, poi ha verificato fonti e calcoli. Dopo quel controllo sono stati letti per intero altri testi e alcune stime sono state abbassate.",
+   "registro": [
+    [
+     "2026-12-31",
+     "Prima pubblicazione, dopo un controllo separato."
+    ]
+   ],
+   "fonti": [
+    [
+     "New York Times su GV Wire, offerta di esilio",
+     "https://gvwire.com/2026/12/11/us-escalates-pressure-on-cuban-leadership-accept-exile-or-risk-invasion/"
+    ],
+    [
+     "GV Wire da USA Today, trattative segrete fallite",
+     "https://gvwire.com/2026/12/30/trump-ordered-cuba-strikes-after-secret-talks-over-billions-in-assets-collapsed/"
+    ],
+    [
+     "Reuters su GV Wire, riunione su Iran e forse Cuba",
+     "https://gvwire.com/2026/12/30/trump-aides-meet-on-iran-next-steps-possibly-cuba-sources-say/"
+    ],
+    [
+     "Reuters su GV Wire, rifugio in Messico",
+     "https://gvwire.com/2026/12/29/mexico-would-consider-refuge-for-cuban-officials-sources-say/"
+    ],
+    [
+     "CSIS, opzioni militari su Cuba",
+     "https://www.csis.org/analysis/next-caribbean-crisis-assessing-us-military-options-toward-cuba"
+    ],
+    [
+     "CFR, che cosa significa l'attacco",
+     "https://www.cfr.org/articles/what-to-make-of-the-u-s-strike-on-cuba"
+    ],
+    [
+     "CFR, scheda sulla crisi",
+     "https://www.cfr.org/global-conflict-tracker/conflict/u-s-confrontation-with-cuba"
+    ],
+    [
+     "Crisis Group, sezione su Cuba",
+     "https://www.crisisgroup.org/oth/chad-cuba-horn-africa-pakistan/horizon-july-december-2026"
+    ],
+    [
+     "Foreign Policy, che accordo è possibile",
+     "https://nsarchive.gwu.edu/sites/default/files/2026-02/2026-02-05_-_foreign_policy_-what_a_deal_between_trump_and_cuba_might_look_like.pdf"
+    ],
+    [
+     "CBS News, diretta 29-30 dicembre",
+     "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/"
+    ],
+    [
+     "Al Jazeera, le opzioni di Cuba",
+     "https://www.aljazeera.com/news/2026/12/29/fight-submit-or-rise-up-what-are-cubas-options-after-us-attack"
+    ],
+    [
+     "Al Jazeera, reazioni dei cubani",
+     "https://www.aljazeera.com/news-analysis/2026/12/30/how-are-cubans-reacting-to-the-us-attack-on-havana"
+    ],
+    [
+     "Al Jazeera, Russia e Cina",
+     "https://www.aljazeera.com/news/2026/12/29/what-ties-does-cuba-have-to-russia-and-china-and-could-they-act"
+    ],
+    [
+     "Cubanos por el Mundo (opposizione), discorso di Díaz-Canel",
+     "https://cubanosporelmundo.com/diaz-canel-tribuna-antiimperialista-ataque-eeuu/"
+    ],
+    [
+     "Al Jazeera, scenari (estratto)",
+     "https://www.aljazeera.com/news/2026/12/26/as-the-us-threatens-cuba-what-are-the-possible-scenarios"
+    ],
+    [
+     "The New Humanitarian, fame a Cuba (estratto)",
+     "https://www.thenewhumanitarian.org/news-feature/2026/11/30/strangled-us-oil-embargo-cuba-spirals-full-blown-hunger"
+    ],
+    [
+     "Opfor Journal, voci russe, cinesi e iraniane (estratto)",
+     "https://www.opforjournal.com/p/situation-report-russian-chinese"
+    ],
+    [
+     "bne IntelliNews, pressione su Cuba (estratto)",
+     "https://www.intellinews.com/us-turns-the-screws-on-cuba/"
+    ],
+    [
+     "Latin Times, colloqui contestati (estratto)",
+     "https://www.latintimes.com/trump-rubio-talks-cuba-after-havana-port-strikes-603705"
+    ],
+    [
+     "Heartlander, valutazioni militari (estratto)",
+     "https://heartlandernews.com/analysis-ground-invasion-unlikely-after-trump-announces-strike-on-cuban-drone-missile-facility/"
+    ],
+    [
+     "Rio Times, mercati di previsione (estratto)",
+     "https://www.riotimesonline.com/cuba-leader-exit-odds-fall-to-26-percent/"
+    ],
+    [
+     "Granma, organo del Partito comunista cubano (estratto)",
+     "https://www.granma.cu/cuba/2026-12-28/instalaciones-del-puerto-de-la-habana-fueron-atacadas-esta-madrugada-por-estados-unidos-28-12-2026-03-12-36"
+    ],
+    [
+     "CFR, elenco degli attacchi americani (estratto)",
+     "https://www.cfr.org/articles/guide-trumps-second-term-military-strikes-and-actions"
+    ],
+    [
+     "AP su NPR, il molo venezuelano (estratto)",
+     "https://www.npr.org/2025/12/31/g-s1-104073/cia-behind-strike-at-venezuelan-dock-that-trump-claims-was-used-by-drug-smugglers-ap-sources-say"
+    ],
+    [
+     "Al Jazeera, Brasile, Canada e Messico (estratto)",
+     "https://www.aljazeera.com/news/2026/12/29/brazil-canada-and-mexico-issue-joint-condemnation-of-us-attack-on-cuba"
+    ],
+    [
+     "MercoPress, offerta di esilio riferita dal NYT (estratto)",
+     "https://en.mercopress.com/2026/12/12/us-offers-cuba-s-leaders-exile-in-turkey-or-risk-of-invasion-nyt-reports"
+    ],
+    [
+     "Cuban Insights, conteggio dei blackout (estratto)",
+     "https://cubaninsights.com/explainers/cuba-energy-crisis"
+    ]
+   ]
   }
  ]
 }
