@@ -106,7 +106,7 @@ jobs:
           nohup "$S" -m modello/gemma.gguf -c 6144 -np 1 -t 4 --reasoning-budget 0 --host 127.0.0.1 --port 8080 > server.log 2>&1 &
           for i in $(seq 1 60); do curl -sf 127.0.0.1:8080/health > /dev/null && break; sleep 3; done
           curl -sf 127.0.0.1:8080/health || { tail -20 server.log; exit 1; }
-          RIASSUNTI_STAMPA=1 python riassumi.py
+          RIASSUNTI_STAMPA=1 RIASSUNTI_MINUTI=12 VAGLIO_MINUTI=13 python riassumi.py
       - uses: actions/upload-pages-artifact@v5
         with:
           name: pagine-con-riassunti
