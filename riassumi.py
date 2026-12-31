@@ -78,49 +78,57 @@ def controlla(x, fonti, e):
 # ---------- vaglio: entra solo la geopolitica ----------
 SI = ('guerra', 'diplomazia', 'potere', 'sicurezza', 'crisi_umanitaria')
 NO = ('commento', 'storia_o_bilancio', 'cronaca', 'politica_locale', 'disastro_o_salute', 'economia_o_tecnologia', 'costume')
-VAGLIO = """Sei il caporedattore di un osservatorio di geopolitica. Per ogni notizia numerata scegli UN tipo e scrivi il titolo in italiano.
-Tipi che entrano, solo se la notizia racconta un FATTO NUOVO, accaduto o annunciato ora:
+VAGLIO = """Sei il caporedattore severo di un osservatorio di geopolitica. Per ogni titolo numerato scegli UN tipo e un peso da 1 a 5.
+Tipi che entrano, solo se il titolo racconta un FATTO NUOVO, accaduto o annunciato ora:
 - guerra: attacchi, raid, combattimenti, tregue, terrorismo, gruppi armati, armi e truppe
-- diplomazia: rapporti tra Stati, trattati, sanzioni, dazi, ambasciatori, ONU, NATO, UE, scambi di prigionieri, dichiarazioni ufficiali di un governo verso un altro
+- diplomazia: rapporti tra Stati, trattati, sanzioni, dazi, ambasciatori, ONU, NATO, UE, scambi di prigionieri, atti o accuse ufficiali di un governo verso un altro
 - potere: elezioni nazionali, colpi di Stato, crisi di governo, cambi al vertice di uno Stato, proteste o repressione che toccano il potere nazionale
 - sicurezza: spionaggio, attacchi informatici contro governi, difesa o reti nazionali, sabotaggi, energia strategica, assassinii politici
 - crisi_umanitaria: profughi, carestia, aiuti, ma solo se causati da guerra o da decisioni di Stati
 Tipi che NON entrano:
-- commento: opinioni, analisi, editoriali, interviste, domande, reazioni di esperti, artisti o cittadini, reportage di atmosfera, storie personali dentro una guerra
+- commento: opinioni, analisi, editoriali, interviste, domande, reazioni di scrittori, artisti, esperti o cittadini, video e immagini, vita quotidiana e atmosfera in guerra, singole storie personali
 - storia_o_bilancio: anniversari, cronologie, fatti di anni passati, riepiloghi di fine anno
-- cronaca: crimini comuni, processi a privati, incidenti, crolli, spettacolo di piazza
-- politica_locale: comuni, regioni, beghe di partito, dimissioni di singoli parlamentari o ministri minori, scandali di biglietti o rimborsi
+- cronaca: crimini comuni, processi a persone comuni, incidenti, crolli, incendi
+- politica_locale: comuni, regioni, beghe di partito, dimissioni di singoli parlamentari o di ministri non decisivi, scandali di biglietti o rimborsi
 - disastro_o_salute: meteo, terremoti, epidemie
 - economia_o_tecnologia: aziende, borsa, consigli contro gli hacker, furti di dati a imprese
-- costume: cultura, sport, religione, curiosita
-Nel dubbio scegli un tipo che NON entra. Attento alle parole usate in senso figurato: "bufera", "terremoto", "guerra", "golpe", "bomba" spesso non sono fatti reali.
-Titolo: italiano corretto e naturale, massimo 100 caratteri, fedele all'originale. Non cambiare chi ha fatto cosa, i numeri, i nomi. Se e' una affermazione di parte, di' chi lo afferma. "strike" militare e' un attacco, "ceasefire" e' cessate il fuoco, "toll" e' il bilancio."""
-VSCHEMA = {'type': 'object', 'properties': {'notizie': {'type': 'array', 'items': {'type': 'object', 'properties': {'n': {'type': 'integer'}, 'tipo': {'type': 'string', 'enum': list(SI+NO)}, 'titolo': {'type': 'string', 'maxLength': 130}}, 'required': ['n', 'tipo', 'titolo'], 'additionalProperties': False}}}, 'required': ['notizie'], 'additionalProperties': False}
+- costume: cultura, sport, religione, musei, piante, curiosita
+Peso: 5 cambia una guerra o i rapporti tra Stati; 4 fatto grave o decisione di un governo importante; 3 fatto militare o diplomatico concreto; 2 dettaglio minore, aggiornamento di routine o danno a un singolo luogo; 1 irrilevante.
+Nel dubbio scegli un tipo che NON entra o un peso basso. Attento al senso figurato: "bufera", "terremoto", "guerra", "golpe", "bomba" spesso non sono fatti reali."""
+VSCHEMA = {'type': 'object', 'properties': {'notizie': {'type': 'array', 'items': {'type': 'object', 'properties': {'n': {'type': 'integer'}, 'tipo': {'type': 'string', 'enum': list(SI+NO)}, 'peso': {'type': 'integer', 'minimum': 1, 'maximum': 5}}, 'required': ['n', 'tipo', 'peso'], 'additionalProperties': False}}}, 'required': ['notizie'], 'additionalProperties': False}
+TITOLI = """Traduci in italiano i titoli di giornale numerati. Italiano corretto e naturale, massimo 100 caratteri, stesso significato: nessuna informazione in piu' o in meno, stessi numeri, nomi e luoghi. Non mescolare titoli diversi. Non scambiare chi compie l'azione e chi la subisce; chi parla deve restare indicato. "strike" e "frappe" in guerra sono attacchi, mai scioperi o "frappe"; "gunmen" sono uomini armati; "ceasefire" e' cessate il fuoco; "toll" e' il bilancio; "down" e' fuori servizio."""
+TSCHEMA = {'type': 'object', 'properties': {'titoli': {'type': 'array', 'items': {'type': 'object', 'properties': {'n': {'type': 'integer'}, 'titolo': {'type': 'string', 'maxLength': 140}}, 'required': ['n', 'titolo'], 'additionalProperties': False}}}, 'required': ['titoli'], 'additionalProperties': False}
 def titolo_ok(x, e):
-    o = ' '.join([e.get('o') or e['t'], e['t']]+[s.get('t') or '' for s in e['src'][-6:]]); t = x.strip().rstrip('.')
-    if not 15 <= len(t) <= 125 or numeri(t)-numeri(o)-{'2', '3'} or set(r.nominati(t))-set(r.nominati(o))-{e['iso']}: return ''
-    if attaccanti(t)-attaccanti(o) and attaccanti(o): return ''
-    v = r.vittime(r.piano(t)); return '' if v and v != e['m'] and v not in {r.vittime(r.piano(y)) for y in [o]+[s.get('t') or '' for s in e['src']]} else t
-def vaglia(d, minuti):
-    """Legge il senso di ogni candidata e scrive il verdetto in 'gv' (fascia di conferme, 1 o 0, tipo)."""
-    ev = [e for e in d['events'] if not e.get('uff') and not e.get('nasc')]; r.mostra(d['events']); da = [e for e in ev if r.da_vagliare(e)]
-    da.sort(key=lambda e: (bool(e.get('gv')), -e['nf'], -e['s'])); t0 = time.time(); fatte = si = 0; print(f'{len(da)} notizie da vagliare')
-    for i in range(0, len(da), 8):
-        if time.time()-t0 > minuti*60: print('vaglio: tempo esaurito'); break
-        lotto = da[i:i+8]; righe = []
-        for n, e in enumerate(lotto, 1):
-            x = next((DESC[s['u']][1] for s in reversed(e['src']) if s['u'] in DESC), ''); righe.append(f"{n}. {(e.get('o') or e['t'])[:190]}"+(f" — {x[:170]}" if x else ''))
-        try: out = chiedi('\n'.join(righe), .1, VAGLIO, VSCHEMA, 700)['notizie']
+    o = e.get('o') or e['t']; t = x.strip().rstrip('.')
+    if not 15 <= len(t) <= 130 or numeri(t)-numeri(o)-{'2', '3'} or numeri(o)-numeri(t)-{'2', '3'} or set(r.nominati(t))-set(r.nominati(o)): return ''
+    if attaccanti(o) and attaccanti(t)-attaccanti(o) or re.search(r'\bfrapp[ea]\b|scioper', r.piano(t)) and not re.search('general strike|union|greve|huelga|scioper', r.piano(o)): return ''
+    return t[0].upper()+t[1:]
+def a_lotti(da, quanti, minuti, sistema, schema, chiave, massimo, fai):
+    t0 = time.time()
+    for i in range(0, len(da), quanti):
+        if time.time()-t0 > minuti*60: print(f'tempo esaurito, restano {len(da)-i}'); break
+        lotto = da[i:i+quanti]
+        try: out = chiedi('\n'.join(f"{n}. {(e.get('o') or e['t'])[:200]}" for n, e in enumerate(lotto, 1)), .1, sistema, schema, massimo)[chiave]
         except Exception as err: print('  lotto saltato:', repr(err)[:100]); continue
         visti = set()
         for x in out:
-            if not 1 <= x['n'] <= len(lotto) or x['n'] in visti: continue
-            visti.add(x['n']); e = lotto[x['n']-1]; ok = x['tipo'] in SI; e['gv'] = [r.fascia(e), int(ok), x['tipo']]; e['tvk'] = r.segno_titolo(e.get('o') or e['t']); e.pop('tv', None); fatte += 1; si += ok
-            if ok:
-                t = titolo_ok(x['titolo'], e)
-                if t: e['tv'] = t
-            print(f"  {'SI' if ok else 'NO'} {x['tipo'][:12]:12} n{e['nf']} {e['iso'] or '--'} | {(e.get('o') or e['t'])[:110]}"+(f" => {e.get('tv') or 'titolo respinto: '+x['titolo'][:110]}" if ok else ''))
-    r.mostra(d['events']); d['attesa'] = sum(1 for e in ev if e['loc'] and r.da_vagliare(e)); print(f'vaglio: {fatte} lette, {si} geopolitiche, in {time.time()-t0:.0f} secondi')
+            if 1 <= x['n'] <= len(lotto) and x['n'] not in visti: visti.add(x['n']); fai(lotto[x['n']-1], x)
+    return time.time()-t0
+def vaglia(d, minuti):
+    """Legge il senso di ogni candidata e scrive il verdetto in 'gv': fascia di conferme, 1 o 0, tipo, peso. Poi sistema i titoli tradotti."""
+    ev = [e for e in d['events'] if not e.get('uff') and not e.get('nasc')]; r.mostra(d['events']); da = [e for e in ev if r.da_vagliare(e)]
+    da.sort(key=lambda e: (bool(e.get('gv')), -e['nf'], -e['s'])); print(f'{len(da)} notizie da vagliare'); conta = [0, 0]
+    def verdetto(e, x):
+        ok = x['tipo'] in SI and x['peso'] >= (3 if e['nf'] < 2 else 2); e['gv'] = [r.fascia(e), int(ok), x['tipo'], x['peso']]; conta[0] += 1; conta[1] += ok
+        print(f"  {'SI' if ok else 'NO'} {x['peso']} {x['tipo'][:12]:12} n{e['nf']} {e['iso'] or '--'} | {(e.get('o') or e['t'])[:130]}")
+    s = a_lotti(da, 12, minuti*.6, VAGLIO, VSCHEMA, 'notizie', 420, verdetto); r.mostra(d['events']); print(f'vaglio: {conta[0]} lette, {conta[1]} geopolitiche, in {s:.0f} secondi')
+    tr = sorted([e for e in ev if not e['loc'] and not e.get('tit') and not e.get('tv') and (e.get('tr') or e.get('lt') != 'it')], key=lambda e: (-e['s'], -e['nf'])); print(f'{len(tr)} titoli da tradurre')
+    def titolo(e, x):
+        t = titolo_ok(x['titolo'], e)
+        if t: e['tv'] = t; e['tvk'] = r.segno_titolo(e.get('o') or e['t'])
+        print(f"  {'T' if t else 'respinto'} | {(e.get('o') or e['t'])[:110]} => {x['titolo'][:120]}")
+    s = a_lotti(tr, 8, minuti*.4, TITOLI, TSCHEMA, 'titoli', 600, titolo); print(f'titoli in {s:.0f} secondi')
+    d['attesa'] = sum(1 for e in ev if e['loc'] and r.da_vagliare(e))
 def impronta(e): return f"{e['m']}|{e['pos']}|{e['l']}|{min(e['nf'], 3) if e['nf'] < 4 else len(bin(e['nf']))}|{e['v']}"
 def main():
     d = json.loads(F.read_text()); vaglia(d, float(os.environ.get('VAGLIO_MINUTI', '13'))); F.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':'))); t0 = time.time(); ok = no = 0

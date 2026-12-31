@@ -113,7 +113,7 @@ def posizione(t):
     m0 = re.match(r"^([A-Z][\w .'-]{2,30}):", t); tp = MASCHERA.sub(lambda m: '_'*len(m.group(0)), t)
     for m in RN.finditer(tp):
         k = NOMI[m.group(1)]; pre = t[:m.start()].lower()
-        att = re.match(r"\s+(?:\w+\s+){0,2}?(?:strikes?|attacks?|hits?|bombs?|launch\w*|attacca|colpisce|bombarda|ataca|frappe|says?|claims?|den(?:y|ies)|condemns?|fires?|invades?|kills?|dice|nega|condanna)\b", t[m.end():], re.I)
+        att = re.match(r"\s+(?:\w+\s+){0,2}?(?:bombardat\w*|colpit\w*|attaccat\w*|bombed|struck|bombarde\w*|strikes?|attacks?|hits?|bombs?|launch\w*|attacca|colpisce|bombarda|ataca|frappe|says?|claims?|den(?:y|ies)|condemns?|fires?|invades?|kills?|dice|nega|condanna)\b", t[m.end():], re.I)
         somma(k, 5 if re.search(PREP, pre) else .5 if att else 3)   # chi agisce o parla non e' il luogo
         if m0 and m.start() == 0 and m.end() == m0.end()-1: somma(k, 4)
     chi = set()   # chi compie l'attacco, secondo l'aggettivo: 'Russian strike', 'raid israeliano'
@@ -366,7 +366,7 @@ def candidato(e):
     if c == 'umanitaria': return rilevante(e)
     return bool(STATI.search(T) or (e['iso'] in FRONTI and e['nf'] >= 2)) and (e['pos'] != 'assente' or e['nf'] >= 2)
 def fascia(e): return 0 if e['nf'] < 2 else 1 if e['nf'] < 5 else 2
-def da_vagliare(e): return candidato(e) and not e.get('seg') and ((e.get('gv') or [-1])[0] != fascia(e) or (e.get('gv')[1] and e.get('tvk') != segno_titolo(e.get('o') or e['t'])))
+def da_vagliare(e): return candidato(e) and not e.get('seg') and (e.get('gv') or [-1])[0] != fascia(e)
 def mostra(ev):
     """Decide dove va ogni notizia: elenco principale, altri eventi, oppure fuori."""
     grandi = [e for e in ev if not e.get('uff') and e['nf'] >= 15 and ORA-leggi_iso(e['agg']) < D.timedelta(hours=48)]
@@ -601,6 +601,7 @@ def main():
     for e in ev:   # il luogo deve corrispondere al titolo mostrato, non a quello di un'altra testata unita all'evento
         if not e.get('naz'): continue
         p = posizione(e.get('o') or e['t'])
+        if p and p[4] == 'paese' and e['nf'] >= 3 and e['iso'] in nominati(e.get('o') or e['t']): continue
         if p and (p[0] != e['iso'] or (p[4] in ('citta', 'regione') and p[1] != e['l'])): e.update(iso=p[0], p=PAESI[p[0]]['n'], l=p[1], lat=p[2], lon=p[3], pos=p[4])
         e['gc'] = e['pos'] in ('citta', 'zona') and (e['iso'], e['l']) in GRANDI
     for e in uff+ev: e['sub'] = sottotipo(piano(e.get('o') or e['t'])) if e['c'] == 'trasporti' else ''
