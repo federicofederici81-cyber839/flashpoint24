@@ -564,7 +564,7 @@
      "v": "Crisi interna libanese"
     }
    ],
-   "metodo": "Fonti decisive rilette per intero il 31 dicembre: 11 testi. Gli altri sono segnati «estratto» o «in parte». Fonti: parlamento britannico, Crisis Group, Critical Threats, Reuters, stampa araba e israeliana, un centro israeliano di intelligence, una testata vicina a Hezbollah, mercati di previsione. Un secondo agente Claude aveva scritto la propria stima prima di vedere la prima versione, 33%, e poi aveva controllato le fonti.",
+   "metodo": "Fonti decisive rilette per intero il 31 dicembre: 12 testi. Gli altri sono segnati «estratto» o «in parte». Fonti: parlamento britannico, Crisis Group, Critical Threats, Reuters, stampa araba e israeliana, un centro israeliano di intelligence, una testata vicina a Hezbollah, mercati di previsione. Un secondo agente Claude aveva scritto la propria stima prima di vedere la prima versione, 33%, e poi aveva controllato le fonti.",
    "registro": [
     [
      "2026-12-31",
@@ -641,7 +641,7 @@
      "https://www.criticalthreats.org/analysis/iran-update-december-29-2026"
     ],
     [
-     "Critical Threats, 30 dicembre (in parte)",
+     "Critical Threats, 30 dicembre",
      "https://www.criticalthreats.org/analysis/iran-update-december-30-2026"
     ],
     [
@@ -679,11 +679,13 @@
    "sintesi": "La guerra più probabilmente continua nella prima metà del 2027. Una tregua entro fine anno è possibile, ma non è l'esito più probabile.",
    "punti": [
     "La tregua del 2022 è saltata a luglio 2026: la coalizione saudita ha colpito la pista di Sanaa per fermare un aereo da Teheran, gli Houthi hanno risposto con missili e un blocco navale contro l'Arabia Saudita.",
-    "Nel governatorato di Taiz al governo resta quasi solo la città, circondata. A fine dicembre le forze governative hanno attaccato da sud per alleggerire l'assedio. L'esito è aperto.",
+    "Nel governatorato di Taiz al governo resta quasi solo la città, circondata, con circa un milione di abitanti. Il 23 dicembre gli Houthi hanno preso il monte Al-Arous, che la domina: lo confermano anche funzionari del governo.",
+    "Dal 27 dicembre le forze governative attaccano da sud per alleggerire l'assedio e avanzano su almeno quattro fronti. Il generale che guidava l'offensiva è stato ucciso il primo giorno. L'esito è aperto.",
     "Prendere Aden con la forza sembra difficile per gli Houthi: basta tenerla sotto minaccia per dividere gli avversari e trattare da una posizione migliore.",
-    "Il fronte anti-Houthi è diviso. I separatisti del Sud non partecipano ai combattimenti e chiedono un referendum sull'indipendenza.",
+    "Il fronte anti-Houthi è diviso. I separatisti del Sud chiedono un referendum sull'indipendenza. A novembre non partecipavano ai combattimenti; a fine dicembre alcune loro brigate sono nella controffensiva, secondo Critical Threats.",
     "L'Arabia Saudita esporta ancora petrolio, ma con strozzature: i carichi a Yanbu sono passati da oltre 4 milioni di barili al giorno a giugno a 1,4 ad agosto, per poi risalire sotto i 3 a novembre (Kpler). A settembre si sono fermati per circa due settimane.",
-    "Le due parti si logorano: Riad ha consumato molti intercettori, gli Houthi hanno poco carburante: nei loro porti sul Mar Rosso le importazioni di carburante sono scese del 78% nei primi undici mesi del 2026 (Banca Mondiale). Quelle di cibo no."
+    "Le due parti si logorano: Riad ha consumato molti intercettori, gli Houthi hanno poco carburante: nei loro porti sul Mar Rosso le importazioni di carburante sono scese del 78% nei primi undici mesi del 2026 (Banca Mondiale). Quelle di cibo no.",
+    "Gli Houthi colpiscono in Arabia Saudita grattacieli di Riad, aeroporti, porti e impianti energetici. Il 30 dicembre hanno centrato una petroliera a Jizan. Il 31 Riad ha abbattuto un missile diretto verso la capitale."
    ],
    "parti": [
     [
@@ -696,7 +698,7 @@
     ],
     [
      "Governo yemenita",
-     "La priorità dichiarata è rompere l'assedio di Taiz. Difende Aden, a meno di 100 km dagli Houthi."
+     "La priorità dichiarata è rompere l'assedio di Taiz. Difende Aden: gli Houthi sono a circa 60 km secondo il suo portavoce militare, a 80 km secondo Reuters a novembre."
     ],
     [
      "Iran",
@@ -708,7 +710,11 @@
     ],
     [
      "Separatisti del Sud",
-     "Difenderebbero Aden e il Sud, non il Nord. Chiedono un referendum sull'indipendenza."
+     "Difendono Aden e il Sud, non il Nord. Chiedono un referendum sull'indipendenza e il ritorno del loro capo al-Zubaidi. Alcuni accennano a trattare con gli Houthi."
+    ],
+    [
+     "Regno Unito",
+     "Aiuta Riad solo in difesa: dal 20 ottobre caccia britannici pattugliano il cielo saudita. Non attacca gli Houthi."
     ]
    ],
    "divergenze": [
@@ -716,7 +722,8 @@
     "Intercettori sauditi: la stampa riporta un calo dell'86% già in estate, altre fonti parlano di meno di 1.000 rimasti. Riad non dà cifre.",
     "Iran: Teheran dice di non poter fermare gli Houthi. Riad gli chiede di farlo. Gli analisti non sono d'accordo su quanto li controlli.",
     "Fondi Houthi: la previsione che finiscano a marzo è un calcolo del sito Oilprice su due fonti interne citate dal centro studi Abaad. È una base debole.",
-    "Sfollati da agosto: oltre 300.000 per la Banca Mondiale, oltre 380.000 per l'ONU."
+    "Sfollati: oltre 300.000 da agosto per la Banca Mondiale, oltre 380.000 per l'ONU, più di 400.000 da luglio per l'Organizzazione internazionale per le migrazioni.",
+    "Strage al mercato di Taiz, 27 dicembre, 18 morti: gli Houthi accusano i raid sauditi, il governo un missile Houthi."
    ],
    "date": [
     [
@@ -740,7 +747,9 @@
    "dubbi": [
     "Con due soli precedenti la base storica è fragilissima.",
     "I resoconti sul fronte vengono quasi tutti da una delle due parti.",
-    "L'esito dipende molto da Stati Uniti e Iran: un nuovo attacco americano o un accordo cambierebbero tutto."
+    "L'esito dipende molto da Stati Uniti e Iran: un nuovo attacco americano o un accordo cambierebbero tutto.",
+    "Alcune fonti, soprattutto su petrolio ed economia, restano lette solo in estratto.",
+    "Le percentuali cambiate con la rilettura non sono state ricontrollate dal secondo agente."
    ],
    "segnali": [
     {
@@ -794,8 +803,12 @@
      "v": "Cambia il fronte anti-Houthi"
     }
    ],
-   "metodo": "24 documenti letti, tramite estrazione automatica del testo, più ricerche mirate sulle tregue passate. Fonti: centri studi, Banca Mondiale, Reuters, stampa del Qatar, degli Emirati, della Cina, saudita e vicina agli Houthi, un istituto israeliano, analisi sul petrolio, mercati di previsione. Un secondo agente Claude ha scritto la propria stima prima di vedere la scheda, 38%, e poi ha controllato le fonti.",
+   "metodo": "Fonti decisive rilette per intero il 31 dicembre: 14 testi. Gli altri sono segnati «estratto». Fonti: centri studi, parlamento britannico, Banca Mondiale, Reuters, stampa del Qatar, degli Emirati, della Cina, saudita e vicina agli Houthi, un istituto israeliano, analisi sul petrolio, mercati di previsione. Un secondo agente Claude aveva scritto la propria stima prima di vedere la prima versione, 38%, e poi aveva controllato le fonti.",
    "registro": [
+    [
+     "2026-12-31",
+     "Rilettura completa delle fonti. Tregua entro il 2027 dal 35% al 33%; caduta di Taiz dal 20% al 25%; raid americani sugli Houthi dal 21% al 26%. Corretto un errore: la scheda diceva che i separatisti del Sud non combattono, ma alcune loro brigate sono nella controffensiva. Aggiunti la perdita del monte Al-Arous, l'uccisione del generale al-Subaih e gli attacchi alle città saudite."
+    ],
     [
      "2026-12-31",
      "Terza tappa: prime percentuali. Dopo il controllo separato la stima entro il 2027 resta 35%; gennaio da 4% a 3%, marzo da 13% a 11%, giugno da 22% a 19%; fermo di Yanbu da 17% a 25%, perché a settembre è già successo. Corretti due punti fuorvianti, su Taiz e sulle importazioni Houthi."
@@ -823,7 +836,7 @@
      "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest"
     ],
     [
-     "Al Jazeera, navigazione",
+     "Al Jazeera, navigazione (estratto)",
      "https://www.aljazeera.com/news/2026/12/5/how-are-ships-getting-through-bab-al-mandeb-despite-houthi-threat"
     ],
     [
@@ -835,19 +848,19 @@
      "https://english.news.cn/20261224/ecca20d171bf47fd80881ee98aa8cea5/c.html"
     ],
     [
-     "INSS, Bab al-Mandab",
+     "INSS, Bab al-Mandab (estratto)",
      "https://www.inss.org.il/publication/bab-al-mandab/"
     ],
     [
-     "Oilprice, tregua nel 2027",
+     "Oilprice, tregua nel 2027 (estratto)",
      "https://oilprice.com/Geopolitics/Middle-East/Can-Saudi-Arabia-Secure-a-Houthi-Truce-in-2027.html"
     ],
     [
-     "The New Arab",
+     "The New Arab (estratto)",
      "https://www.newarab.com/news/five-mena-conflicts-threatening-further-instability-2027"
     ],
     [
-     "CTOL, dati petroliferi",
+     "CTOL, dati petroliferi (estratto)",
      "https://www.ctol.digital/news/houthis-saudi-aramco-yanbu-pumping-station-red-sea-oil-exports-war-risk/"
     ],
     [
@@ -855,7 +868,7 @@
      "https://www.unocha.org/publications/report/yemen/mr-mohamed-yahya-asg-humanitarian-affairs-behalf-mr-tom-fletcher-usg-humanitarian-affairs-and-emergency-relief-coordinator-briefing-security-council-humanitarian-situation-yemen-2-december-2026"
     ],
     [
-     "Banca Mondiale, autunno 2026",
+     "Banca Mondiale, autunno 2026 (estratto)",
      "https://documents1.worldbank.org/curated/en/099845012092620806/pdf/IDU-bf846931-9252-4108-9bba-9aebed05941f.pdf"
     ],
     [
@@ -871,78 +884,102 @@
      "https://www.aljazeera.com/news-analysis/2026/12/15/aden-between-the-houthi-threat-and-political-disputes"
     ],
     [
-     "Foreign Policy, Riad e Teheran",
+     "Foreign Policy, Riad e Teheran (estratto)",
      "https://foreignpolicy.com/2026/12/11/saudi-arabia-iran-doha-forum-shock-therapy-detente-rapprochement-houthis/"
     ],
     [
-     "Modern Diplomacy, rischi petroliferi",
+     "Modern Diplomacy, rischi petroliferi (estratto)",
      "https://moderndiplomacy.eu/2026/12/06/saudi-red-sea-oil-exports-risk-assessment-next-90-days/"
     ],
     [
-     "Modern Diplomacy, chi passa lo stretto",
+     "Modern Diplomacy, chi passa lo stretto (estratto)",
      "https://moderndiplomacy.eu/2026/11/30/saudi-arabias-red-sea-escape-route-runs-through-other-peoples-politics/"
     ],
     [
-     "Al-Estiklal, forze governative",
+     "Al-Estiklal, forze governative (estratto)",
      "https://www.alestiklal.net/en/article/a-divided-army-faces-the-houthis-can-yemen-withstand-an-all-out-war"
     ],
     [
-     "International Affairs Forum, rotte del Golfo",
+     "International Affairs Forum, rotte del Golfo (estratto)",
      "https://www.ia-forum.org/Content/ViewInternalDocument.cfm?ContentID=23612"
     ],
     [
-     "Polymarket, tregue e Iran",
+     "Polymarket, tregue e Iran (estratto)",
      "https://polymarket.com/iran/peace-deal"
     ],
     [
-     "Processo di pace yemenita, Wikipedia",
+     "Processo di pace yemenita, Wikipedia (estratto)",
      "https://en.wikipedia.org/wiki/Yemeni_peace_process"
     ],
     [
-     "Asharq Al-Awsat, posizione saudita all'ONU",
+     "Asharq Al-Awsat, posizione saudita all'ONU (estratto)",
      "https://english.aawsat.com/gulf/5348472-saudi-arabia-condemns-continued-houthi-attacks-its-territory-calls-concrete-security"
     ],
     [
-     "Latin Times, Stati Uniti e Iran",
+     "Latin Times, Stati Uniti e Iran (estratto)",
      "https://www.latintimes.com/trump-weighs-renewed-war-iran-hormuz-tensions-603686"
     ],
     [
-     "Offensive del 2026, Wikipedia",
+     "Offensive del 2026, Wikipedia (estratto)",
      "https://en.wikipedia.org/wiki/2026_Yemen_offensives"
     ],
     [
-     "The National, fine della tregua del 2016",
+     "The National, fine della tregua del 2016 (estratto)",
      "https://www.thenationalnews.com/world/coalition-air-raids-target-yemeni-capital-again-after-talks-fail-1.136605"
+    ],
+    [
+     "Critical Threats, 30 dicembre",
+     "https://www.criticalthreats.org/analysis/iran-update-december-30-2026"
+    ],
+    [
+     "Camera dei Comuni, Yemen 2026",
+     "https://commonslibrary.parliament.uk/research-briefings/cbp-10427/"
+    ],
+    [
+     "The New Arab, monte Al-Arous",
+     "https://www.newarab.com/news/yemens-houthis-seize-key-peak-overlooking-taiz"
+    ],
+    [
+     "The New Arab, ucciso il generale al-Subaih",
+     "https://www.newarab.com/news/houthis-kill-senior-yemeni-army-officer-amid-taiz-offensive"
+    ],
+    [
+     "Reuters su The New Arab, missile su Riad",
+     "https://www.newarab.com/news/yemens-houthis-threaten-riyadh-tower-saudi-downs-missile"
+    ],
+    [
+     "The New Arab, Trump e l'Iran",
+     "https://www.newarab.com/news/trump-mulls-major-new-strikes-iran-tehran-vows-retaliation"
     ]
    ],
    "chiave": {
-    "p": 35,
-    "da": 18,
-    "a": 52,
+    "p": 33,
+    "da": 16,
+    "a": 50,
     "e": "Probabilità che entro il 31 dicembre 2027 inizi un cessate il fuoco tra Houthi e Arabia Saudita, annunciato da entrambi e durato almeno 30 giorni."
    },
-   "breve": "Tregua di almeno 30 giorni entro il 2027: 35%.",
+   "breve": "Tregua di almeno 30 giorni entro il 2027: 33%.",
    "fiducia": "Bassa, perché i dati sul campo vengono quasi tutti dalle parti.",
    "scenari_al": "31 dicembre 2027",
    "scenari": [
     [
      "Logoramento",
-     43,
+     40,
      "Nessuna tregua in vigore da almeno 30 giorni e nessuno degli eventi dell'intensificazione"
     ],
     [
      "Intensificazione",
-     30,
+     35,
      "Nessuna tregua in vigore da almeno 30 giorni e nel 2027 almeno uno di questi eventi: gli Houthi prendono la città di Taiz o Aden, oppure gli Stati Uniti bombardano gli Houthi in Yemen"
     ],
     [
      "Tregua senza accordo",
-     22,
+     21,
      "Cessate il fuoco tra Houthi e Arabia Saudita in vigore da almeno 30 giorni, senza accordo politico tra yemeniti"
     ],
     [
      "Accordo politico yemenita",
-     5,
+     4,
      "Firmato da Houthi e governo riconosciuto, con applicazione avviata"
     ]
    ],
@@ -957,7 +994,8 @@
      "id": "y-cf-gen",
      "s": "2027-01-31",
      "e": "Inizia un cessate il fuoco tra Houthi e Arabia Saudita, annunciato da entrambi, che dura almeno 30 giorni",
-     "p": 3
+     "p": 2,
+     "prima": 3
     },
     {
      "id": "y-ramadan",
@@ -981,13 +1019,15 @@
      "id": "y-taiz-mar",
      "s": "2027-03-31",
      "e": "Gli Houthi controllano la città di Taiz (ISW-Critical Threats)",
-     "p": 10
+     "p": 14,
+     "prima": 10
     },
     {
      "id": "y-cf-mar",
      "s": "2027-03-31",
      "e": "Inizia un cessate il fuoco tra Houthi e Arabia Saudita, annunciato da entrambi, che dura almeno 30 giorni",
-     "p": 11
+     "p": 9,
+     "prima": 11
     },
     {
      "id": "y-yanbu",
@@ -999,7 +1039,8 @@
      "id": "y-brent",
      "s": "2027-03-31",
      "e": "Il Brent chiude almeno un giorno sopra 105 dollari",
-     "p": 10
+     "p": 18,
+     "prima": 10
     },
     {
      "id": "y-vittime",
@@ -1011,31 +1052,36 @@
      "id": "y-cf-giu",
      "s": "2027-06-30",
      "e": "Inizia un cessate il fuoco tra Houthi e Arabia Saudita, annunciato da entrambi, che dura almeno 30 giorni",
-     "p": 19
+     "p": 17,
+     "prima": 19
     },
     {
      "id": "y-usa-giu",
      "s": "2027-06-30",
      "e": "Gli Stati Uniti bombardano gli Houthi in Yemen",
-     "p": 13
+     "p": 17,
+     "prima": 13
     },
     {
      "id": "y-blocco",
      "s": "2027-06-30",
      "e": "Gli Stati Uniti annunciano la fine del blocco navale contro l'Iran",
-     "p": 40
+     "p": 32,
+     "prima": 40
     },
     {
      "id": "y-cf-dic",
      "s": "2027-12-31",
      "e": "Inizia un cessate il fuoco tra Houthi e Arabia Saudita, annunciato da entrambi, che dura almeno 30 giorni",
-     "p": 35
+     "p": 33,
+     "prima": 35
     },
     {
      "id": "y-taiz-dic",
      "s": "2027-12-31",
      "e": "Gli Houthi controllano la città di Taiz (ISW-Critical Threats)",
-     "p": 20
+     "p": 25,
+     "prima": 20
     },
     {
      "id": "y-aden",
@@ -1047,7 +1093,8 @@
      "id": "y-usa-dic",
      "s": "2027-12-31",
      "e": "Gli Stati Uniti bombardano gli Houthi in Yemen",
-     "p": 21
+     "p": 26,
+     "prima": 21
     }
    ],
    "definizione": "Cessate il fuoco: Houthi e Arabia Saudita annunciano entrambi lo stop agli attacchi reciproci, per 30 giorni nessuno lo dichiara finito e almeno due tra ONU, Reuters, AP e ISW-Critical Threats lo descrivono come in vigore. Gli scontri tra yemeniti non lo annullano. Una tregua del solo Ramadan, che dura 29 o 30 giorni e poi scade, non basta: deve proseguire. L'esito si conosce fino a un mese dopo la scadenza.",
@@ -1055,9 +1102,9 @@
     "Punto di partenza: tra marzo 2015 e aprile 2022 le tregue generali accettate da entrambi e durate almeno un mese sono state due. Quella del 2016 resse in parte per circa tre mesi, con molte violazioni; quella del 2022 molto più a lungo. Equivale a circa il 25% all'anno, ma con due soli casi il valore reale può stare tra il 5% e il 59%.",
     "Il confronto è imperfetto: quelle tregue riguardavano tutto lo Yemen, questa previsione solo Houthi e Arabia Saudita, che è più facile.",
     "Alzano la stima: contatti attraverso l'Oman, danni a entrambe le parti, un possibile accordo tra Stati Uniti e Iran. A settembre Riad ha proposto una tregua, ma di sole due settimane; a novembre gli Houthi ne hanno proposta una completa, a condizioni che Riad non ha accettato.",
-    "La abbassano: nessun colloquio diretto, Riad che vuole prima recuperare terreno, Houthi che da settembre avanzano e quindi hanno meno fretta.",
+    "La abbassano: nessun colloquio diretto, Riad che vuole prima recuperare terreno, Houthi che da settembre avanzano e quindi hanno meno fretta. Inoltre dal 30 dicembre Trump valuta un nuovo grande attacco all'Iran, che allontanerebbe un accordo e potrebbe coinvolgere gli Houthi.",
     "Mercato di previsione Polymarket, 30 dicembre: accordo annunciato entro marzo 25%, entro giugno 32%. Qui le stime sono più basse perché la tregua deve anche durare 30 giorni e perché Riad parla di una campagna di mesi.",
-    "A fine 2027 le tregue in vigore valgono 27% e non 35%: circa 8 punti riguardano tregue crollate o iniziate da meno di un mese."
+    "A fine 2027 le tregue in vigore valgono 25% e non 33%: circa 8 punti riguardano tregue crollate o iniziate da meno di un mese."
    ]
   },
   {
