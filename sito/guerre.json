@@ -1023,13 +1023,320 @@
   {
    "id": "sudan-etiopia",
    "nome": "Sudan ed Etiopia-Eritrea",
-   "stato": "in studio",
+   "stato": "studiata",
    "iso": [
     "SD",
     "ET",
     "ER"
    ],
-   "cerca": "sudan\\w*|khartoum|el fasher|darfur|kordofan|rapid support forces|\\brsf\\b|burhan|hemedti|ethiopia\\w*|eritrea\\w*|tigray\\w*|tplf|asmara|addis ababa|\\bassab\\b"
+   "cerca": "sudan\\w*|khartoum|el fasher|darfur|kordofan|rapid support forces|\\brsf\\b|burhan|hemedti|ethiopia\\w*|eritrea\\w*|tigray\\w*|tplf|asmara|addis ababa|\\bassab\\b",
+   "agg": "2026-12-31",
+   "breve": "Tregua di almeno 30 giorni in Sudan entro il 2027: 15%.",
+   "sintesi": "La guerra in Sudan si allarga verso l'Etiopia, e intanto Etiopia ed Eritrea si sono già scontrate al confine.",
+   "chiave": {
+    "p": 15,
+    "da": 6,
+    "a": 30,
+    "e": "Probabilità che entro il 31 dicembre 2027 inizi in Sudan una tregua nazionale, accettata da entrambe le parti e durata almeno 30 giorni."
+   },
+   "fiducia": "Bassa nel numero, media nella direzione.",
+   "punti": [
+    "In Sudan si combattono dal 2023 l'esercito di Burhan e le RSF di Hemedti. Secondo il quadro di settembre le RSF tenevano quasi tutto il Darfur, l'esercito Khartoum, il Nord e l'Est. Da allora le RSF hanno perso terreno in Kordofan e subito defezioni, ma avanzano nel Nilo Azzurro.",
+    "Il 25 dicembre, dopo settimane di tensione, le RSF hanno lanciato una grande offensiva a Gedaref, al confine con l'Etiopia. Il Sudan ha dichiarato l'Etiopia Stato aggressore. L'Etiopia nega di sostenerle, ma un consigliere del governo ha ammesso che in passato erano sul suo territorio.",
+    "La mediazione è in crisi: il 2 dicembre gli Emirati hanno lasciato il gruppo guidato dagli Stati Uniti. Il 10 dicembre Burhan ha rifiutato una tregua imposta dall'esterno: prima le RSF devono consegnare le armi.",
+    "In Etiopia è ripresa la guerra in Tigray e a ottobre l'Eritrea ha rotto le relazioni, dopo l'espulsione dei suoi diplomatici. A metà novembre ACLED ha riportato alcuni giorni di combattimenti tra i due eserciti a Badme; nessuno dei due governi li ha confermati.",
+    "Circa 14 milioni di persone in fuga e quasi 34 milioni bisognose di aiuto. I morti sono stimati in circa 200.000, un numero molto incerto."
+   ],
+   "scenari_al": "31 dicembre 2027",
+   "scenari": [
+    [
+     "Guerra interna",
+     55,
+     "Nessuna tregua valida in Sudan e nessuna guerra tra Stati nel 2027"
+    ],
+    [
+     "Allargamento regionale",
+     32,
+     "Nessuna tregua valida in Sudan e nel 2027 l'Etiopia è entrata in guerra diretta con l'Eritrea o con il Sudan"
+    ],
+    [
+     "Tregua",
+     10,
+     "Tregua nazionale in Sudan in vigore da almeno 30 giorni, senza accordo politico"
+    ],
+    [
+     "Accordo politico",
+     3,
+     "Accordo firmato da esercito e RSF, con applicazione avviata"
+    ]
+   ],
+   "previsioni": [
+    {
+     "id": "s-t-gen",
+     "s": "2027-01-31",
+     "e": "Inizia una tregua nazionale tra esercito sudanese e RSF, accettata da entrambi, che dura almeno 30 giorni",
+     "p": 1
+    },
+    {
+     "id": "s-sanzioni",
+     "s": "2027-02-12",
+     "e": "Il Consiglio di sicurezza ONU rinnova le sanzioni sul Sudan entro la scadenza",
+     "p": 93
+    },
+    {
+     "id": "s-damazin",
+     "s": "2027-03-31",
+     "e": "Le RSF prendono la città di Damazin (due tra ONU, Reuters, AP e ACLED)",
+     "p": 14
+    },
+    {
+     "id": "s-obeid-mar",
+     "s": "2027-03-31",
+     "e": "Le RSF prendono la città di El Obeid (due tra ONU, Reuters, AP e ACLED)",
+     "p": 4
+    },
+    {
+     "id": "s-diretti",
+     "s": "2027-03-31",
+     "e": "Esercito e RSF tengono un negoziato politico diretto confermato da entrambi; i contatti tecnici sui detenuti non bastano",
+     "p": 14
+    },
+    {
+     "id": "s-ee-mar",
+     "s": "2027-03-31",
+     "e": "Etiopia ed Eritrea in guerra: combattimenti diretti tra i due eserciti in almeno 14 giorni su 30, confermati da due tra ONU, Reuters, AP e ACLED",
+     "p": 9
+    },
+    {
+     "id": "s-es-mar",
+     "s": "2027-03-31",
+     "e": "Etiopia e Sudan in guerra: combattimenti diretti tra i due eserciti in almeno 14 giorni su 30, confermati da due tra ONU, Reuters, AP e ACLED",
+     "p": 6
+    },
+    {
+     "id": "s-t-mar",
+     "s": "2027-03-31",
+     "e": "Inizia una tregua nazionale tra esercito sudanese e RSF, accettata da entrambi, che dura almeno 30 giorni",
+     "p": 3
+    },
+    {
+     "id": "s-ee-giu",
+     "s": "2027-06-30",
+     "e": "Etiopia ed Eritrea in guerra: combattimenti diretti tra i due eserciti in almeno 14 giorni su 30, confermati da due tra ONU, Reuters, AP e ACLED",
+     "p": 17
+    },
+    {
+     "id": "s-t-giu",
+     "s": "2027-06-30",
+     "e": "Inizia una tregua nazionale tra esercito sudanese e RSF, accettata da entrambi, che dura almeno 30 giorni",
+     "p": 7
+    },
+    {
+     "id": "s-carestia",
+     "s": "2027-06-30",
+     "e": "Un rapporto IPC conferma la carestia in una zona del Sudan diversa da El Fasher e Kadugli",
+     "p": 45
+    },
+    {
+     "id": "s-t-dic",
+     "s": "2027-12-31",
+     "e": "Inizia una tregua nazionale tra esercito sudanese e RSF, accettata da entrambi, che dura almeno 30 giorni",
+     "p": 15
+    },
+    {
+     "id": "s-ee-dic",
+     "s": "2027-12-31",
+     "e": "Etiopia ed Eritrea in guerra: combattimenti diretti tra i due eserciti in almeno 14 giorni su 30, confermati da due tra ONU, Reuters, AP e ACLED",
+     "p": 28
+    },
+    {
+     "id": "s-es-dic",
+     "s": "2027-12-31",
+     "e": "Etiopia e Sudan in guerra: combattimenti diretti tra i due eserciti in almeno 14 giorni su 30, confermati da due tra ONU, Reuters, AP e ACLED",
+     "p": 16
+    },
+    {
+     "id": "s-obeid-dic",
+     "s": "2027-12-31",
+     "e": "Le RSF prendono la città di El Obeid (due tra ONU, Reuters, AP e ACLED)",
+     "p": 10
+    },
+    {
+     "id": "s-fasher",
+     "s": "2027-12-31",
+     "e": "L'esercito sudanese riprende El Fasher (due tra ONU, Reuters, AP e ACLED)",
+     "p": 9
+    }
+   ],
+   "definizione": "Tregua: esercito e RSF annunciano entrambi lo stop ai combattimenti in tutto il Paese, per 30 giorni nessuno lo dichiara finito e almeno due tra ONU, Reuters, AP e ACLED la descrivono come in vigore. Una tregua dichiarata da una parte sola non basta. L'esito si conosce fino a un mese dopo la scadenza. Guerra tra Stati: combattimenti diretti tra i due eserciti, compresi droni e artiglieria, in almeno 14 giorni su 30 conclusi entro la scadenza; gli scontri con le RSF o con i ribelli del Tigray non contano.",
+   "perche": [
+    "Tregua in Sudan, 15%. Punto di partenza: in quasi quattro anni nessuna tregua accettata da entrambi è durata 30 giorni; quella di Gedda del 2023 durò 12 giorni. Quando un evento non è mai successo in 3,7 anni, una stima prudente va dal 13% al 24% all'anno, secondo il metodo.",
+    "Resto nella parte bassa: Burhan rifiuta, l'esercito guadagna terreno in Kordofan e gli Emirati hanno lasciato la mediazione. Non scendo oltre perché i colloqui tra sauditi ed emiratini erano arrivati vicino a un'intesa e l'ONU segnala qualche convergenza.",
+    "Etiopia-Eritrea, 28%: gli scontri di Badme mostrano che il rischio è reale, ma in tre mesi non risulta raggiunta la soglia di 14 giorni su 30. Abiy dice di voler trattare.",
+    "Etiopia-Sudan, 16%: finora a combattere sono le RSF, non l'esercito etiope. Alza il rischio la dichiarazione di Stato aggressore; lo abbassa la convenienza di entrambi a non scontrarsi direttamente.",
+    "Le due guerre tra Stati possono avvenire insieme, quindi le probabilità non si sommano: lo scenario di allargamento vale 32%, esclusi i casi con una tregua in Sudan.",
+    "Non ho trovato un mercato di previsione sul 2027 con cui confrontare queste stime."
+   ],
+   "parti": [
+    [
+     "Esercito sudanese (Burhan)",
+     "Dice di non essere contrario a una tregua umanitaria, ma rifiuta che gli sia imposta. Prima le RSF devono raccogliersi in aree stabilite e consegnare le armi."
+    ],
+    [
+     "RSF (Hemedti)",
+     "Si dicono favorevoli a una tregua umanitaria, ma continuano ad attaccare."
+    ],
+    [
+     "Etiopia",
+     "Nega di aiutare le RSF e si offre per ospitare colloqui. Crisis Group la indica invece tra i sostenitori delle RSF. Accusa il Sudan di appoggiare i ribelli del Tigray e l'Eritrea di averla invasa."
+    ],
+    [
+     "Eritrea",
+     "Accusa l'Etiopia di preparare una guerra per il porto di Assab. Nega di avere invaso il Tigray."
+    ],
+    [
+     "Emirati",
+     "Negano di armare le RSF, ma inquirenti ONU indicano reti con base negli Emirati."
+    ],
+    [
+     "Egitto e Arabia Saudita",
+     "Sostengono l'esercito sudanese e vogliono che guidi la transizione."
+    ],
+    [
+     "Stati Uniti",
+     "Chiedono una tregua umanitaria di 90 giorni senza condizioni."
+    ]
+   ],
+   "divergenze": [
+    "Attacco del 25 dicembre a Gedaref: il Sudan e il ministro degli Esteri britannico dicono che è partito dall'Etiopia; l'Etiopia nega.",
+    "Al Qalabat: The National e Sudan Tribune scrivono che le RSF hanno preso il valico; l'esercito dice di aver respinto l'attacco.",
+    "Badme: ACLED riporta che gli eritrei hanno ripreso la città dopo giorni di combattimenti con gli etiopi. Critical Threats non ha registrato scontri dal 15 al 17 novembre e Reuters non ha potuto confermare.",
+    "Soldati eritrei in Tigray: ACLED e testimoni li hanno segnalati a ottobre; l'Eritrea nega."
+   ],
+   "date": [
+    [
+     "2027-02-08",
+     "Data proposta dalla Lega Araba per una tregua di Ramadan, anche in Sudan"
+    ],
+    [
+     "2027-02-12",
+     "Scadono le sanzioni ONU sul Sudan, salvo rinnovo"
+    ]
+   ],
+   "ignoto": [
+    "Quanto l'Etiopia controlli o tolleri le RSF al confine.",
+    "Se i soldati eritrei siano ancora dentro il Tigray.",
+    "Quanti siano davvero i morti in Sudan."
+   ],
+   "dubbi": [
+    "I documenti letti sono 12, pochi per tre conflitti collegati. È la scheda più fragile.",
+    "Il quadro di chi controlla quali territori è di settembre e può essere superato.",
+    "Mancano fonti dirette di RSF ed Eritrea e dati militari indipendenti sul terreno.",
+    "I tre conflitti si influenzano: le probabilità non sono indipendenti."
+   ],
+   "segnali": [
+    {
+     "id": "s-tregua",
+     "t": "Burhan accetta una tregua con le RSF",
+     "v": "Verso la tregua"
+    },
+    {
+     "id": "s-colloqui",
+     "t": "Esercito sudanese e RSF iniziano colloqui diretti",
+     "v": "Verso la tregua"
+    },
+    {
+     "id": "s-emirati",
+     "t": "Gli Emirati fermano gli aiuti alle RSF o tornano nella mediazione",
+     "v": "Verso la tregua"
+    },
+    {
+     "id": "s-etiopia",
+     "t": "Gli eserciti di Sudan ed Etiopia si scontrano direttamente",
+     "v": "Verso l'allargamento"
+    },
+    {
+     "id": "s-eritrea",
+     "t": "Gli eserciti di Etiopia ed Eritrea si scontrano direttamente",
+     "v": "Verso l'allargamento"
+    },
+    {
+     "id": "s-assab",
+     "t": "Truppe etiopi avanzano verso il porto di Assab",
+     "v": "Verso l'allargamento"
+    },
+    {
+     "id": "s-citta",
+     "t": "Le RSF prendono El Obeid o Damazin",
+     "v": "RSF più forti"
+    },
+    {
+     "id": "s-darfur",
+     "t": "L'esercito sudanese riprende El Fasher",
+     "v": "Esercito più forte"
+    }
+   ],
+   "metodo": "12 documenti letti tramite estrazione automatica del testo, più ricerche mirate. Fonti: Crisis Group, Critical Threats, Security Council Report, stampa sudanese, degli Emirati e internazionale. Un secondo agente Claude ha scritto le proprie stime prima di vedere la scheda (tregua 15%, Etiopia-Eritrea 17%, Etiopia-Sudan 14%) e poi ha controllato le fonti.",
+   "registro": [
+    [
+     "2026-12-31",
+     "Prima pubblicazione. Dopo il controllo separato: tregua dal 16% della bozza al 15%, guerra Etiopia-Eritrea dal 38% al 28%, Etiopia-Sudan dal 18% al 16%. Aggiunti gli scontri di Badme, che la bozza non riportava."
+    ]
+   ],
+   "fonti": [
+    [
+     "Crisis Group, dopo il Quad",
+     "https://www.crisisgroup.org/qna/africa/sudan-united-arab-emirates/after-quad-whats-next-peace-efforts-sudan"
+    ],
+    [
+     "Security Council Report, confine Sudan-Etiopia",
+     "https://www.securitycouncilreport.org/whatsinblue/2026/12/briefing-on-tensions-along-the-sudan-ethiopia-border.php"
+    ],
+    [
+     "The National, 30 dicembre",
+     "https://thenationalnews.com/news/mena/2026/12/30/rsf-steps-up-offensive-with-drone-attacks-in-eastern-and-southern-sudan"
+    ],
+    [
+     "bne IntelliNews, Etiopia ed Eritrea",
+     "https://www.intellinews.com/ethiopia-and-eritrea-head-into-2027-with-the-risk-of-war-rising/"
+    ],
+    [
+     "Critical Threats, Etiopia",
+     "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/december-1-2026"
+    ],
+    [
+     "Critical Threats, scontri di Badme",
+     "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-20-2026"
+    ],
+    [
+     "Geopolitical Monitor, Tigray",
+     "https://www.geopoliticalmonitor.com/the-red-seas-next-war-starts-in-tigray/"
+    ],
+    [
+     "Crisis Group, rischi fino a maggio 2027",
+     "https://www.crisisgroup.org/oth/afghanistan-egypt-western-sahara/horizon-december-2026-may-2027"
+    ],
+    [
+     "Sudan Tribune, posizione etiope",
+     "https://sudantribune.com/article/322700"
+    ],
+    [
+     "Rio Times, capo di stato maggiore sudanese",
+     "https://www.riotimesonline.com/sudan-army-chief-atta-damazin-vows-crush-rsf/"
+    ],
+    [
+     "Rio Times, guerra in Sudan",
+     "https://www.riotimesonline.com/sudan-war/"
+    ],
+    [
+     "War Watch, quadro di settembre",
+     "https://warwatchlive.com/analysis/sudan-civil-war-2026.html"
+    ],
+    [
+     "Radio Tamazuj, Burhan sulla tregua (estratto)",
+     "https://www.radiotamazuj.org/en/news/article/sudans-burhan-rejects-truce-he-says-rsf-could-exploit"
+    ]
+   ]
   },
   {
    "id": "usa-cuba",
