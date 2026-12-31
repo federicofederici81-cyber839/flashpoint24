@@ -310,20 +310,21 @@
     "SA"
    ],
    "cerca": "houthi\\w*|yemen\\w*|\\bsanaa\\b|sana'a|\\baden\\b|\\btaiz\\b|marib|hodeidah|bab al-mandab|hormuz|red sea|saudi(?:-led)? coalition|riyadh",
-   "tappa": "Prima tappa di studio: 10 documenti letti.",
+   "tappa": "Seconda tappa di studio: 19 documenti letti.",
    "agg": "2026-12-31",
    "sintesi": "Nessuna trattativa diretta: i due fronti si scontrano a Taiz e colpiscono petrolio e città.",
    "punti": [
     "La tregua del 2022 è saltata a luglio 2026: la coalizione saudita ha colpito la pista di Sanaa per fermare un aereo da Teheran, gli Houthi hanno risposto con missili e un blocco navale contro l'Arabia Saudita.",
-    "Da settembre gli Houthi hanno preso la costa sul Mar Rosso e circondato Taiz. Al governo resta la città, circa il 4% del governatorato (Crisis Group).",
-    "Dal 26-27 dicembre le forze governative attaccano da sud per rompere l'assedio. Nello stesso periodo gli Houthi avanzano sul monte che domina la città: l'esito è aperto.",
-    "L'Arabia Saudita ha poco aiuto offensivo dagli alleati: intelligence dagli Stati Uniti, difesa aerea dal Regno Unito, nessuna truppa da Turchia e Pakistan.",
-    "Più di 380.000 sfollati da agosto (ONU). Settembre è stato il mese con più morti in oltre dieci anni."
+    "Al governo resta quasi solo la città di Taiz, circondata. Dal 27 dicembre le forze governative attaccano da sud per alleggerire l'assedio. L'esito è aperto.",
+    "Prendere Aden con la forza sembra difficile per gli Houthi: basta tenerla sotto minaccia per dividere gli avversari e trattare da una posizione migliore.",
+    "Il fronte anti-Houthi è diviso. I separatisti del Sud non partecipano ai combattimenti e chiedono un referendum sull'indipendenza.",
+    "L'Arabia Saudita esporta ancora petrolio, ma con strozzature: a novembre Yanbu ha caricato meno di 3 milioni di barili al giorno, contro oltre 4 a giugno (Kpler).",
+    "Le due parti si logorano: Riad ha consumato molti intercettori, gli Houthi hanno poco carburante. Nei loro porti le importazioni sono scese del 78% in undici mesi (Banca Mondiale)."
    ],
    "parti": [
     [
      "Houthi",
-     "Cessate il fuoco completo, porti e aeroporti riaperti, petrolio esportato per pagare gli stipendi, scambio di prigionieri. Vogliono trattare con Riad, non con il governo yemenita."
+     "Cessate il fuoco completo, porti e aeroporti riaperti nei due Paesi, petrolio esportato per pagare gli stipendi, liberazione di tutti i prigionieri. Se cade un punto, cade tutto. Vogliono trattare con Riad."
     ],
     [
      "Arabia Saudita",
@@ -335,17 +336,23 @@
     ],
     [
      "Iran",
-     "Respinge la responsabilità per gli attacchi Houthi. Chiede la fine del blocco navale americano prima di trattare con Washington."
+     "Si offre come mediatore e definisce gli Houthi indipendenti. Con Washington chiede prima la fine del blocco navale."
     ],
     [
      "Stati Uniti",
      "Aiutano con l'intelligence, ma hanno rifiutato raid diretti."
+    ],
+    [
+     "Separatisti del Sud",
+     "Difenderebbero Aden e il Sud, non il Nord. Chiedono un referendum sull'indipendenza."
     ]
    ],
    "divergenze": [
-    "Petrolio nel Mar Rosso: a settembre un istituto israeliano (INSS) scriveva che nessun carico saudita passava più da Bab al-Mandab; a dicembre Al Jazeera riporta passaggi circa otto volte superiori all'anno prima. Da chiarire con dati navali.",
-    "Taiz: gli abitanti assediati sono circa un milione per Crisis Group, 1,6 milioni per Anadolu.",
-    "Perdite al fronte: il governo yemenita annuncia centinaia di Houthi uccisi o feriti. Nelle fonti lette non c'è una conferma indipendente."
+    "Petrolio nel Mar Rosso, chiarito in parte: il blocco riguarda le navi legate all'Arabia Saudita. Petrolio saudita è passato su navi cinesi e pakistane, altre petroliere sono andate a nord verso Suez. Le quantità cambiano molto da una società di dati all'altra.",
+    "Intercettori sauditi: la stampa riporta un calo dell'86% già in estate, altre fonti parlano di meno di 1.000 rimasti. Riad non dà cifre.",
+    "Iran: Teheran dice di non poter fermare gli Houthi. Riad gli chiede di farlo. Gli analisti non sono d'accordo su quanto li controlli.",
+    "Fondi Houthi: la stima che finiscano a marzo viene da due fonti interne citate dal centro studi Abaad. È una base debole.",
+    "Sfollati da agosto: oltre 300.000 per la Banca Mondiale, oltre 380.000 per l'ONU."
    ],
    "date": [
     [
@@ -367,8 +374,9 @@
     "Se i contatti attraverso l'Oman siano trattative o solo scambi di messaggi."
    ],
    "dubbi": [
-    "Mancano ancora fonti Houthi e saudite dirette, dati navali aggiornati, voci yemenite dal terreno e il confronto con le guerre passate.",
-    "Il resoconto completo dell'ONU del 2 dicembre non era leggibile: i dati vengono da estratti."
+    "La domanda centrale resta aperta: chi si esaurisce prima. Servono dati migliori su intercettori sauditi e carburante Houthi.",
+    "Mancano il confronto con le guerre passate, una dichiarazione saudita letta alla fonte e il controllo separato.",
+    "I resoconti sul fronte vengono quasi tutti da una delle due parti."
    ],
    "segnali": [
     {
@@ -410,10 +418,24 @@
      "id": "iran-usa",
      "t": "Stati Uniti e Iran firmano un accordo o tolgono il blocco navale",
      "v": "Verso la tregua"
+    },
+    {
+     "id": "yanbu-calo",
+     "t": "I carichi di petrolio a Yanbu scendono sotto 1,5 milioni di barili al giorno",
+     "v": "Prezzi dell'energia in salita"
+    },
+    {
+     "id": "sud",
+     "t": "I separatisti del Sud entrano in combattimento oppure trattano con gli Houthi",
+     "v": "Cambia il fronte anti-Houthi"
     }
    ],
-   "metodo": "Pagine lette tramite estrazione automatica del testo. Fonti: due centri studi, stampa del Qatar, degli Emirati, della Cina e panaraba, un istituto israeliano, stampa sul petrolio. Le percentuali arriveranno dopo le tappe su economia, voci delle parti, guerre passate e controllo separato.",
+   "metodo": "Pagine lette tramite estrazione automatica del testo. Fonti: centri studi, Banca Mondiale, Reuters, stampa del Qatar, degli Emirati, della Cina e vicina agli Houthi, un istituto israeliano, analisi sul petrolio. Le percentuali arriveranno dopo il confronto con le guerre passate e il controllo separato.",
    "registro": [
+    [
+     "2026-12-31",
+     "Seconda tappa: petrolio, capacità militari, economia, voci Houthi e iraniane. Chiarito in parte il contrasto sul traffico nel Mar Rosso."
+    ],
     [
      "2026-12-31",
      "Prima tappa: situazione, posizioni e segnali. Nessuna stima."
@@ -463,6 +485,42 @@
     [
      "ONU, OCHA al Consiglio di sicurezza (estratto)",
      "https://www.unocha.org/publications/report/yemen/mr-mohamed-yahya-asg-humanitarian-affairs-behalf-mr-tom-fletcher-usg-humanitarian-affairs-and-emergency-relief-coordinator-briefing-security-council-humanitarian-situation-yemen-2-december-2026"
+    ],
+    [
+     "Banca Mondiale, autunno 2026",
+     "https://documents1.worldbank.org/curated/en/099845012092620806/pdf/IDU-bf846931-9252-4108-9bba-9aebed05941f.pdf"
+    ],
+    [
+     "Al Mayadeen, proposta Houthi",
+     "https://english.almayadeen.net/news/politics/al-mashat-lays-out-yemen-truce-terms-no-response-from-saudi"
+    ],
+    [
+     "Reuters su Al-Monitor, Aden",
+     "https://www.al-monitor.com/originals/2026/11/yemens-aden-divided-government-forces-prepare-houthi-assault"
+    ],
+    [
+     "Al Jazeera, analisi su Aden",
+     "https://www.aljazeera.com/news-analysis/2026/12/15/aden-between-the-houthi-threat-and-political-disputes"
+    ],
+    [
+     "Foreign Policy, Riad e Teheran",
+     "https://foreignpolicy.com/2026/12/11/saudi-arabia-iran-doha-forum-shock-therapy-detente-rapprochement-houthis/"
+    ],
+    [
+     "Modern Diplomacy, rischi petroliferi",
+     "https://moderndiplomacy.eu/2026/12/06/saudi-red-sea-oil-exports-risk-assessment-next-90-days/"
+    ],
+    [
+     "Modern Diplomacy, chi passa lo stretto",
+     "https://moderndiplomacy.eu/2026/11/30/saudi-arabias-red-sea-escape-route-runs-through-other-peoples-politics/"
+    ],
+    [
+     "Al-Estiklal, forze governative",
+     "https://www.alestiklal.net/en/article/a-divided-army-faces-the-houthis-can-yemen-withstand-an-all-out-war"
+    ],
+    [
+     "International Affairs Forum, rotte del Golfo",
+     "https://www.ia-forum.org/Content/ViewInternalDocument.cfm?ContentID=23612"
     ]
    ]
   },
