@@ -8,6 +8,7 @@ import raccogli as r, riassumi as s
 QUI = r.QUI; ORA = r.ORA
 GUERRE = json.loads((QUI/'sito/guerre.json').read_text())['guerre']; FONTI = json.loads((QUI/'fonti_guerre.json').read_text())
 F = QUI/'sito/letture.json'; ORE = float(os.environ.get('LETTURE_ORE', '40')); PER = int(os.environ.get('LETTURE_PER_GUERRA', '9')); MINUTI = float(os.environ.get('LETTURE_MINUTI', '100')); LUNGO = 15000
+s.NOTI |= {'segr', 'forz', 'lega', 'arab', 'gene', 'comm', 'coal', 'alto', 'comi', 'capo', 'sinda', 'cons'}
 SIS = """Sei un analista. Leggi il documento e rispondi SOLO con un oggetto JSON:
 "titolo": titolo in italiano naturale, massimo 95 caratteri, che dice il punto principale;
 "sommario": 2 o 3 frasi in italiano semplice, massimo 65 parole: fatto o tesi principale, numeri importanti, chi lo afferma;
@@ -80,7 +81,7 @@ def main():
             for temp in (.1, .5):
                 try: x = chiedi(dom, temp)
                 except Exception as e: mot = repr(e)[:80]; continue
-                mot = s.controlla({**x, 'divergenze': ''}, [(n, r.iso(w), t, tx[:LUNGO])], {'iso': 'XX', 'm': 0})
+                mot = s.controlla({**x, 'divergenze': ''}, [(n, r.iso(w), t, tx[:LUNGO])], {'iso': 'XX', 'm': 1})
                 if not mot: break
             if mot: print(f"  scartato ({mot}): {n} | {t[:60]}"); continue
             k = x['segnale']; pr = ' '.join(re.findall(r'\w+', r.piano(x['prova']))); k = k if 1 <= k <= len(seg) and len(pr.split()) >= 5 and pr in ' '.join(re.findall(r'\w+', r.piano(tx))) else 0

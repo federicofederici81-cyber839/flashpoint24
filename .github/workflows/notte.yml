@@ -3,8 +3,6 @@ on:
   schedule:
     - cron: '17 1 * * *'
   workflow_dispatch:
-  push:
-    branches: [guerre]
 permissions:
   contents: write
 concurrency:
@@ -28,7 +26,7 @@ jobs:
           key: gemma-4-E4B-Q8-b13368
       - name: Legge i documenti
         env:
-          LETTURE_PER_GUERRA: ${{ github.ref_name == 'main' && '9' || '3' }}
+          LETTURE_PER_GUERRA: '9'
         run: |
           if [ ! -s modello/gemma.gguf ]; then
             mkdir -p modello
