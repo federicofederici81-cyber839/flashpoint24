@@ -139,7 +139,7 @@ def posizione(t):
         prep = bool(re.search(PREP, t[:p].lower()))
         for c in cs:
             q = punti.get(c[1], 0)
-            if not q and (c[4] < 400000 and not c[5]) and not (prep and c[1] in ('UA', 'PS', 'LB', 'SY', 'SD', 'YE') and len(s) >= 6 and re.search(r"russia|israel|houthi|\brsf\b", t, re.I)): continue
+            if not q and (c[4] < 400000 and not c[5]) and not (prep and c[1] in ('UA', 'PS', 'LB', 'SY', 'SD', 'YE') and len(s) >= 4 and re.search(r"russia|israel|houthi|\brsf\b", t, re.I)): continue
             if s in PORTAVOCE and not prep: continue
             prep = prep or p == 0
             v = q*2+(6 if prep else 0)+min(c[4], 5e6)/5e6+c[5]
@@ -378,6 +378,7 @@ def mostra(ev):
         v = e.get('gv'); cand = candidato(e) and not e['seg']
         # letta dal modello: vale il suo giudizio. Non ancora letta: solo se la riportano almeno due testate e le regole sono nette
         geo = cand and (bool(v[1]) if v else ok and e['nf'] >= 2 and e['c'] in GEOCAT)
+        if geo and v and e['nf'] < 2 and e['pos'] == 'assente' and v[3] < 4: geo = False   # una sola testata e nessun luogo: serve un fatto importante
         e['loc'] = not geo; e['alt'] = ok and not geo and not e['seg'] and (e.get('uff', False) or e['c'] not in GEOCAT)
         e['ita'] = geo and (e['iso'] == 'IT' or 'IT' in e.get('kk', []))
         if e.get('tvk') != segno_titolo(e.get('o') or e['t']): e.pop('tv', None)
@@ -601,7 +602,7 @@ def main():
     for e in ev:   # il luogo deve corrispondere al titolo mostrato, non a quello di un'altra testata unita all'evento
         if not e.get('naz'): continue
         p = posizione(e.get('o') or e['t'])
-        if p and p[4] == 'paese' and e['nf'] >= 3 and e['iso'] in nominati(e.get('o') or e['t']): continue
+        if p and p[4] == 'paese' and e['nf'] >= 3 and e['iso'] in {NOMI[m.group(1)] for m in RN.finditer(e.get('o') or e['t'])}: continue
         if p and (p[0] != e['iso'] or (p[4] in ('citta', 'regione') and p[1] != e['l'])): e.update(iso=p[0], p=PAESI[p[0]]['n'], l=p[1], lat=p[2], lon=p[3], pos=p[4])
         e['gc'] = e['pos'] in ('citta', 'zona') and (e['iso'], e['l']) in GRANDI
     for e in uff+ev: e['sub'] = sottotipo(piano(e.get('o') or e['t'])) if e['c'] == 'trasporti' else ''

@@ -96,19 +96,21 @@ Tipi che NON entrano:
 Peso: 5 cambia una guerra o i rapporti tra Stati; 4 fatto grave o decisione di un governo importante; 3 fatto militare o diplomatico concreto; 2 dettaglio minore, aggiornamento di routine o danno a un singolo luogo; 1 irrilevante.
 Nel dubbio scegli un tipo che NON entra o un peso basso. Attento al senso figurato: "bufera", "terremoto", "guerra", "golpe", "bomba" spesso non sono fatti reali."""
 VSCHEMA = {'type': 'object', 'properties': {'notizie': {'type': 'array', 'items': {'type': 'object', 'properties': {'n': {'type': 'integer'}, 'tipo': {'type': 'string', 'enum': list(SI+NO)}, 'peso': {'type': 'integer', 'minimum': 1, 'maximum': 5}}, 'required': ['n', 'tipo', 'peso'], 'additionalProperties': False}}}, 'required': ['notizie'], 'additionalProperties': False}
-TITOLI = """Traduci in italiano i titoli di giornale numerati. Italiano corretto e naturale, massimo 100 caratteri, stesso significato: nessuna informazione in piu' o in meno, stessi numeri, nomi e luoghi. Non mescolare titoli diversi. Non scambiare chi compie l'azione e chi la subisce; chi parla deve restare indicato. "strike" e "frappe" in guerra sono attacchi, mai scioperi o "frappe"; "gunmen" sono uomini armati; "ceasefire" e' cessate il fuoco; "toll" e' il bilancio; "down" e' fuori servizio."""
-TSCHEMA = {'type': 'object', 'properties': {'titoli': {'type': 'array', 'items': {'type': 'object', 'properties': {'n': {'type': 'integer'}, 'titolo': {'type': 'string', 'maxLength': 140}}, 'required': ['n', 'titolo'], 'additionalProperties': False}}}, 'required': ['titoli'], 'additionalProperties': False}
+TITOLI = """Sei un traduttore italiano. Ricevi titoli di giornale in inglese, francese, spagnolo, portoghese o tedesco e li riscrivi TUTTI in lingua italiana. Non restituire mai il titolo nella lingua originale. Italiano corretto e naturale, massimo 100 caratteri, stesso significato: nessuna informazione in piu' o in meno, stessi numeri, nomi e luoghi. Non mescolare titoli diversi. Non scambiare chi compie l'azione e chi la subisce; chi parla deve restare indicato. "strike" e "frappe" in guerra sono attacchi, mai scioperi o "frappe"; "gunmen" sono uomini armati; "ceasefire" e' cessate il fuoco; "toll" e' il bilancio; "down" e' fuori servizio.
+Esempio: "Gunmen kill 10 in village raid, police say" diventa "Uomini armati uccidono 10 persone in un raid in un villaggio, secondo la polizia"."""
+TSCHEMA = {'type': 'object', 'properties': {'titoli': {'type': 'array', 'items': {'type': 'object', 'properties': {'n': {'type': 'integer'}, 'in_italiano': {'type': 'string', 'maxLength': 140}}, 'required': ['n', 'in_italiano'], 'additionalProperties': False}}}, 'required': ['titoli'], 'additionalProperties': False}
 def titolo_ok(x, e):
-    o = e.get('o') or e['t']; t = x.strip().rstrip('.')
+    o = e.get('o') or e['t']; t = x.strip().rstrip('.'); wo, wt = [re.findall(r'[a-z]{3,}', r.piano(y)) for y in (o, t)]
+    if len([w for w in wt if w in wo]) > .55*max(1, len(wt)): return ''   # rimasto nella lingua originale
     if not 15 <= len(t) <= 130 or numeri(t)-numeri(o)-{'2', '3'} or numeri(o)-numeri(t)-{'2', '3'} or set(r.nominati(t))-set(r.nominati(o)): return ''
     if attaccanti(o) and attaccanti(t)-attaccanti(o) or re.search(r'\bfrapp[ea]\b|scioper', r.piano(t)) and not re.search('general strike|union|greve|huelga|scioper', r.piano(o)): return ''
     return t[0].upper()+t[1:]
-def a_lotti(da, quanti, minuti, sistema, schema, chiave, massimo, fai):
+def a_lotti(da, quanti, minuti, sistema, schema, chiave, massimo, fai, prima=''):
     t0 = time.time()
     for i in range(0, len(da), quanti):
         if time.time()-t0 > minuti*60: print(f'tempo esaurito, restano {len(da)-i}'); break
         lotto = da[i:i+quanti]
-        try: out = chiedi('\n'.join(f"{n}. {(e.get('o') or e['t'])[:200]}" for n, e in enumerate(lotto, 1)), .1, sistema, schema, massimo)[chiave]
+        try: out = chiedi(prima+'\n'.join(f"{n}. {(e.get('o') or e['t'])[:200]}" for n, e in enumerate(lotto, 1)), .1, sistema, schema, massimo)[chiave]
         except Exception as err: print('  lotto saltato:', repr(err)[:100]); continue
         visti = set()
         for x in out:
@@ -124,10 +126,10 @@ def vaglia(d, minuti):
     s = a_lotti(da, 12, minuti*.6, VAGLIO, VSCHEMA, 'notizie', 420, verdetto); r.mostra(d['events']); print(f'vaglio: {conta[0]} lette, {conta[1]} geopolitiche, in {s:.0f} secondi')
     tr = sorted([e for e in ev if not e['loc'] and not e.get('tit') and not e.get('tv') and (e.get('tr') or e.get('lt') != 'it')], key=lambda e: (-e['s'], -e['nf'])); print(f'{len(tr)} titoli da tradurre')
     def titolo(e, x):
-        t = titolo_ok(x['titolo'], e)
+        t = titolo_ok(x['in_italiano'], e)
         if t: e['tv'] = t; e['tvk'] = r.segno_titolo(e.get('o') or e['t'])
-        print(f"  {'T' if t else 'respinto'} | {(e.get('o') or e['t'])[:110]} => {x['titolo'][:120]}")
-    s = a_lotti(tr, 8, minuti*.4, TITOLI, TSCHEMA, 'titoli', 600, titolo); print(f'titoli in {s:.0f} secondi')
+        print(f"  {'T' if t else 'respinto'} | {(e.get('o') or e['t'])[:110]} => {x['in_italiano'][:120]}")
+    s = a_lotti(tr, 8, minuti*.4, TITOLI, TSCHEMA, 'titoli', 600, titolo, 'Riscrivi in italiano questi titoli:\n'); print(f'titoli in {s:.0f} secondi')
     d['attesa'] = sum(1 for e in ev if e['loc'] and r.da_vagliare(e))
 def impronta(e): return f"{e['m']}|{e['pos']}|{e['l']}|{min(e['nf'], 3) if e['nf'] < 4 else len(bin(e['nf']))}|{e['v']}"
 def main():

@@ -22,7 +22,7 @@ jobs:
           S=$(find modello -name llama-server -type f | head -1)
           nohup "$S" -m modello/gemma.gguf -c 6144 -np 1 -t 4 --reasoning-budget 0 --host 127.0.0.1 --port 8080 > server.log 2>&1 &
           for i in $(seq 1 60); do curl -sf 127.0.0.1:8080/health > /dev/null && break; sleep 3; done
-          RIASSUNTI_STAMPA=1 RIASSUNTI_MINUTI=1 VAGLIO_MINUTI=18 python -u riassumi.py
+          RIASSUNTI_STAMPA=1 RIASSUNTI_MINUTI=1 VAGLIO_MINUTI=6 python -u riassumi.py
       - run: python prove/rassegna.py
       - uses: actions/upload-artifact@v5
         with: {name: eventi, path: sito/eventi.json}
