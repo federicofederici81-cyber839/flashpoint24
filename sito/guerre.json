@@ -304,12 +304,327 @@
   {
    "id": "israele-libano",
    "nome": "Israele-Libano-Hezbollah",
-   "stato": "in studio",
+   "stato": "studiata",
    "iso": [
     "LB",
     "IL"
    ],
-   "cerca": "hezbollah|hizbollah|hizbullah|leban\\w*|\\bliban\\w*|\\bbeirut\\b|litani|unifil|judicial council|israeli (?:strike|army|raid|withdraw)\\w*"
+   "cerca": "hezbollah|hizbollah|hizbullah|leban\\w*|\\bliban\\w*|\\bbeirut\\b|litani|unifil|judicial council|israeli (?:strike|army|raid|withdraw)\\w*",
+   "agg": "2026-12-31",
+   "breve": "Ritorno alla guerra aperta entro il 2027: 35%.",
+   "sintesi": "La tregua di giugno esiste, ma è violata: Israele colpisce e occupa una parte del Sud, Hezbollah non disarma.",
+   "chiave": {
+    "p": 35,
+    "da": 18,
+    "a": 55,
+    "e": "Probabilità che entro il 31 dicembre 2027 torni la guerra aperta tra Israele e Hezbollah: almeno 150 morti in Libano in 30 giorni."
+   },
+   "fiducia": "Bassa, perché molto dipende da un nuovo attacco all'Iran.",
+   "punti": [
+    "La guerra ripresa il 2 marzo 2026 ha ucciso 4.397 persone in Libano (ministero della Salute, 27 dicembre). Il ministero non distingue civili e combattenti. Quasi tutte sono morte prima della tregua di giugno.",
+    "Da giugno il livello dello scontro è molto più basso. Dal 20 giugno al 20 ottobre Hezbollah non ha rivendicato attacchi, secondo l'ONU, ma ci sono state ostilità sporadiche. Israele ha continuato a colpire.",
+    "A fine dicembre Israele ha alzato il tiro: il 26 ha ucciso il capo militare di Hezbollah vicino a Beirut, poi ha colpito la Bekaa e un autobus nel Nord, che secondo Israele portava armi.",
+    "L'accordo del 26 giugno tra Israele, Libano e Stati Uniti lega il ritiro israeliano al disarmo di Hezbollah, che lo ha respinto. Israele ha lasciato una sola località, a luglio, e l'8 agosto vi è rientrato.",
+    "Lo scontro si è spostato anche dentro il Libano: dal 1° dicembre Hezbollah protesta contro il governo per un processo su un carico di esplosivi. Oltre 150 agenti feriti, secondo il premier Salam.",
+    "Dal 1° gennaio la missione ONU UNIFIL non ha più mandato e non c'è ancora un sostituto."
+   ],
+   "scenari_al": "31 dicembre 2027",
+   "scenari": [
+    [
+     "Guerra aperta",
+     35,
+     "In un momento qualsiasi del 2027 almeno 150 morti in Libano in 30 giorni per attacchi israeliani"
+    ],
+    [
+     "Tregua violata",
+     42,
+     "Niente guerra aperta e Israele resta nel Sud, con meno di cinque nuove località restituite"
+    ],
+    [
+     "Ritiro parziale",
+     14,
+     "Niente guerra aperta e Israele consegna all'esercito libanese almeno cinque altre località, ma non tutte"
+    ],
+    [
+     "Ritiro completo",
+     9,
+     "Niente guerra aperta e Israele annuncia che tutte le truppe hanno lasciato il Libano"
+    ]
+   ],
+   "previsioni": [
+    {
+     "id": "l-colloqui",
+     "s": "2027-01-31",
+     "e": "Israele e Libano tengono un nuovo incontro diretto, anche in video, confermato da uno dei due governi o dagli Stati Uniti",
+     "p": 70
+    },
+    {
+     "id": "l-dahieh",
+     "s": "2027-01-31",
+     "e": "Israele colpisce i sobborghi sud di Beirut (Dahieh), secondo Reuters o AP",
+     "p": 30
+    },
+    {
+     "id": "l-g-gen",
+     "s": "2027-01-31",
+     "e": "Torna la guerra aperta: tra il 1° gennaio e la scadenza, almeno 150 morti in Libano in 30 giorni consecutivi per attacchi israeliani",
+     "p": 5
+    },
+    {
+     "id": "l-onu",
+     "s": "2027-03-31",
+     "e": "Il Consiglio di sicurezza ONU approva una risoluzione che stabilisce il sostegno al Libano dopo UNIFIL; una semplice proroga del termine non vale",
+     "p": 68
+    },
+    {
+     "id": "l-ministri",
+     "s": "2027-03-31",
+     "e": "Almeno un ministro di Hezbollah si dimette dal governo libanese",
+     "p": 14
+    },
+    {
+     "id": "l-hez",
+     "s": "2027-03-31",
+     "e": "Hezbollah rivendica un attacco contro il territorio di Israele",
+     "p": 22
+    },
+    {
+     "id": "l-iran",
+     "s": "2027-03-31",
+     "e": "Stati Uniti o Israele bombardano l'Iran",
+     "p": 38
+    },
+    {
+     "id": "l-g-mar",
+     "s": "2027-03-31",
+     "e": "Torna la guerra aperta: tra il 1° gennaio e la scadenza, almeno 150 morti in Libano in 30 giorni consecutivi per attacchi israeliani",
+     "p": 14
+    },
+    {
+     "id": "l-civile-mar",
+     "s": "2027-03-31",
+     "e": "Almeno 20 morti in 30 giorni negli scontri armati tra libanesi (Reuters, AP o ACLED)",
+     "p": 5
+    },
+    {
+     "id": "l-g-giu",
+     "s": "2027-06-30",
+     "e": "Torna la guerra aperta: tra il 1° gennaio e la scadenza, almeno 150 morti in Libano in 30 giorni consecutivi per attacchi israeliani",
+     "p": 23
+    },
+    {
+     "id": "l-rit-giu",
+     "s": "2027-06-30",
+     "e": "Israele annuncia che tutte le truppe hanno lasciato il Libano",
+     "p": 4
+    },
+    {
+     "id": "l-g-dic",
+     "s": "2027-12-31",
+     "e": "Torna la guerra aperta: tra il 1° gennaio e la scadenza, almeno 150 morti in Libano in 30 giorni consecutivi per attacchi israeliani",
+     "p": 35
+    },
+    {
+     "id": "l-rit-dic",
+     "s": "2027-12-31",
+     "e": "Israele annuncia che tutte le truppe hanno lasciato il Libano",
+     "p": 11
+    },
+    {
+     "id": "l-civile-dic",
+     "s": "2027-12-31",
+     "e": "Almeno 20 morti in 30 giorni negli scontri armati tra libanesi (Reuters, AP o ACLED)",
+     "p": 13
+    },
+    {
+     "id": "l-armi",
+     "s": "2027-12-31",
+     "e": "Hezbollah accetta pubblicamente di consegnare tutte le armi allo Stato",
+     "p": 4
+    },
+    {
+     "id": "l-pace",
+     "s": "2027-12-31",
+     "e": "Israele e Libano firmano un trattato di pace o di normalizzazione",
+     "p": 4
+    }
+   ],
+   "definizione": "Guerra aperta: nel 2027 almeno 150 persone uccise in Libano da attacchi israeliani in 30 giorni consecutivi, secondo il ministero libanese della Salute, escluse le vittime di date precedenti. Per confronto, da inizio luglio a fine dicembre 2026 i morti registrati sono stati circa 80-100 in tutto. La soglia non coglie una campagna breve o attacchi pesanti di Hezbollah con poche vittime in Libano.",
+   "perche": [
+    "Punto di partenza: dalla tregua di novembre 2024 la guerra è ripresa una volta, a marzo 2026, in circa 21 mesi di tregua: circa il 43% all'anno. La breve tregua di aprile 2026, mai davvero rispettata, non è contata; includerla alzerebbe il valore. Con un solo caso l'incertezza è enorme.",
+    "Dal 1993, con date meno precise e una definizione più larga, le riprese sono quattro (1996, 2006, 2023, 2026): circa il 12% all'anno.",
+    "Come si arriva al 35%: stimo al 55% un nuovo attacco all'Iran nel 2027. In quel caso la guerra in Libano avrebbe circa il 45% di probabilità, altrimenti circa il 20%. La media è 34%, arrotondata a 35%.",
+    "Alzano la stima i raid israeliani di fine dicembre e la fine di UNIFIL. La abbassano la debolezza di Hezbollah, che finora ha risposto poco, e i colloqui ancora aperti.",
+    "Il ritiro israeliano è poco probabile: dipende da un disarmo che Hezbollah rifiuta e Israele è già rientrato nell'unica località lasciata. Polymarket dà il ritiro completo al 19% entro il 2027 (28 dicembre), qui 11%."
+   ],
+   "parti": [
+    [
+     "Israele",
+     "Resta nel Sud finché Hezbollah è una minaccia. Colpisce per impedirgli di riarmarsi. Il governo Eisenkot, in carica da dicembre, secondo fonti di sicurezza israeliane è più disposto del precedente a un ritiro graduale, ma non dà date."
+    ],
+    [
+     "Hezbollah",
+     "Non disarma e non ne discute finché Israele occupa il Sud e colpisce. Chiede al governo libanese di ritirare le decisioni contro il gruppo. Dice di non voler scontri con l'esercito."
+    ],
+    [
+     "Governo libanese",
+     "Vuole che solo lo Stato abbia armi e chiede il ritiro israeliano. Non torna indietro sul processo, ma procede con cautela."
+    ],
+    [
+     "Amal",
+     "Alleato sciita di Hezbollah. Critica l'accordo di giugno, ma è contro le proteste di piazza."
+    ],
+    [
+     "Stati Uniti",
+     "Hanno mediato l'accordo di giugno. Vogliono il disarmo e colloqui che continuino."
+    ],
+    [
+     "Iran",
+     "Dice che Hezbollah non sarà mai disarmato."
+    ]
+   ],
+   "divergenze": [
+    "Arsenale di Hezbollah: le stime israeliane vanno da circa 10.000 a 25.000 razzi. Prima del 2023 erano oltre 100.000. Nessuna è verificata da terzi.",
+    "Zone pilota: una sola applicata secondo il parlamento britannico; tre avviate e poi rallentate secondo l'ONU.",
+    "Obiettivi dei raid: Israele parla di siti di Hezbollah; l'esercito libanese dice che in un caso erano case civili.",
+    "Morti dopo la tregua: il parlamento britannico cita almeno 409 morti da giugno a ottobre. Il numero comprende con ogni probabilità i giorni di giugno prima della tregua; i totali del ministero indicano circa 80-100 da luglio."
+   ],
+   "date": [
+    [
+     "2027-01-03",
+     "Cambia la maggioranza al Congresso degli Stati Uniti, che incide anche sull'Iran"
+    ],
+    [
+     "2027-03-31",
+     "Termine del Consiglio di sicurezza ONU per decidere il sostegno al Libano dopo UNIFIL"
+    ],
+    [
+     "2027-12-31",
+     "Fine prevista del ritiro di UNIFIL"
+    ]
+   ],
+   "ignoto": [
+    "Se il governo israeliano voglia davvero ritirarsi o solo trattare.",
+    "Che cosa farebbe Hezbollah se l'Iran fosse di nuovo attaccato.",
+    "Quanto Hezbollah sia riuscito a riarmarsi."
+   ],
+   "dubbi": [
+    "I documenti letti sono 13, molti meno che per la Russia-Ucraina, e mancano rapporti militari dettagliati.",
+    "La base storica recente si regge su una sola ripresa.",
+    "Una crisi interna libanese può cambiare tutto e qui pesa poco nel calcolo.",
+    "Dopo il 20 ottobre non ho trovato attacchi rivendicati da Hezbollah, ma non è una prova che non ce ne siano stati."
+   ],
+   "segnali": [
+    {
+     "id": "dahieh",
+     "t": "Israele colpisce la periferia sud di Beirut",
+     "v": "Verso la guerra aperta"
+    },
+    {
+     "id": "hez-attacco",
+     "t": "Hezbollah rivendica un attacco contro Israele o contro le sue truppe",
+     "v": "Verso la guerra aperta"
+    },
+    {
+     "id": "terra",
+     "t": "Israele avvia una nuova offensiva di terra in Libano",
+     "v": "Verso la guerra aperta"
+    },
+    {
+     "id": "iran-raid",
+     "t": "Stati Uniti o Israele bombardano l'Iran",
+     "v": "Verso la guerra aperta"
+    },
+    {
+     "id": "ritiro",
+     "t": "Israele consegna altre località all'esercito libanese",
+     "v": "Verso il ritiro"
+    },
+    {
+     "id": "armi",
+     "t": "Hezbollah accetta di mettere le armi sotto il controllo dello Stato",
+     "v": "Verso il ritiro"
+    },
+    {
+     "id": "forza",
+     "t": "Una nuova forza internazionale viene approvata per il Sud del Libano",
+     "v": "Verso il ritiro"
+    },
+    {
+     "id": "scontri",
+     "t": "Esercito libanese e Hezbollah si scontrano con morti",
+     "v": "Crisi interna libanese"
+    }
+   ],
+   "metodo": "13 documenti letti tramite estrazione automatica del testo, alcuni solo in parte, più ricerche mirate. Fonti: parlamento britannico, Crisis Group, Reuters, stampa araba e israeliana, un centro israeliano di intelligence, una testata vicina a Hezbollah, mercati di previsione. Un secondo agente Claude ha scritto la propria stima prima di vedere la scheda, 33%, e poi ha controllato le fonti.",
+   "registro": [
+    [
+     "2026-12-31",
+     "Prima pubblicazione. Il controllo separato ha portato la stima dal 38% della bozza al 35%, e gennaio dall'8% al 5%."
+    ]
+   ],
+   "fonti": [
+    [
+     "Camera dei Comuni, disarmo di Hezbollah",
+     "https://commonslibrary.parliament.uk/research-briefings/cbp-10347/"
+    ],
+    [
+     "Crisis Group, Libano",
+     "https://crisisgroup.org/brf/middle-east-north-africa/lebanon/b99-averting-escalation-lebanon"
+    ],
+    [
+     "Arab News, bilancio del 2026",
+     "https://www.arabnews.com/middle-east/2026-year-in-review-how-hezbollahs-confrontation-shifted-from-israel-to-lebanese-state-3018086"
+    ],
+    [
+     "Reuters, raid del 27 dicembre",
+     "https://www.spokesman.com/stories/2026/dec/27/israel-launches-wave-of-strikes-on-eastern-lebanon/"
+    ],
+    [
+     "The New Arab, fine di UNIFIL",
+     "https://www.newarab.com/news/unifil-mandate-expires-lebanon-weighs-replacement-options"
+    ],
+    [
+     "Al-Monitor, strategia di Eisenkot",
+     "https://www.al-monitor.com/originals/2026/12/eisenkots-dual-strategy-lebanon-strike-hezbollah-advance-diplomacy"
+    ],
+    [
+     "Times of Israel, Eisenkot e Trump",
+     "https://www.timesofisrael.com/as-eisenkot-looks-to-forge-trust-at-first-meet-with-trump-netanyahu-eyes-opportunities-to-pounce/"
+    ],
+    [
+     "Meir Amit Center, discorso di Qassem",
+     "https://www.terrorism-info.org.il/en/naim-qassems-speech-and-hezbollahs-ongoing-campaign-against-the-lebanese-government/"
+    ],
+    [
+     "Meir Amit Center, tensioni in Libano",
+     "https://www.terrorism-info.org.il/en/growing-sectarian-tensions-in-lebanon-amid-hezbollahs-protest-against-the-government/"
+    ],
+    [
+     "The Cradle, voce vicina a Hezbollah (ripubblicato da Aletho News)",
+     "https://alethonews.com/2026/12/03/lebanon-disarming-the-resistance-as-israel-holds-the-south/"
+    ],
+    [
+     "Command Eleven, scenari",
+     "https://commandelevenintel.substack.com/p/hezbollah-what-comes-next"
+    ],
+    [
+     "Polymarket, Libano",
+     "https://polymarket.com/geopolitics/lebanon"
+    ],
+    [
+     "Guerra in Libano del 2026, Wikipedia",
+     "https://en.wikipedia.org/wiki/2026_Lebanon_war"
+    ],
+    [
+     "Bilancio dei morti, Yeni Safak (estratto)",
+     "https://en.yenisafak.com/world/lebanon-death-toll-from-israeli-attacks-hits-4397-3727229"
+    ],
+    [
+     "The National, raid nel Nord (estratto)",
+     "https://www.thenationalnews.com/news/mena/2026/12/30/israel-strikes-hezbollah-weapons-shipment-in-rare-attack-on-north-lebanon/"
+    ]
+   ]
   },
   {
    "id": "yemen-arabia",
