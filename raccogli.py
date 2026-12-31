@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Flashpoint24: raccoglie notizie e allerte mondiali e scrive sito/eventi.json.
+"""WorldVector: raccoglie notizie e allerte mondiali e scrive sito/eventi.json.
 Nessuna chiave, nessun servizio a pagamento. Uso: python raccogli.py [url del sito gia' pubblicato]"""
 import concurrent.futures as cf, datetime as D, hashlib, html, json, os, re, sys, time, unicodedata
 from pathlib import Path
@@ -10,7 +10,7 @@ QUI = Path(__file__).parent
 FONTI = json.loads((QUI/'fonti.json').read_text())
 PAESI = json.loads((QUI/'dati/paesi.json').read_text())
 CITTA = json.loads((QUI/'dati/citta.json').read_text())
-UA = {'User-Agent': 'Mozilla/5.0 (compatible; Flashpoint24/1.0; aggregatore personale di titoli)', 'Accept': '*/*'}
+UA = {'User-Agent': 'Mozilla/5.0 (compatible; WorldVector/1.0; aggregatore personale di titoli)', 'Accept': '*/*'}
 ORA = D.datetime.now(D.timezone.utc)
 iso = lambda d: d.astimezone(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 leggi_iso = lambda s: D.datetime.fromisoformat(s.replace('Z', '+00:00')) if len(s) > 10 else D.datetime.fromisoformat(s+'T12:00:00+00:00')

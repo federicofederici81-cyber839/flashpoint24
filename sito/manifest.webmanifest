@@ -1,7 +1,7 @@
 {
- "name": "Flashpoint24",
- "short_name": "Flashpoint24",
- "description": "Il mondo sotto osservazione, 24 ore su 24",
+ "name": "WorldVector",
+ "short_name": "WorldVector",
+ "description": "Eventi, rischi e analisi delle guerre nel mondo",
  "lang": "it",
  "start_url": "./",
  "scope": "./",
@@ -10,25 +10,25 @@
  "theme_color": "#0d3f49",
  "icons": [
   {
-   "src": "icona-192.png",
+   "src": "worldvector-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icona-192.png",
+   "src": "worldvector-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "maskable"
   },
   {
-   "src": "icona-512.png",
+   "src": "worldvector-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icona-512.png",
+   "src": "worldvector-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

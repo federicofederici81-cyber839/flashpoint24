@@ -40,7 +40,7 @@ def permesso(u):
             q = requests.get(b+'/robots.txt', headers=r.UA, timeout=12); p.parse(q.text.splitlines() if q.ok else [])
         except Exception: p.parse([])
         ROB[b] = p
-    return ROB[b].can_fetch('Flashpoint24', u)
+    return ROB[b].can_fetch('WorldVector', u)
 def testo(u):
     try:
         if not permesso(u): return '', 'non consentito dal sito'
