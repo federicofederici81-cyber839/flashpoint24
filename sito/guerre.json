@@ -1,0 +1,335 @@
+{
+ "guerre": [
+  {
+   "id": "russia-ucraina",
+   "nome": "Russia-Ucraina",
+   "stato": "studiata",
+   "agg": "2026-12-31",
+   "iso": [
+    "UA",
+    "RU"
+   ],
+   "cerca": "ukrain\\w*|ucrain\\w*|\\bkyiv\\b|\\bkiev\\b|zelensk\\w*|donbas\\w*|donetsk|kremlin|\\bputin\\b|russian (?:army|forces|troops|economy|strike|attack|budget|oil)\\w*|abu dhabi",
+   "sintesi": "La guerra più probabilmente continua per gran parte del 2027.",
+   "chiave": {
+    "p": 27,
+    "da": 15,
+    "a": 40,
+    "e": "Probabilità che entro il 31 dicembre 2027 inizi un cessate il fuoco generale di almeno 30 giorni."
+   },
+   "fiducia": "Media nella direzione, bassa nel numero.",
+   "punti": [
+    "Le tregue festive non sono l'inizio della pace: Mosca rifiuta un cessate il fuoco permanente prima di un accordo.",
+    "Il fronte favorisce Kiev, le retrovie favoriscono Mosca: l'avanzata russa è quasi ferma, ma energia e difesa aerea ucraine sono molto esposte.",
+    "I fondi europei già approvati per Kiev coprono solo la prima metà del 2027. La decisione sul nuovo prestito è attesa a gennaio.",
+    "Il Donbas blocca i negoziati, ma ottenerlo potrebbe non bastare a Putin.",
+    "La prima finestra realistica è la primavera, dopo gli effetti dell'inverno."
+   ],
+   "scenari": [
+    [
+     "Logoramento",
+     54,
+     "Si combatte ancora, senza gli eventi dell'intensificazione"
+    ],
+    [
+     "Intensificazione",
+     25,
+     "Si combatte ancora e nel 2027 c'è stata una mobilitazione russa di almeno 100.000 uomini, la presa di tutto il Donetsk o un attacco con morti in un Paese NATO"
+    ],
+    [
+     "Cessate il fuoco senza pace",
+     16,
+     "Tregua generale in vigore da almeno 30 giorni, confini e garanzie irrisolti"
+    ],
+    [
+     "Accordo politico firmato",
+     5,
+     "Intesa su territorio e garanzie, con applicazione avviata"
+    ]
+   ],
+   "scenari_al": "31 dicembre 2027",
+   "previsioni": [
+    {
+     "id": "tregua-capodanno",
+     "s": "2027-01-02",
+     "e": "Entrambi i governi annunciano il prolungamento della tregua di Capodanno prima della scadenza",
+     "p": 4
+    },
+    {
+     "id": "droni-100",
+     "s": "2027-01-05",
+     "e": "Dopo la tregua, almeno una notte con 100 o più droni russi (dati dell'aeronautica ucraina)",
+     "p": 90
+    },
+    {
+     "id": "terza-tregua",
+     "s": "2027-01-07",
+     "e": "La terza tregua festiva entra in vigore, confermata da entrambi",
+     "p": 90
+    },
+    {
+     "id": "petrolio",
+     "s": "2027-01-15",
+     "e": "Il ministero russo comunica entrate da petrolio e gas 2026 sotto 8.000 miliardi di rubli",
+     "p": 80
+    },
+    {
+     "id": "marziale",
+     "s": "2027-01-29",
+     "e": "Il parlamento ucraino proroga la legge marziale",
+     "p": 97
+    },
+    {
+     "id": "incontro",
+     "s": "2027-01-31",
+     "e": "Si tiene un nuovo incontro a tre USA-Russia-Ucraina",
+     "p": 65
+    },
+    {
+     "id": "pac3",
+     "s": "2027-01-31",
+     "e": "Una fonte ufficiale conferma la consegna o l'autorizzazione degli intercettori PAC-3 in attesa",
+     "p": 50
+    },
+    {
+     "id": "cf-gen",
+     "s": "2027-01-31",
+     "e": "Inizia un cessate il fuoco generale che dura almeno 30 giorni",
+     "p": 2,
+     "prima": 3
+    },
+    {
+     "id": "cf-mar",
+     "s": "2027-03-31",
+     "e": "Inizia un cessate il fuoco generale che dura almeno 30 giorni",
+     "p": 6,
+     "prima": 7
+    },
+    {
+     "id": "prestito",
+     "s": "2027-03-31",
+     "e": "L'UE approva il nuovo prestito da 45 miliardi a Kiev, anche senza tutti e 27",
+     "p": 70
+    },
+    {
+     "id": "avanzata",
+     "s": "2027-03-31",
+     "e": "Guadagno netto russo sotto 400 km² nel trimestre (DeepState)",
+     "p": 80
+    },
+    {
+     "id": "mob-mar",
+     "s": "2027-03-31",
+     "e": "Decreto russo di mobilitazione o richiamo di riservisti per almeno 100.000 uomini",
+     "p": 10
+    },
+    {
+     "id": "parziale",
+     "s": "2027-03-31",
+     "e": "Tregua solo su energia o Mar Nero, accettata da entrambi per almeno 30 giorni; escluse quelle festive e quella generale",
+     "p": 8
+    },
+    {
+     "id": "tasso",
+     "s": "2027-03-31",
+     "e": "La Banca di Russia porta il tasso sopra il 14%",
+     "p": 30
+    },
+    {
+     "id": "cf-giu",
+     "s": "2027-06-30",
+     "e": "Inizia un cessate il fuoco generale che dura almeno 30 giorni",
+     "p": 14
+    },
+    {
+     "id": "ofz",
+     "s": "2027-06-30",
+     "e": "La Russia sospende di nuovo le aste di titoli di Stato per almeno quattro settimane",
+     "p": 15
+    },
+    {
+     "id": "cf-dic",
+     "s": "2027-12-31",
+     "e": "Inizia un cessate il fuoco generale che dura almeno 30 giorni",
+     "p": 27,
+     "prima": 25
+    },
+    {
+     "id": "mob-dic",
+     "s": "2027-12-31",
+     "e": "Decreto russo di mobilitazione o richiamo di riservisti per almeno 100.000 uomini",
+     "p": 25
+    },
+    {
+     "id": "donetsk",
+     "s": "2027-12-31",
+     "e": "La Russia controlla tutto il Donetsk (ISW o DeepState)",
+     "p": 5
+    },
+    {
+     "id": "nato",
+     "s": "2027-12-31",
+     "e": "Almeno 100 soldati russi entrano in modo ostile in Polonia o nei Baltici",
+     "p": 6
+    }
+   ],
+   "definizione": "Cessate il fuoco generale: entrambi i governi annunciano lo stop alle ostilità di terra, aria e mare, per 30 giorni nessuno lo dichiara finito e almeno due tra ONU, Reuters, AP e ISW lo descrivono come in vigore. Le violazioni locali non lo annullano.",
+   "parti": [
+    [
+     "Russia",
+     "Vuole tutto il Donbas e il resto della regione di Zaporizhzhia. Prima l'accordo, poi il cessate il fuoco. Nessuna truppa occidentale in Ucraina."
+    ],
+    [
+     "Ucraina",
+     "Vuole fermarsi sulla linea attuale, con garanzie di sicurezza solide. Prima il cessate il fuoco. Nessuna cessione del Donbas."
+    ],
+    [
+     "Stati Uniti",
+     "Vogliono un accordo in tempi brevi e fanno da mediatori."
+    ],
+    [
+     "Europa",
+     "Vuole garanzie credibili e un posto al tavolo. È divisa sul nuovo prestito."
+    ]
+   ],
+   "ignoto": [
+    "Che cosa Putin sia disposto ad accettare in privato.",
+    "Quanti soldati ucraini siano oggi disponibili al fronte.",
+    "Le perdite reali: le stime sui russi uccisi vanno da 450 mila a 700 mila."
+   ],
+   "dubbi": [
+    "Metaculus, un sito di previsioni, implica circa il 47% entro fine 2027: questa scheda è molto più pessimista. Se sbaglia, è probabile che sbagli così.",
+    "Le fonti lette sono in maggioranza occidentali o ucraine.",
+    "Imprevisti come la morte di un leader o un incidente nucleare non sono nel calcolo."
+   ],
+   "segnali": [
+    {
+     "id": "linea",
+     "t": "Mosca accetta per iscritto la linea attuale nel Donetsk",
+     "v": "Verso la tregua"
+    },
+    {
+     "id": "referendum",
+     "t": "Kiev convoca un referendum sul territorio",
+     "v": "Verso la tregua"
+    },
+    {
+     "id": "tregua-lunga",
+     "t": "Una tregua è prolungata oltre 72 ore",
+     "v": "Verso la tregua"
+    },
+    {
+     "id": "mobilitazione",
+     "t": "Decreto russo di mobilitazione o richiamo esteso dei riservisti",
+     "v": "Verso l'intensificazione"
+    },
+    {
+     "id": "citta",
+     "t": "La Russia prende Sloviansk, Kramatorsk o Kostiantynivka",
+     "v": "Verso l'intensificazione"
+    },
+    {
+     "id": "prestito-no",
+     "t": "Il nuovo prestito UE a Kiev è rinviato o bloccato",
+     "v": "Ucraina più debole"
+    },
+    {
+     "id": "blackout",
+     "t": "Blackout di più giorni in più grandi città ucraine",
+     "v": "Ucraina più debole"
+    },
+    {
+     "id": "tasso-su",
+     "t": "La Banca di Russia alza il tasso oltre il 14%",
+     "v": "Russia più debole"
+    },
+    {
+     "id": "nato-morti",
+     "t": "Militari uccisi da un attacco russo in un Paese NATO",
+     "v": "Rischio di allargamento"
+    }
+   ],
+   "metodo": "52 pagine o documenti aperti, tramite estrazione automatica del testo. Fatti separati dalle affermazioni di parte, ipotesi concorrenti confrontate con le prove contrarie, frequenze storiche da 95 guerre tra Stati. Un secondo agente Claude ha poi cercato di smontare le conclusioni.",
+   "registro": [
+    [
+     "2026-12-31",
+     "Prima pubblicazione. Dopo il controllo separato il cessate il fuoco entro il 2027 è passato dal 25% al 27%, l'intensificazione dal 17% al 25%."
+    ]
+   ],
+   "fonti": [
+    [
+     "Russia Matters, 23 dicembre",
+     "https://www.russiamatters.org/news/russia-ukraine-war-report-card/russia-ukraine-war-report-card-dec-23-2026"
+    ],
+    [
+     "Lavrov alla TASS, 28 dicembre",
+     "https://tass.com/politics/2241843"
+    ],
+    [
+     "Levada, novembre",
+     "https://www.levada.ru/2026/12/01/konflikt-s-ukrainoi-v-noyabre-2026-goda/"
+    ],
+    [
+     "Missione ONU, novembre",
+     "https://ukraine.ohchr.org/sites/default/files/2026-12/Ukraine_protection_of_civilians_in_armed_conflict_November_ENG.pdf"
+    ],
+    [
+     "Trenin su Kommersant",
+     "https://www.kommersant.ru/doc/9203800"
+    ],
+    [
+     "Euromaidan Press, bilancio ucraino",
+     "https://euromaidanpress.com/2026/12/23/ukraines-war-budget-still-lacks-tens-of-billions-for-2027-imf-releases-1-6-billion-and-its-new-conditions-start-with-taxes/"
+    ],
+    [
+     "Fortna, durata delle tregue",
+     "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/70A924CC6B4785C30BADF415244FFA1F/S0020818303572046a.pdf/scraps-of-paper-agreements-and-the-durability-of-peace.pdf"
+    ],
+    [
+     "Previsioni Metaculus e Sentinel",
+     "https://confido.institute/predictions-2027.html"
+    ]
+   ]
+  },
+  {
+   "id": "israele-libano",
+   "nome": "Israele-Libano-Hezbollah",
+   "stato": "in studio",
+   "iso": [
+    "LB",
+    "IL"
+   ],
+   "cerca": "hezbollah|hizbollah|hizbullah|leban\\w*|\\bliban\\w*|\\bbeirut\\b|litani|unifil|judicial council|israeli (?:strike|army|raid|withdraw)\\w*"
+  },
+  {
+   "id": "yemen-arabia",
+   "nome": "Yemen-Arabia Saudita",
+   "stato": "in studio",
+   "iso": [
+    "YE",
+    "SA"
+   ],
+   "cerca": "houthi\\w*|yemen\\w*|\\bsanaa\\b|sana'a|\\baden\\b|\\btaiz\\b|marib|hodeidah|bab al-mandab|hormuz|red sea|saudi(?:-led)? coalition|riyadh"
+  },
+  {
+   "id": "sudan-etiopia",
+   "nome": "Sudan ed Etiopia-Eritrea",
+   "stato": "in studio",
+   "iso": [
+    "SD",
+    "ET",
+    "ER"
+   ],
+   "cerca": "sudan\\w*|khartoum|el fasher|darfur|kordofan|rapid support forces|\\brsf\\b|burhan|hemedti|ethiopia\\w*|eritrea\\w*|tigray\\w*|tplf|asmara|addis ababa|\\bassab\\b"
+  },
+  {
+   "id": "usa-cuba",
+   "nome": "Stati Uniti-Cuba",
+   "stato": "in studio",
+   "iso": [
+    "CU"
+   ],
+   "cerca": "\\bcuba\\w*|\\bhavana\\b|la habana|l'avana|diaz-canel|guantanamo|castro\\b"
+  }
+ ]
+}

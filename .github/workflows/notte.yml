@@ -1,0 +1,50 @@
+name: Lettura notturna guerre
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [guerre]
+permissions:
+  contents: write
+concurrency:
+  group: lettura-guerre
+  cancel-in-progress: true
+jobs:
+  leggi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -q -r requirements.txt -r requirements-guerre.txt
+      - name: Modello aperto Gemma 4 (Apache 2.0)
+        uses: actions/cache@v6
+        with:
+          path: modello
+          key: gemma-4-E4B-Q8-b13368
+      - name: Legge i documenti
+        env:
+          LETTURE_PER_GUERRA: ${{ github.ref_name == 'main' && '9' || '3' }}
+        run: |
+          if [ ! -s modello/gemma.gguf ]; then
+            mkdir -p modello
+            curl -sfL https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz | tar xz -C modello
+            curl -sfL --retry 3 -o modello/gemma.gguf https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q8_0.gguf
+          fi
+          S=$(find modello -name llama-server -type f | head -1)
+          nohup "$S" -m modello/gemma.gguf -c 10240 -np 1 -t 4 --reasoning-budget 0 --host 127.0.0.1 --port 8080 > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf 127.0.0.1:8080/health > /dev/null && break; sleep 3; done
+          curl -sf 127.0.0.1:8080/health || { tail -20 server.log; exit 1; }
+          python -u leggi_guerre.py
+      - name: Salva le letture
+        run: |
+          git config user.name flashpoint24-bot
+          git config user.email flashpoint24-bot@users.noreply.github.com
+          git add sito/letture.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Letture della notte"
+          git pull -q --rebase && git push -q
