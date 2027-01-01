@@ -107,13 +107,14 @@ _AT = r"(?:air ?strikes?|strikes?|attacks?|drones?|missiles?|raids?|shelling|bom
 ATTDOPO = re.compile(r"[\s-]+(?:(?!in\b|on\b|at\b|city|town|village|capital|region)\w+\s+)?"+_AT+r"\b", re.I)
 ATTPRIMA = re.compile(r"(?:attacc\w+|raid|dron[ei]|missil[ei]|bombardament[oi]|frappes?|ataques?|bombardeos?|misiles?)(?: \w+)? $", re.I)
 def posizione(t):
+    t = re.sub(r'\b(?:U\.?S\.?|American)[-–]Israeli', 'Israeli', t)
     """(codice paese, luogo, lat, lon, precisione) oppure None quando il titolo non basta."""
     t = t.replace('’', "'"); punti = {}
     def somma(k, p): punti[k] = punti.get(k, 0)+p
     m0 = re.match(r"^([A-Z][\w .'-]{2,30}):", t); tp = MASCHERA.sub(lambda m: '_'*len(m.group(0)), t)
     for m in RN.finditer(tp):
         k = NOMI[m.group(1)]; pre = t[:m.start()].lower()
-        att = re.match(r"\s+(?:\w+\s+){0,2}?(?:bombardat\w*|colpit\w*|attaccat\w*|bombed|struck|bombarde\w*|strikes?|attacks?|hits?|bombs?|launch\w*|attacca|colpisce|bombarda|ataca|frappe|says?|claims?|den(?:y|ies)|condemns?|fires?|invades?|kills?|dice|nega|condanna)\b", t[m.end():], re.I)
+        att = re.match(r"\s+(?:[\w.]+\s+){0,3}?(?:attaccano|atacan|attaquent|frappent|colpiscono|bombardano|lanciano|lanzan|lancent|striking|bombing|begins?|bombardat\w*|colpit\w*|attaccat\w*|bombed|struck|bombarde\w*|strikes?|attacks?|hits?|bombs?|launch\w*|attacca|colpisce|bombarda|ataca|frappe|says?|claims?|den(?:y|ies)|condemns?|fires?|invades?|kills?|dice|nega|condanna)\b", t[m.end():], re.I)
         somma(k, 5 if re.search(PREP, pre) else .5 if att else 3)   # chi agisce o parla non e' il luogo
         if m0 and m.start() == 0 and m.end() == m0.end()-1: somma(k, 4)
     chi = set()   # chi compie l'attacco, secondo l'aggettivo: 'Russian strike', 'raid israeliano'
@@ -300,7 +301,12 @@ def segni(t):
     p = piano(t); return {w[:6] for w in re.findall(r"[a-z]{4,}", p) if w not in GENERICHE}
 METAFORE = re.compile(r"(?:terremoto|sisma|scossa) (?:politic\w+|giudiziari\w+|(?:in|nel|nella|nell'|al|alla) ?(?:lega|pd|m5s|partito|giunta|governo|comune|procura|regione|consiglio|maggioranza|forza italia|fratelli d'italia|rai|vaticano|casa|calcio)\b)|(?:bufera|tempesta|tsunami|valanga|uragano|ciclone) (?:(?:politic|giudiziari|mediatic|social|perfett|finanziari)\w*|su(?:l|lla|ll'|i|gli|lle)?\b|in (?:aula|consiglio|comune|procura|rai)|di (?:voti|critiche|polemiche|insulti|commenti|gol|soldi))|(?:political|diplomatic|media|legal|perfect) (?:storm|earthquake|firestorm|tsunami|hurricane)|(?:esplosione|boom) (?:dei|di|delle) (?:prezzi|casi|contagi|costi|vendite|gioia)|golpe .{0,20}(?:uova|farina)|bomba (?:di mercato|sexy)|avalanche of|flood of (?:complaints|calls|messages)")
 DEBOLI = re.compile(r"\bwars?\b|\bguerr[ae]\b|\bguerres?\b|terror\w*|invasion\w*|offensiv\w*|combat\w*|militant?\w*|troops|truppe")
+TRASTATI = re.compile(r"\b(?:attacca(?:no|to)?|attacco (?:a|all|contro)|raid (?:su|sull|contro)|bombard\w+|air ?strikes?|strik(?:es?|ing) (?:on|iran|against|back)|back to striking|(?:launch\w*|conduct\w*|resum\w+|renew\w*) .{0,25}(?:strikes?|attacks?)|missiles? (?:at|toward|on)|missili (?:su|contro|verso)|atacan?|ataques? (?:a|contra)|attaquent|frappent|frappes)\b")
 def categoria(t):
+    c = categoria0(t)   # uno Stato che ne attacca un altro e' sempre un conflitto, comunque sia scritto il titolo
+    if c in (None, 'incidente') and not SCARTA.search(piano(t)) and TRASTATI.search(piano(t)) and len(nominati(t)) >= 2: return 'conflitto'
+    return c
+def categoria0(t):
     p = METAFORE.sub(' ', piano(t))   # 'bufera sul concerto' non e' maltempo
     if SCARTA.search(p): return None
     ks = [k for k, r in CAT if r.search(p)]
@@ -435,7 +441,13 @@ def unisci(e, a, nuovo=False):
         if e['s'] > prima_s: nota(e, 'Gravità alzata a '+{4: 'critico', 3: 'alto', 2: 'medio'}[e['s']]+'.')
     return True
 FRONTI = set('UA RU IL LB PS YE SA IR SD ET'.split())
+# 'Trump valuta un attacco' e 'lanciato l'attacco' sono due notizie diverse: la seconda non deve finire sotto il titolo della prima
+ANNUNCIO = re.compile(r"\b(?:weigh(?:s|ing|ed)?|consider(?:s|ing|ed)?|mulls?|mulling|could|may|might|would|imminent|potential|possible|threaten(?:s|ed|ing)?|warn(?:s|ed|ing)?|plan(?:s|ning)?|ready (?:for|to)|prepar(?:es?|ing|ano|a)|vows?|if|denies|denied|deny|nothing|valuta(?:ndo|no)?|potrebbe(?:ro)?|minaccia(?:no)?|pront[oiae]|imminente|possibil[ei]|nega(?:no)?|smentisc\w+|evalua|sopesa|podria|amenaza|envisage|pourrait|menace)\b")
+AVVENUTO = re.compile(r"\b(?:launch(?:es|ed)?|struck|begins?|began|begun|carr(?:y|ies|ied) out|resumes?|resumed|conduct(?:s|ed)?|bombs?|bombed|hits?|attacks? (?:iran|underway)|under ?way|back to striking|fires?|fired|retaliates?|lancia(?:no|to|ti)?|attacca(?:no|to|ti)?|colpisc(?:e|ono)|colpit[oi]|bombarda(?:no|to|ti)?|iniziat[oi]|ripres[oi]|riprendono|lanzan?|atacan?|bombardean?|lancent|frappent|attaquent|explosions?|esplosioni|explosiones)\b")
+def fase(t):
+    p = piano(t); return 1 if ANNUNCIO.search(p) else 2 if AVVENUTO.search(p) else 0
 def simile(e, a):
+    if e['c'] == 'conflitto' and not e.get('uff') and a.get('t') and {fase(e.get('o') or e['t']), fase(a['t'])} == {1, 2}: return 0
     if not e.get('uff') and a.get('nt') and a['nt'] in e.get('nts', []): return 3   # stesso titolo d'agenzia
     if e.get('uff') or e['c'] != a['c']: return 0
     if a['w']-leggi_iso(e['agg']) > D.timedelta(hours=36) or a['w']-leggi_iso(e['w']) > D.timedelta(days=5) or leggi_iso(e['w'])-a['w'] > D.timedelta(hours=36): return 0
@@ -526,6 +538,10 @@ VER = 9   # cambiare il numero fa ripartire l'archivio delle notizie
 def main():
     vecchio = precedente(); ev = [e for e in vecchio['events'] if not e.get('uff')] if vecchio.get('ver') == VER else []; prec = {e['id']: e for e in vecchio['events'] if e.get('uff')}
     ev = [e for e in ev if categoria(e.get('o') or e['t'])]   # le regole nuove valgono anche per l'archivio
+    for e in ev:   # stacca da una notizia di soli annunci gli articoli che raccontano il fatto avvenuto: rientrano come notizia propria
+        if e['c'] != 'conflitto' or fase(e.get('o') or e['t']) != 1: continue
+        via = [s for s in e['src'] if s.get('t') and fase(s['t']) == 2 and ORA-leggi_iso(s['w']) < D.timedelta(hours=40)]
+        if via and len(via) < len(e['src']): e['src'] = [s for s in e['src'] if s not in via]; e['nf'] = max(1, e['nf']-len(via)); e['agg'] = max(s['w'] for s in e['src'])
     salute, art = [], []
     lavori = [(n, l, u, None) for n, l, u in FONTI['rss']]+[(n, l, u, tuple(z)) for n, l, u, z in FONTI['locali']]
     with cf.ThreadPoolExecutor(20) as x:
@@ -572,7 +588,7 @@ def main():
     while i < len(ev):
         j = i+1
         while j < len(ev):
-            a = ev[j]; q = dict(c=a['c'], w=leggi_iso(a['w']), k=set(a['k']), m=a['m'], kk=a.get('kk', []), pos=None if a['pos'] == 'assente' else (a['iso'], a['l'], a['lat'], a['lon'], a['pos']))
+            a = ev[j]; q = dict(t=a['o'] or a['t'], c=a['c'], w=leggi_iso(a['w']), k=set(a['k']), m=a['m'], kk=a.get('kk', []), pos=None if a['pos'] == 'assente' else (a['iso'], a['l'], a['lat'], a['lon'], a['pos']))
             if simile(ev[i], q) > .5:
                 for s in a['src']: unisci(ev[i], dict(ot=s.get('t', ''), nt=segno_titolo(s.get('t', '')), kk=[], it=a['t'] if a['tr'] else None, t=a['o'] or a['t'], n=s['n'], u=s['u'], w=leggi_iso(s['w']), l='xx' if a['tr'] else a['lt'], k=set(a['k']), m=a['m'], pos=q['pos'], z=not a.get('naz')))
                 ev.pop(j)
