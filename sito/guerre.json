@@ -1,6 +1,119 @@
 {
  "guerre": [
   {
+   "id": "usa-israele-iran",
+   "nome": "Stati Uniti-Israele-Iran",
+   "stato": "in studio",
+   "agg": "2027-01-02",
+   "iso": [
+    "IR"
+   ],
+   "cerca": "\\biran\\w*|tehran|teheran|\\birgc\\b|pasdaran|khamenei|hormuz|centcom|natanz|fordow|isfahan|mashhad",
+   "sintesi": "Nella notte tra il 1° e il 2 gennaio Stati Uniti e Israele hanno ripreso i grandi raid sull'Iran.",
+   "punti": [
+    "Funzionari dei due Paesi confermano ad Axios attacchi contro più obiettivi. Un funzionario israeliano chiama l'operazione «True Alliance».",
+    "I media di Stato iraniani parlano di esplosioni a Teheran, Mashhad, Qom, Isfahan, Karaj e in altre città.",
+    "Israele mira ai vertici iraniani, secondo fonti della CNN. La CNN non ha potuto stabilire se tra i bersagli ci fosse la guida suprema Mojtaba Khamenei.",
+    "A Mashhad un giornalista dell'agenzia iraniana Fars riferisce di due edifici residenziali crollati e di persone estratte dalle macerie. Non c'è ancora un bilancio.",
+    "La TV di Stato iraniana annuncia che è iniziata la risposta. Israele ha chiuso lo spazio aereo e fatto suonare le sirene in tutto il Paese come preallarme.",
+    "Secondo Axios Trump ha deciso giovedì sera, mentre diversi consiglieri cercavano di dissuaderlo. Giovedì stesso aveva detto che non c'era «nulla di imminente».",
+    "La guerra era cominciata il 28 febbraio 2026 con l'uccisione di Ali Khamenei. I combattimenti principali durarono sei settimane; la tregua di giugno crollò in fretta. A luglio ci furono altri dodici giorni consecutivi di raid americani."
+   ],
+   "parti": [
+    [
+     "Stati Uniti",
+     "Chiedono concessioni sul nucleare e tengono un blocco navale che finora non ha piegato Teheran."
+    ],
+    [
+     "Israele",
+     "Aveva detto di seguire le decisioni di Washington. Partecipa ai raid e colpisce i vertici iraniani."
+    ],
+    [
+     "Iran",
+     "Prima dei raid il segretario del Consiglio di sicurezza nazionale, Rezaei, prometteva una risposta senza precedenti e una crisi economica mondiale."
+    ]
+   ],
+   "divergenze": [
+    "Le esplosioni della notte precedente, a Bandar Abbas e Qeshm: gli Stati Uniti hanno negato di averle causate e anche i media iraniani hanno smentito un attacco. La causa non è chiarita."
+   ],
+   "date": [
+    [
+     "2027-01-03",
+     "Entra in carica il nuovo Congresso americano a maggioranza democratica, che vuole spingere per la fine della guerra"
+    ]
+   ],
+   "ignoto": [
+    "Quanto durerà la campagna e con quale obiettivo finale.",
+    "Vittime, danni e chi sia stato colpito tra i dirigenti iraniani.",
+    "Se Hezbollah, Houthi e milizie irachene entreranno nella guerra."
+   ],
+   "dubbi": [
+    "Notizie delle prime ore: diverse si basano su fonti anonime o sui media di Stato di una parte. Alcune saranno probabilmente corrette.",
+    "Nessuna percentuale finché lo studio non è completo."
+   ],
+   "segnali": [
+    {
+     "id": "ir-hormuz",
+     "t": "L'Iran chiude o mina lo Stretto di Hormuz",
+     "v": "Verso l'allargamento"
+    },
+    {
+     "id": "ir-hez",
+     "t": "Hezbollah o gli Houthi attaccano Israele o forze americane",
+     "v": "Verso l'allargamento"
+    },
+    {
+     "id": "ir-golfo",
+     "t": "Missili iraniani colpiscono i Paesi del Golfo",
+     "v": "Verso l'allargamento"
+    },
+    {
+     "id": "ir-colloqui",
+     "t": "Washington e Teheran riprendono i colloqui",
+     "v": "Verso la tregua"
+    },
+    {
+     "id": "ir-congresso",
+     "t": "Il Congresso vota per limitare la guerra",
+     "v": "Verso la tregua"
+    }
+   ],
+   "metodo": "Prima tappa, scritta poche ore dopo i raid. Letti per intero Axios e Stars and Stripes, la diretta CNN nella versione disponibile; gli altri solo in estratto.",
+   "registro": [
+    [
+     "2027-01-02",
+     "Scheda aperta dopo i nuovi raid. Solo fatti, nessuna stima."
+    ]
+   ],
+   "fonti": [
+    [
+     "Axios, nuovi attacchi all'Iran, 1 gennaio",
+     "https://www.axios.com/2027/01/01/us-strikes-iran-major-combat"
+    ],
+    [
+     "CNN, diretta del 1° gennaio",
+     "https://edition.cnn.com/2027/01/01/world/live-news/us-iran-strikes"
+    ],
+    [
+     "Clash Report, risposta iraniana (estratto)",
+     "https://clashreport.com/world/articles/iran-begins-firing-at-targets-in-retaliation-for-u-s-israeli-strikes-hz97sm5med"
+    ],
+    [
+     "Times of Israel, diretta del 1° gennaio (in parte)",
+     "https://www.timesofisrael.com/liveblog-january-1-2027/"
+    ],
+    [
+     "Stars and Stripes, raid di luglio",
+     "https://www.stripes.com/theaters/middle_east/2026-07-22/us-strikes-iran-12th-consecutive-day-22340982.html"
+    ],
+    [
+     "NewsLantern, esplosioni del 1° gennaio (estratto)",
+     "https://newslantern.com/news/32053/2027-01-01/mystery-explosions-reported-in-iran-on-new-year-s-night-as-trump-says"
+    ]
+   ],
+   "tappa": "Prima tappa: fatti delle prime ore."
+  },
+  {
    "id": "russia-ucraina",
    "nome": "Russia-Ucraina",
    "stato": "studiata",
@@ -342,45 +455,45 @@
     "IL"
    ],
    "cerca": "hezbollah|hizbollah|hizbullah|leban\\w*|\\bliban\\w*|\\bbeirut\\b|litani|unifil|judicial council|israeli (?:strike|army|raid|withdraw)\\w*",
-   "agg": "2026-12-31",
-   "breve": "Ritorno alla guerra aperta entro il 2027: 34%.",
-   "sintesi": "La tregua di giugno esiste, ma è violata: Israele colpisce e occupa una parte del Sud, Hezbollah non disarma.",
+   "agg": "2027-01-02",
+   "breve": "Ritorno alla guerra aperta entro il 2027: 44%.",
+   "sintesi": "Stati Uniti e Israele hanno ripreso la guerra contro l'Iran: a marzo fu questo a riaprire il fronte libanese.",
    "chiave": {
-    "p": 34,
-    "da": 18,
-    "a": 54,
+    "p": 44,
+    "da": 24,
+    "a": 65,
     "e": "Probabilità che entro il 31 dicembre 2027 torni la guerra aperta tra Israele e Hezbollah: almeno 150 morti in Libano in 30 giorni."
    },
-   "fiducia": "Bassa, perché molto dipende da una nuova campagna contro l'Iran, che Trump sta valutando in questi giorni.",
+   "fiducia": "Molto bassa: non si sa ancora se Hezbollah interverrà.",
    "punti": [
+    "Nella notte tra il 1° e il 2 gennaio Stati Uniti e Israele hanno lanciato una nuova grande serie di raid sull'Iran. La guerra di marzo in Libano era nata proprio così; a luglio, però, dodici giorni di raid solo americani non l'hanno riaperta. Questa volta Israele partecipa e mira ai vertici iraniani, come a febbraio.",
     "La guerra ripresa il 2 marzo 2026 ha ucciso 4.397 persone in Libano (ministero della Salute, 27 dicembre). Il ministero non distingue civili e combattenti. Quasi tutte sono morte prima della tregua di giugno.",
     "Da giugno il livello dello scontro è molto più basso. Dal 20 giugno al 20 ottobre Hezbollah non ha rivendicato attacchi, secondo l'ONU, ma ci sono state ostilità sporadiche. Israele ha continuato a colpire.",
     "A fine dicembre Israele ha alzato il tiro. Il 26 ha ucciso il capo militare di Hezbollah a sud di Beirut, il 27 ha colpito la Bekaa e il 30 un autobus nel Nord. Israele dice che portava armi, l'esercito libanese non ne ha trovate a un primo esame.",
-    "Il 30 dicembre Trump ha riunito i consiglieri su un nuovo grande attacco all'Iran. Non ha deciso e i consiglieri sono divisi. Israele, secondo il New York Times, è al massimo livello di allerta. La guerra di marzo in Libano era nata dall'attacco all'Iran; a luglio, però, dodici giorni di raid americani sull'Iran non l'hanno riaperta.",
     "L'accordo del 26 giugno tra Israele, Libano e Stati Uniti lega il ritiro israeliano al disarmo di Hezbollah, che lo ha respinto. Israele ha lasciato una sola località, a luglio, e l'8 agosto vi è rientrato.",
-    "Lo scontro si è spostato anche dentro il Libano: dal 1° dicembre Hezbollah protesta contro il governo per un processo su un carico di esplosivi. Oltre 150 agenti feriti. Il 20 dicembre una sparatoria dopo un corteo ha fatto uno o due morti, secondo le fonti.",
+    "Lo scontro si è spostato anche dentro il Libano: dal 1° dicembre Hezbollah protesta contro il governo per un processo su un carico di esplosivi. Il 20 dicembre una sparatoria dopo un corteo ha fatto uno o due morti, secondo le fonti. La notte di Capodanno 24 militari e agenti sono stati feriti, anche da una bomba a mano.",
     "Dal 1° gennaio la missione ONU UNIFIL non ha più mandato e non c'è ancora un sostituto."
    ],
    "scenari_al": "31 dicembre 2027",
    "scenari": [
     [
      "Guerra aperta",
-     34,
+     44,
      "In un momento qualsiasi del 2027 almeno 150 morti in Libano in 30 giorni per attacchi israeliani"
     ],
     [
      "Tregua violata",
-     46,
+     39,
      "Niente guerra aperta e Israele resta nel Sud, con meno di cinque nuove località restituite"
     ],
     [
      "Ritiro parziale",
-     13,
+     11,
      "Niente guerra aperta e Israele consegna all'esercito libanese almeno cinque altre località, ma non tutte"
     ],
     [
      "Ritiro completo",
-     7,
+     6,
      "Niente guerra aperta e Israele annuncia che tutte le truppe hanno lasciato il Libano"
     ]
    ],
@@ -389,20 +502,22 @@
      "id": "l-colloqui",
      "s": "2027-01-31",
      "e": "Israele e Libano tengono un nuovo incontro diretto, anche in video, confermato da uno dei due governi o dagli Stati Uniti",
-     "p": 70
+     "p": 50,
+     "prima": 70
     },
     {
      "id": "l-dahieh",
      "s": "2027-01-31",
      "e": "Israele colpisce i sobborghi sud di Beirut (Dahieh), secondo Reuters o AP",
-     "p": 30
+     "p": 45,
+     "prima": 30
     },
     {
      "id": "l-g-gen",
      "s": "2027-01-31",
      "e": "Torna la guerra aperta: tra il 1° gennaio e la scadenza, almeno 150 morti in Libano in 30 giorni consecutivi per attacchi israeliani",
-     "p": 6,
-     "prima": 7
+     "p": 20,
+     "prima": 6
     },
     {
      "id": "l-onu",
@@ -420,21 +535,23 @@
      "id": "l-hez",
      "s": "2027-03-31",
      "e": "Hezbollah rivendica un attacco contro il territorio di Israele",
-     "p": 22
+     "p": 42,
+     "prima": 22
     },
     {
      "id": "l-iran-campagna",
      "s": "2027-03-31",
      "e": "Tra il 1° gennaio e la scadenza Stati Uniti o Israele colpiscono il territorio iraniano per almeno tre giorni consecutivi, e Reuters o AP parlano di campagna o operazione su larga scala, non di soli raid di autodifesa",
-     "p": 50,
-     "nota": "Vale anche una campagna iniziata il 31 dicembre, se i tre giorni cadono nel 2027"
+     "p": 90,
+     "nota": "Campagna iniziata nella notte tra il 1° e il 2 gennaio. Mancano ancora i tre giorni consecutivi",
+     "prima": 50
     },
     {
      "id": "l-g-mar",
      "s": "2027-03-31",
      "e": "Torna la guerra aperta: tra il 1° gennaio e la scadenza, almeno 150 morti in Libano in 30 giorni consecutivi per attacchi israeliani",
-     "p": 18,
-     "prima": 19
+     "p": 33,
+     "prima": 18
     },
     {
      "id": "l-civile-mar",
@@ -446,28 +563,29 @@
      "id": "l-g-giu",
      "s": "2027-06-30",
      "e": "Torna la guerra aperta: tra il 1° gennaio e la scadenza, almeno 150 morti in Libano in 30 giorni consecutivi per attacchi israeliani",
-     "p": 25,
-     "prima": 27
+     "p": 39,
+     "prima": 25
     },
     {
      "id": "l-rit-giu",
      "s": "2027-06-30",
      "e": "Israele annuncia che tutte le truppe hanno lasciato il Libano",
-     "p": 4
+     "p": 3,
+     "prima": 4
     },
     {
      "id": "l-g-dic",
      "s": "2027-12-31",
      "e": "Torna la guerra aperta: tra il 1° gennaio e la scadenza, almeno 150 morti in Libano in 30 giorni consecutivi per attacchi israeliani",
-     "p": 34,
-     "prima": 36
+     "p": 44,
+     "prima": 34
     },
     {
      "id": "l-rit-dic",
      "s": "2027-12-31",
      "e": "Israele annuncia che tutte le truppe hanno lasciato il Libano",
-     "p": 8,
-     "prima": 11
+     "p": 7,
+     "prima": 8
     },
     {
      "id": "l-civile-dic",
@@ -491,16 +609,17 @@
      "id": "l-iran-dic",
      "s": "2027-12-31",
      "e": "Nel 2027 Stati Uniti o Israele colpiscono il territorio iraniano per almeno tre giorni consecutivi, e Reuters o AP parlano di campagna o operazione su larga scala",
-     "p": 65
+     "p": 92,
+     "prima": 65
     }
    ],
    "definizione": "Guerra aperta: nel 2027 almeno 150 persone uccise in Libano da attacchi israeliani in 30 giorni consecutivi, secondo il ministero libanese della Salute, escluse le vittime di date precedenti. Per confronto, da inizio luglio a fine dicembre 2026 i morti registrati sono stati circa 80-100 in tutto. La soglia non coglie una campagna breve o attacchi pesanti di Hezbollah con poche vittime in Libano.",
    "perche": [
     "Punto di partenza: dalla tregua di novembre 2024 la guerra è ripresa una volta, a marzo 2026, in circa 21 mesi di tregua: circa il 43% all'anno. La breve tregua di aprile 2026, mai davvero rispettata, non è contata; includerla alzerebbe il valore. Con un solo caso l'incertezza è enorme.",
     "Dal 1993, con date meno precise e una definizione più larga, le riprese sono quattro (1996, 2006, 2023, 2026): circa il 12% all'anno.",
-    "Come si arriva al 34%: stimo al 65% una nuova campagna su larga scala contro l'Iran nel 2027. In quel caso la guerra in Libano avrebbe circa il 42% di probabilità, altrimenti circa il 20%. La media è 34%. Ho abbassato il 45% iniziale per il precedente di luglio. Sono giudizi miei, non misure.",
-    "Alzano la stima il possibile attacco all'Iran, i raid israeliani di fine dicembre e la fine di UNIFIL. La abbassano la debolezza di Hezbollah, che finora ha risposto poco, l'Iran che secondo Critical Threats vuole evitare una guerra piena, e i colloqui ancora aperti.",
-    "Il ritiro israeliano è poco probabile: dipende da un disarmo che Hezbollah rifiuta e Israele è già rientrato nell'unica località lasciata. Polymarket dà il ritiro completo al 19% entro il 2027 (28 dicembre), qui 8%."
+    "Come si arriva al 44%: la campagna contro l'Iran che stimavo al 65% è cominciata. Do il 92% che nel 2027 superi la soglia dei tre giorni; in quel caso la guerra in Libano avrebbe circa il 46%, altrimenti circa il 20%. La media è 44%. Il 46% è poco più del 42% di prima, perché Israele partecipa e colpisce i vertici iraniani, come a febbraio. Sono giudizi miei, non misure.",
+    "Alzano la stima la guerra ripresa in Iran, i raid israeliani di fine dicembre e la fine di UNIFIL. La abbassano la debolezza di Hezbollah, che finora ha risposto poco, la sua crisi con il governo libanese e il precedente di luglio.",
+    "Il ritiro israeliano è poco probabile: dipende da un disarmo che Hezbollah rifiuta e Israele è già rientrato nell'unica località lasciata. Polymarket dà il ritiro completo al 19% entro il 2027 (28 dicembre), qui 7%."
    ],
    "parti": [
     [
@@ -549,8 +668,8 @@
     ]
    ],
    "ignoto": [
+    "Se Hezbollah interverrà a fianco dell'Iran. Al momento dell'aggiornamento non ho trovato sue rivendicazioni.",
     "Se il governo israeliano voglia davvero ritirarsi o solo trattare.",
-    "Che cosa farebbe Hezbollah se l'Iran fosse di nuovo attaccato.",
     "Quanto Hezbollah sia riuscito a riarmarsi."
    ],
    "dubbi": [
@@ -558,8 +677,8 @@
     "La base storica recente si regge su una sola ripresa.",
     "Una crisi interna libanese può cambiare tutto e qui pesa poco nel calcolo.",
     "Dopo il 20 ottobre non ho trovato attacchi rivendicati da Hezbollah, ma non è una prova che non ce ne siano stati.",
-    "Il secondo agente, senza vedere la scheda, dà 43% alla guerra aperta. Dopo il confronto ha giudicato difendibile il 36% di allora.",
-    "Le notizie su un attacco all'Iran si basano su fonti anonime della stampa americana."
+    "Il secondo agente, prima dei raid del 1° gennaio, dava 43% alla guerra aperta; io 34%.",
+    "Aggiornamento provvisorio del 2 gennaio, fatto poche ore dopo i primi raid sull'Iran e non ricontrollato dal secondo agente. Può cambiare molto nei prossimi giorni."
    ],
    "segnali": [
     {
@@ -605,6 +724,10 @@
    ],
    "metodo": "Fonti decisive rilette per intero il 31 dicembre: 13 testi. Gli altri sono segnati «estratto» o «in parte». Fonti: parlamento britannico, Crisis Group, Critical Threats, Reuters, stampa araba e israeliana, un centro israeliano di intelligence, una testata vicina a Hezbollah, mercati di previsione. Un secondo agente Claude aveva scritto la propria stima prima di vedere la prima versione, 33%, e poi aveva controllato le fonti.",
    "registro": [
+    [
+     "2027-01-02",
+     "Stati Uniti e Israele hanno ripreso i raid sull'Iran. Guerra aperta in Libano dal 34% al 44%, entro gennaio dal 6% al 20%; attacco rivendicato da Hezbollah contro Israele entro marzo dal 22% al 42%; nuovo incontro Israele-Libano a gennaio dal 70% al 50%. Stima provvisoria."
+    ],
     [
      "2026-12-31",
      "Secondo controllo separato. Guerra aperta dal 36% al 34%: mancava che a luglio dodici giorni di raid americani sull'Iran non hanno riaperto la guerra. Ritiro completo dal 9% al 7%. Resa verificabile la previsione sull'Iran e pubblicata la stima del 65% per il 2027."
@@ -710,6 +833,18 @@
     [
      "Stars and Stripes, dodici giorni di raid sull'Iran a luglio",
      "https://www.stripes.com/theaters/middle_east/2026-07-22/us-strikes-iran-12th-consecutive-day-22340982.html"
+    ],
+    [
+     "Axios, nuovi attacchi all'Iran, 1 gennaio",
+     "https://www.axios.com/2027/01/01/us-strikes-iran-major-combat"
+    ],
+    [
+     "CNN, diretta del 1° gennaio",
+     "https://edition.cnn.com/2027/01/01/world/live-news/us-iran-strikes"
+    ],
+    [
+     "Times of Israel, diretta del 1° gennaio (in parte)",
+     "https://www.timesofisrael.com/liveblog-january-1-2027/"
     ]
    ]
   },
@@ -722,9 +857,10 @@
     "SA"
    ],
    "cerca": "houthi\\w*|yemen\\w*|\\bsanaa\\b|sana'a|\\baden\\b|\\btaiz\\b|marib|hodeidah|bab al-mandab|hormuz|red sea|saudi(?:-led)? coalition|riyadh",
-   "agg": "2026-12-31",
-   "sintesi": "La guerra più probabilmente continua nella prima metà del 2027. Una tregua entro fine anno è possibile, ma non è l'esito più probabile.",
+   "agg": "2027-01-02",
+   "sintesi": "La guerra continua e la ripresa dei raid sull'Iran allontana una tregua, soprattutto nella prima metà del 2027.",
    "punti": [
+    "Nella notte tra il 1° e il 2 gennaio Stati Uniti e Israele hanno ripreso i grandi raid sull'Iran, alleato degli Houthi. A luglio Trump aveva minacciato di colpire sia l'Iran sia gli Houthi in caso di nuovi attacchi alle navi saudite.",
     "La tregua del 2022 è saltata a luglio 2026: la coalizione saudita ha colpito la pista di Sanaa per fermare un aereo da Teheran, gli Houthi hanno risposto con missili e un blocco navale contro l'Arabia Saudita.",
     "Nel governatorato di Taiz al governo resta quasi solo la città, circondata, con circa un milione di abitanti. Il 23 dicembre gli Houthi hanno preso il monte Al-Arous, che la domina: lo confermano anche funzionari del governo.",
     "Dal 27 dicembre le forze governative attaccano da sud per alleggerire l'assedio e avanzano su almeno quattro fronti. Il generale che guidava l'offensiva è stato ucciso il primo giorno. L'esito è aperto.",
@@ -787,6 +923,7 @@
     ]
    ],
    "ignoto": [
+    "Se gli Houthi entreranno nella guerra con Israele e Stati Uniti. Al momento dell'aggiornamento non ho trovato loro annunci.",
     "Quanto l'Iran controlli davvero le decisioni degli Houthi.",
     "Quanti intercettori restino all'Arabia Saudita.",
     "Se i contatti attraverso l'Oman siano trattative o solo scambi di messaggi."
@@ -794,9 +931,9 @@
    "dubbi": [
     "Con due soli precedenti la base storica è fragilissima.",
     "I resoconti sul fronte vengono quasi tutti da una delle due parti.",
-    "L'esito dipende molto da Stati Uniti e Iran: un nuovo attacco americano o un accordo cambierebbero tutto.",
+    "Aggiornamento provvisorio del 2 gennaio, fatto poche ore dopo i primi raid sull'Iran e non ricontrollato dal secondo agente. Può cambiare molto nei prossimi giorni.",
     "Alcune fonti, soprattutto su petrolio ed economia, restano lette solo in estratto.",
-    "Il secondo agente, senza vedere la scheda, dà 35% alla tregua e 13% alla caduta di Taiz, qui 25%. Dopo aver saputo del monte Al-Arous è salito al 21%."
+    "Il secondo agente, prima dei raid del 1° gennaio, dava 35% alla tregua; io 33%. Sulla caduta di Taiz, 21% contro 25%."
    ],
    "segnali": [
     {
@@ -852,6 +989,10 @@
    ],
    "metodo": "Fonti decisive rilette per intero il 31 dicembre: 14 testi. Gli altri sono segnati «estratto». Fonti: centri studi, parlamento britannico, Banca Mondiale, Reuters, stampa del Qatar, degli Emirati, della Cina, saudita e vicina agli Houthi, un istituto israeliano, analisi sul petrolio, mercati di previsione. Un secondo agente Claude aveva scritto la propria stima prima di vedere la prima versione, 38%, e poi aveva controllato le fonti.",
    "registro": [
+    [
+     "2027-01-02",
+     "Stati Uniti e Israele hanno ripreso i raid sull'Iran. Tregua entro il 2027 dal 33% al 29%; raid americani sullo Yemen entro l'anno dal 26% al 39%; Brent sopra 105 dollari entro marzo dal 28% al 48%; fine del blocco contro l'Iran entro giugno dal 32% al 21%. Stima provvisoria."
+    ],
     [
      "2026-12-31",
      "Secondo controllo separato. Tregua confermata al 33%. Brent sopra 105 dollari dal 18% al 28%: il prezzo oscilla molto e un attacco all'Iran è possibile. Precisate le definizioni su Taiz, raid americani e blocco navale."
@@ -1001,36 +1142,48 @@
     [
      "The New Arab, Trump e l'Iran",
      "https://www.newarab.com/news/trump-mulls-major-new-strikes-iran-tehran-vows-retaliation"
+    ],
+    [
+     "Axios, nuovi attacchi all'Iran, 1 gennaio",
+     "https://www.axios.com/2027/01/01/us-strikes-iran-major-combat"
+    ],
+    [
+     "TASS, minaccia di Trump agli Houthi, luglio (estratto)",
+     "https://tass.com/world/2164289"
+    ],
+    [
+     "Prezzo del Brent al 31 dicembre (estratto)",
+     "https://startupfortune.com/oil-jumps-7-to-90-as-trump-weighs-new-strikes-on-iran/"
     ]
    ],
    "chiave": {
-    "p": 33,
-    "da": 16,
-    "a": 50,
+    "p": 29,
+    "da": 13,
+    "a": 46,
     "e": "Probabilità che entro il 31 dicembre 2027 inizi un cessate il fuoco tra Houthi e Arabia Saudita, annunciato da entrambi e durato almeno 30 giorni."
    },
-   "breve": "Tregua di almeno 30 giorni entro il 2027: 33%.",
+   "breve": "Tregua di almeno 30 giorni entro il 2027: 29%.",
    "fiducia": "Bassa, perché i dati sul campo vengono quasi tutti dalle parti.",
    "scenari_al": "31 dicembre 2027",
    "scenari": [
     [
      "Logoramento",
-     40,
+     37,
      "Nessuna tregua in vigore da almeno 30 giorni e nessuno degli eventi dell'intensificazione"
     ],
     [
      "Intensificazione",
-     35,
+     42,
      "Nessuna tregua in vigore da almeno 30 giorni e nel 2027 almeno uno di questi eventi: gli Houthi prendono la città di Taiz o Aden, oppure gli Stati Uniti bombardano gli Houthi in Yemen"
     ],
     [
      "Tregua senza accordo",
-     21,
+     18,
      "Cessate il fuoco tra Houthi e Arabia Saudita in vigore da almeno 30 giorni, senza accordo politico tra yemeniti"
     ],
     [
      "Accordo politico yemenita",
-     4,
+     3,
      "Firmato da Houthi e governo riconosciuto, con applicazione avviata"
     ]
    ],
@@ -1039,20 +1192,22 @@
      "id": "y-incontro",
      "s": "2027-01-31",
      "e": "Houthi e Arabia Saudita confermano entrambi un incontro ufficiale diretto",
-     "p": 8
+     "p": 5,
+     "prima": 8
     },
     {
      "id": "y-cf-gen",
      "s": "2027-01-31",
      "e": "Inizia un cessate il fuoco tra Houthi e Arabia Saudita, annunciato da entrambi, che dura almeno 30 giorni",
-     "p": 2,
-     "prima": 3
+     "p": 1,
+     "prima": 2
     },
     {
      "id": "y-ramadan",
      "s": "2027-02-08",
      "e": "Houthi e Arabia Saudita accettano pubblicamente la tregua di Ramadan entro la data di inizio",
-     "p": 10
+     "p": 5,
+     "prima": 10
     },
     {
      "id": "y-aspides",
@@ -1077,22 +1232,23 @@
      "id": "y-cf-mar",
      "s": "2027-03-31",
      "e": "Inizia un cessate il fuoco tra Houthi e Arabia Saudita, annunciato da entrambi, che dura almeno 30 giorni",
-     "p": 9,
-     "prima": 11
+     "p": 6,
+     "prima": 9
     },
     {
      "id": "y-yanbu",
      "s": "2027-03-31",
      "e": "I carichi di greggio a Yanbu si fermano per almeno 7 giorni di fila (Reuters, Kpler o Vortexa)",
-     "p": 25
+     "p": 30,
+     "prima": 25
     },
     {
      "id": "y-brent",
      "s": "2027-03-31",
      "e": "Il primo contratto Brent su ICE ha almeno una chiusura ufficiale sopra 105 dollari",
-     "p": 28,
-     "prima": 18,
-     "nota": "Il 31 dicembre era a circa 89 dollari"
+     "p": 48,
+     "prima": 28,
+     "nota": "Il 31 dicembre, prima dei raid, era a circa 90 dollari"
     },
     {
      "id": "y-vittime",
@@ -1104,29 +1260,29 @@
      "id": "y-cf-giu",
      "s": "2027-06-30",
      "e": "Inizia un cessate il fuoco tra Houthi e Arabia Saudita, annunciato da entrambi, che dura almeno 30 giorni",
-     "p": 17,
-     "prima": 19
+     "p": 13,
+     "prima": 17
     },
     {
      "id": "y-usa-giu",
      "s": "2027-06-30",
      "e": "Gli Stati Uniti colpiscono il territorio dello Yemen, confermato dal Pentagono o da due tra Reuters, AP e ISW; i droni abbattuti in mare non contano",
-     "p": 17,
-     "prima": 13
+     "p": 31,
+     "prima": 17
     },
     {
      "id": "y-blocco",
      "s": "2027-06-30",
      "e": "Gli Stati Uniti revocano o sospendono senza scadenza il blocco navale contro l'Iran",
-     "p": 32,
-     "prima": 40
+     "p": 21,
+     "prima": 32
     },
     {
      "id": "y-cf-dic",
      "s": "2027-12-31",
      "e": "Inizia un cessate il fuoco tra Houthi e Arabia Saudita, annunciato da entrambi, che dura almeno 30 giorni",
-     "p": 33,
-     "prima": 35
+     "p": 29,
+     "prima": 33
     },
     {
      "id": "y-taiz-dic",
@@ -1145,18 +1301,18 @@
      "id": "y-usa-dic",
      "s": "2027-12-31",
      "e": "Gli Stati Uniti colpiscono il territorio dello Yemen, confermato dal Pentagono o da due tra Reuters, AP e ISW; i droni abbattuti in mare non contano",
-     "p": 26,
-     "prima": 21
+     "p": 39,
+     "prima": 26
     }
    ],
    "definizione": "Cessate il fuoco: Houthi e Arabia Saudita annunciano entrambi lo stop agli attacchi reciproci, per 30 giorni nessuno lo dichiara finito e almeno due tra ONU, Reuters, AP e ISW-Critical Threats lo descrivono come in vigore. Gli scontri tra yemeniti non lo annullano. Una tregua del solo Ramadan, che dura 29 o 30 giorni e poi scade, non basta: deve proseguire. L'esito si conosce fino a un mese dopo la scadenza.",
    "perche": [
     "Punto di partenza: tra marzo 2015 e aprile 2022 le tregue generali accettate da entrambi e durate almeno un mese sono state due. Quella del 2016 resse in parte per circa tre mesi, con molte violazioni; quella del 2022 molto più a lungo. Equivale a circa il 25% all'anno, ma con due soli casi il valore reale può stare tra il 5% e il 59% (intervallo al 90%).",
     "Il confronto è imperfetto: quelle tregue riguardavano tutto lo Yemen, questa previsione solo Houthi e Arabia Saudita, che è più facile.",
-    "Alzano la stima: contatti attraverso l'Oman, danni a entrambe le parti, un possibile accordo tra Stati Uniti e Iran. A settembre Riad ha proposto una tregua, ma di sole due settimane; a novembre gli Houthi ne hanno proposta una completa, a condizioni che Riad non ha accettato.",
-    "La abbassano: nessun colloquio diretto, Riad che vuole prima recuperare terreno, Houthi che da settembre avanzano e quindi hanno meno fretta. Inoltre dal 30 dicembre Trump valuta un nuovo grande attacco all'Iran, che allontanerebbe un accordo e potrebbe coinvolgere gli Houthi.",
-    "Mercato di previsione Polymarket, 30 dicembre: accordo annunciato entro marzo 25%, entro giugno 32%. Qui le stime sono più basse perché la tregua deve anche durare 30 giorni e perché Riad parla di una campagna di mesi.",
-    "A fine 2027 le tregue in vigore valgono 25% e non 33%: circa 8 punti riguardano tregue crollate o iniziate da meno di un mese."
+    "Alzano la stima: contatti attraverso l'Oman e danni a entrambe le parti. A settembre Riad ha proposto una tregua, ma di sole due settimane; a novembre gli Houthi ne hanno proposta una completa, a condizioni che Riad non ha accettato.",
+    "La abbassano: la guerra ripresa in Iran, che allontana l'accordo tra Washington e Teheran; nessun colloquio diretto; Riad che vuole prima recuperare terreno; Houthi che da settembre avanzano e quindi hanno meno fretta.",
+    "Mercato di previsione Polymarket, 30 dicembre, prima dei raid: accordo annunciato entro marzo 25%, entro giugno 32%. Qui le stime sono più basse perché la tregua deve anche durare 30 giorni e perché Riad parla di una campagna di mesi.",
+    "A fine 2027 le tregue in vigore valgono 21% e non 29%: circa 8 punti riguardano tregue crollate o iniziate da meno di un mese."
    ]
   },
   {
