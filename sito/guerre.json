@@ -11,11 +11,11 @@
    "cerca": "\\biran\\w*|tehran|teheran|\\birgc\\b|pasdaran|khamenei|hormuz|centcom|natanz|fordow|isfahan|mashhad",
    "sintesi": "Nella notte tra il 1° e il 2 gennaio Stati Uniti e Israele hanno ripreso i grandi raid sull'Iran.",
    "punti": [
-    "Funzionari dei due Paesi confermano ad Axios attacchi contro più obiettivi. Un funzionario israeliano chiama l'operazione «True Alliance».",
+    "Trump ha confermato l'attacco: dice che sono stati usati missili e droni. Lo confermano anche un alto funzionario americano a Reuters e funzionari dei due Paesi ad Axios. Un funzionario israeliano chiama l'operazione «True Alliance».",
     "I media di Stato iraniani parlano di esplosioni a Teheran, Mashhad, Qom, Isfahan, Karaj e in altre città.",
     "Israele mira ai vertici iraniani, secondo fonti della CNN. La CNN non ha potuto stabilire se tra i bersagli ci fosse la guida suprema Mojtaba Khamenei.",
     "A Mashhad un giornalista dell'agenzia iraniana Fars riferisce di due edifici residenziali crollati e di persone estratte dalle macerie. Non c'è ancora un bilancio.",
-    "La TV di Stato iraniana annuncia che è iniziata la risposta. Israele ha chiuso lo spazio aereo e fatto suonare le sirene in tutto il Paese come preallarme.",
+    "L'Iran ha risposto: l'esercito israeliano ha rilevato missili balistici iraniani, i primi verso Israele da aprile secondo Haaretz. Lo spazio aereo israeliano è chiuso, scuole e assembramenti sono sospesi.",
     "Secondo Axios Trump ha deciso giovedì sera, mentre diversi consiglieri cercavano di dissuaderlo. Giovedì stesso aveva detto che non c'era «nulla di imminente».",
     "La guerra era cominciata il 28 febbraio 2026 con l'uccisione di Ali Khamenei. I combattimenti principali durarono sei settimane; la tregua di giugno crollò in fretta. A luglio ci furono altri dodici giorni consecutivi di raid americani."
    ],
@@ -34,7 +34,8 @@
     ]
    ],
    "divergenze": [
-    "Le esplosioni della notte precedente, a Bandar Abbas e Qeshm: gli Stati Uniti hanno negato di averle causate e anche i media iraniani hanno smentito un attacco. La causa non è chiarita."
+    "Le esplosioni della notte precedente, a Bandar Abbas e Qeshm: gli Stati Uniti hanno negato di averle causate e anche i media iraniani hanno smentito un attacco. La causa non è chiarita.",
+    "Obiettivi della risposta: la TV di Stato iraniana parla di bersagli americani e israeliani nella regione, senza nominarli. Per ora è confermato solo il lancio verso Israele."
    ],
    "date": [
     [
@@ -109,6 +110,18 @@
     [
      "NewsLantern, esplosioni del 1° gennaio (estratto)",
      "https://newslantern.com/news/32053/2027-01-01/mystery-explosions-reported-in-iran-on-new-year-s-night-as-trump-says"
+    ],
+    [
+     "ABC Australia, conferma di Trump (estratto)",
+     "https://www.abc.net.au/news/2027-01-02/explosions-heard-iran-tehran-mashhad-donald-trump-us/107551110"
+    ],
+    [
+     "Haaretz, diretta del 2 gennaio (estratto)",
+     "https://www.haaretz.com/israel-news/israel-security/2027-01-02/ty-article-live/israel-on-alert-for-possible-iran-strike-explosions-reported-in-iran/000001a2-d324-d607-a7ff-fb3d311a0000"
+    ],
+    [
+     "Times of Israel, diretta del 2 gennaio (estratto)",
+     "https://www.timesofisrael.com/liveblog-january-2-2027/"
     ]
    ],
    "tappa": "Prima tappa: fatti delle prime ore."
@@ -923,7 +936,7 @@
     ]
    ],
    "ignoto": [
-    "Se gli Houthi entreranno nella guerra con Israele e Stati Uniti. Al momento dell'aggiornamento non ho trovato loro annunci.",
+    "Se gli Houthi entreranno nella guerra con Israele e Stati Uniti. L'anno scorso lo fecero il 28 marzo, un mese dopo l'inizio. Al momento dell'aggiornamento non ho trovato loro annunci.",
     "Quanto l'Iran controlli davvero le decisioni degli Houthi.",
     "Quanti intercettori restino all'Arabia Saudita.",
     "Se i contatti attraverso l'Oman siano trattative o solo scambi di messaggi."
@@ -1154,6 +1167,10 @@
     [
      "Prezzo del Brent al 31 dicembre (estratto)",
      "https://startupfortune.com/oil-jumps-7-to-90-as-trump-weighs-new-strikes-on-iran/"
+    ],
+    [
+     "Al Jazeera, Houthi e Hezbollah a fianco dell'Iran, aprile (estratto)",
+     "https://www.aljazeera.com/news/2026/4/6/lebanons-hezbollah-and-yemens-houthis-join-iran-in-strike-on-israel"
     ]
    ],
    "chiave": {
