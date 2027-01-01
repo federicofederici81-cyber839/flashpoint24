@@ -376,11 +376,14 @@ def da_vagliare(e): return candidato(e) and not e.get('seg') and (e.get('gv') or
 def mostra(ev):
     """Decide dove va ogni notizia: elenco principale, altri eventi, oppure fuori."""
     grandi = [e for e in ev if not e.get('uff') and e['nf'] >= 15 and ORA-leggi_iso(e['agg']) < D.timedelta(hours=48)]
+    avvenuti = [e for e in ev if not e.get('uff') and e['c'] == 'conflitto' and e['nf'] >= 3 and e['iso'] not in ('UA', 'RU') and ORA-leggi_iso(e['w']) < D.timedelta(hours=72) and fase(e.get('o') or e['t']) == 2]
     for e in ev:
         ok = rilevante(e); e['seg'] = False
         if not e.get('uff') and e['nf'] < 3 and not e['m'] and e['c'] in GEOCAT:
             for M in grandi:   # reazioni e seguiti di una grande notizia gia' in mappa
                 if M['iso'] and M['iso'] not in FRONTI and (M['iso'] in e.get('kk', []) or M['iso'] == e['iso']): e['seg'] = True
+        if not e.get('uff') and e['c'] in ('conflitto', 'politica') and fase(e.get('o') or e['t']) == 1:   # annuncio superato dai fatti
+            e['seg'] = e['seg'] or any(len(set(M.get('kk', [])) & set(e.get('kk', []))-{''}) >= 2 and M['iso'] == e['iso'] and M['w'] > e['w'] for M in avvenuti)
         v = e.get('gv'); cand = candidato(e) and not e['seg']
         # letta dal modello: vale il suo giudizio. Non ancora letta: solo se la riportano almeno due testate e le regole sono nette
         geo = cand and (bool(v[1]) if v else ok and e['nf'] >= 2 and e['c'] in GEOCAT)
