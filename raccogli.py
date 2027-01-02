@@ -307,12 +307,15 @@ TRASTATI = re.compile(r"\b(?:attacca(?:no|to)?|attacco (?:a|all|contro)|raid (?:
 ITGOV = re.compile(r"\b(?:meloni|tajani|crosetto|mattarella|farnesina|palazzo chigi|governo italiano|\bcdm\b|consiglio dei ministri|il governo ha approvato|ministr\w+ (?:degli esteri|della difesa) italian\w|italian (?:government|prime minister|pm|foreign minister|defen[cs]e minister|navy|troops))\b|\bl'italia\b|^italia\b|\bitaly\b")
 ITGENTE = re.compile(r"\bitalian\w\b|\bconnazionali\b|\bitalians?\b")
 ESTERO = re.compile(r"ambasciat|ambasciator|embassy|ambassador|missione|mission\b|contingente|militar|soldat|troops|\bbas[ei]\b|sigonella|aviano|camp darby|\bnato\b|\bue\b|\beu\b|unione europea|von der leyen|consiglio europeo|medio oriente|middle east|\bgolfo\b|hormuz|mar rosso|unifil|difesa|guerra|\bwar\b|crisi (?:di governo|internazional|diplomatic|umanitari|in (?:iran|medio|ucraina|libano))|toccat\w dalla crisi|\bpace\b|dazi\b|tariff|gasdott|\bgas\b|\bonu\b|vertice (?:ue|nato|europe|con|tra|internaz)|summit|g7\b|g20\b|trattat|sanzion|coloniali|cannoniere|pellegrini|rimpatri|evacua|rientr\w+ degli italiani|aiuti|embargo|estradi|ostagg|detenut\w+ in|arrestat\w+ in")
+# processi, indagini e commemorazioni di tragedie non sono geopolitica, anche se ne parla un ambasciatore o un ministro
+TRIBUNALE = re.compile(r"crans.?montana|\bsentenz\w+|\bprocess[oi]\b(?! di pace)|\bindagin\w+|\binchiest\w+|\budienz\w+|risarciment\w+|\bstrage di capodanno|\brogo\b|\bveglia\b|familiari delle vittime")
 def italia(t):
     p = piano(t)
-    if SCARTA.search(p): return False
+    if SCARTA.search(p) or TRIBUNALE.search(p): return False
     altri = [k for k in nominati(t) if k not in ('IT', 'XX')]
     return bool(ITGOV.search(p) and (altri or ESTERO.search(p)) or ITGENTE.search(p) and ESTERO.search(p))
 def categoria(t):
+    if re.search(r'crans.?montana', piano(t)): return None   # cronaca giudiziaria di una tragedia passata
     if italia(t) and ITGOV.search(piano(t)): return 'politica'   # non va fusa con la grande notizia estera di cui parla
     c = categoria0(t)   # uno Stato che ne attacca un altro e' sempre un conflitto, comunque sia scritto il titolo
     if not c and italia(t): return 'politica'
@@ -400,9 +403,11 @@ def mostra(ev):
         v = e.get('gv'); cand = candidato(e) and not e['seg']
         # letta dal modello: vale il suo giudizio. Non ancora letta: solo se la riportano almeno due testate e le regole sono nette
         geo = cand and (bool(v[1]) if v else ok and e['nf'] >= 2 and e['c'] in GEOCAT)
-        if geo and v and e['nf'] < 2 and e['pos'] == 'assente' and v[3] < 4 and not it: geo = False   # una sola testata e nessun luogo: serve un fatto importante
+        if geo and v and e['nf'] < 2 and e['pos'] == 'assente' and v[3] < 4 and not it: geo = False
+        if geo and v and it and e['nf'] < 2 and v[3] < 3: geo = False   # una sola testata e nessun luogo: serve un fatto importante
         e['loc'] = not geo; e['alt'] = ok and not geo and not e['seg'] and (e.get('uff', False) or e['c'] not in GEOCAT)
-        e['ita'] = geo and (e['iso'] == 'IT' or 'IT' in e.get('kk', []))
+        grave = e['iso'] == 'IT' and e['c'] in ('sisma', 'meteo') and (e['m'] >= 3 or e['s'] >= (2 if e['c'] == 'sisma' else 3) and (e.get('uff') or e['nf'] >= 3))   # disastro naturale serio in Italia
+        e['ita'] = geo and (e['iso'] == 'IT' or 'IT' in e.get('kk', [])) or bool(grave)
         if e.get('tvk') != segno_titolo(e.get('o') or e['t']): e.pop('tv', None)
 def verifica(e):
     if e.get('uff'): return
