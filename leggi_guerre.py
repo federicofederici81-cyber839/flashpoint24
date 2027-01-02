@@ -57,7 +57,7 @@ def main():
     nuove = []; coda = []
     for g in GUERRE:
         rx = re.compile(g['cerca']); cand = {}
-        for prop, elenco in ((1, FONTI[g['id']]), (0, FONTI['generali'])):
+        for prop, elenco in ((1, FONTI.get(g['id'], [])), (0, FONTI['generali'])):
             for x in elenco:
                 for n, a, l, t, d, w in letti[x[2]][0]:
                     p = r.piano(t); pd = r.piano(d); v = 3*len(set(rx.findall(p)))+len(set(rx.findall(pd)))
