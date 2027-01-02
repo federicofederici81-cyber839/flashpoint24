@@ -31,6 +31,6 @@ echo "Provo ad avviare un aggiornamento..."
 if ! su -s /bin/bash "$U" -c "$B/sveglia.sh"; then
   rm -f "$B/chiave"; echo "Prova non riuscita: ho cancellato la chiave e non ho attivato la sveglia. Mandami la riga qui sopra."; exit 1
 fi
-printf 'SHELL=/bin/bash\nPATH=/usr/local/bin:/usr/bin:/bin\n7,37 * * * * %s %s/sveglia.sh >/dev/null 2>&1\n' "$U" "$B" > "$C"; chmod 644 "$C"
+printf 'SHELL=/bin/bash\nPATH=/usr/local/bin:/usr/bin:/bin\n0,30 * * * * %s %s/sveglia.sh >/dev/null 2>&1\n' "$U" "$B" > "$C"; chmod 644 "$C"
 pgrep -x cron >/dev/null 2>&1 || pgrep -x crond >/dev/null 2>&1 || echo "ATTENZIONE: il servizio cron non risulta acceso. Dimmelo."
-echo "FATTO: la sveglia e' attiva, ogni ora ai minuti 7 e 37."
+echo "FATTO: la sveglia e' attiva, ogni ora ai minuti 00 e 30."
