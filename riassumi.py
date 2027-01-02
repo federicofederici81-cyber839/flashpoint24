@@ -84,6 +84,7 @@ Tipi che entrano, solo se il titolo racconta un FATTO NUOVO, accaduto o annuncia
 - diplomazia: rapporti tra Stati, trattati, sanzioni, dazi, ambasciatori, ONU, NATO, UE, scambi di prigionieri, atti o accuse ufficiali di un governo verso un altro
 - potere: elezioni nazionali, colpi di Stato, crisi di governo, cambi al vertice di uno Stato, proteste o repressione che toccano il potere nazionale
 - sicurezza: spionaggio, attacchi informatici contro governi, difesa o reti nazionali, sabotaggi, energia strategica, assassinii politici
+Vale anche l'Italia nel mondo: atti del governo italiano verso l'estero, militari italiani in missione, italiani coinvolti in una guerra
 - crisi_umanitaria: profughi, carestia, aiuti, ma solo se causati da guerra o da decisioni di Stati
 Tipi che NON entrano:
 - commento: opinioni, analisi, editoriali, interviste, domande, reazioni di scrittori, artisti, esperti o cittadini, video e immagini, vita quotidiana e atmosfera in guerra, singole storie personali
@@ -121,7 +122,7 @@ def vaglia(d, minuti):
     ev = [e for e in d['events'] if not e.get('uff') and not e.get('nasc')]; r.mostra(d['events']); da = [e for e in ev if r.da_vagliare(e)]
     da.sort(key=lambda e: (bool(e.get('gv')), -e['nf'], -e['s'])); print(f'{len(da)} notizie da vagliare'); conta = [0, 0]
     def verdetto(e, x):
-        ok = x['tipo'] in SI and x['peso'] >= (3 if e['nf'] < 2 else 2); e['gv'] = [r.fascia(e), int(ok), x['tipo'], x['peso']]; conta[0] += 1; conta[1] += ok
+        ok = x['tipo'] in SI and x['peso'] >= (2 if r.ital(e) else 3 if e['nf'] < 2 else 2); e['gv'] = [r.fascia(e), int(ok), x['tipo'], x['peso']]; conta[0] += 1; conta[1] += ok
         print(f"  {'SI' if ok else 'NO'} {x['peso']} {x['tipo'][:12]:12} n{e['nf']} {e['iso'] or '--'} | {(e.get('o') or e['t'])[:130]}")
     s = a_lotti(da, 12, minuti*.6, VAGLIO, VSCHEMA, 'notizie', 420, verdetto); r.mostra(d['events']); print(f'vaglio: {conta[0]} lette, {conta[1]} geopolitiche, in {s:.0f} secondi')
     tr = sorted([e for e in ev if not e['loc'] and not e.get('tv') and (e.get('tr') or e.get('lt') != 'it')], key=lambda e: (-e['s'], -e['nf'])); print(f'{len(tr)} titoli da tradurre')

@@ -1,4 +1,12 @@
 {
+"italia":[
+["ANSA Politica", "it", "https://www.ansa.it/sito/notizie/politica/politica_rss.xml"],
+["AGI Politica", "it", "https://www.agi.it/politica/rss"],
+["Adnkronos Politica", "it", "https://www.adnkronos.com/RSS_Politica.xml"],
+["Rai News Politica", "it", "https://www.rainews.it/rss/politica"],
+["Il Post Politica", "it", "https://www.ilpost.it/politica/feed/"],
+["Farnesina", "it", "https://www.esteri.it/it/feed/"]
+],
 "rss":[
 ["ANSA", "it", "https://www.ansa.it/sito/notizie/mondo/mondo_rss.xml"],
 ["Adnkronos", "it", "https://www.adnkronos.com/RSS_Esteri.xml"],

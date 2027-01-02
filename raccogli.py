@@ -302,8 +302,19 @@ def segni(t):
 METAFORE = re.compile(r"(?:terremoto|sisma|scossa) (?:politic\w+|giudiziari\w+|(?:in|nel|nella|nell'|al|alla) ?(?:lega|pd|m5s|partito|giunta|governo|comune|procura|regione|consiglio|maggioranza|forza italia|fratelli d'italia|rai|vaticano|casa|calcio)\b)|(?:bufera|tempesta|tsunami|valanga|uragano|ciclone) (?:(?:politic|giudiziari|mediatic|social|perfett|finanziari)\w*|su(?:l|lla|ll'|i|gli|lle)?\b|in (?:aula|consiglio|comune|procura|rai)|di (?:voti|critiche|polemiche|insulti|commenti|gol|soldi))|(?:political|diplomatic|media|legal|perfect) (?:storm|earthquake|firestorm|tsunami|hurricane)|(?:esplosione|boom) (?:dei|di|delle) (?:prezzi|casi|contagi|costi|vendite|gioia)|golpe .{0,20}(?:uova|farina)|bomba (?:di mercato|sexy)|avalanche of|flood of (?:complaints|calls|messages)")
 DEBOLI = re.compile(r"\bwars?\b|\bguerr[ae]\b|\bguerres?\b|terror\w*|invasion\w*|offensiv\w*|combat\w*|militant?\w*|troops|truppe")
 TRASTATI = re.compile(r"\b(?:attacca(?:no|to)?|attacco (?:a|all|contro)|raid (?:su|sull|contro)|bombard\w+|air ?strikes?|strik(?:es?|ing) (?:on|iran|against|back)|back to striking|(?:launch\w*|conduct\w*|resum\w+|renew\w*) .{0,25}(?:strikes?|attacks?)|missiles? (?:at|toward|on)|missili (?:su|contro|verso)|atacan?|ataques? (?:a|contra)|attaquent|frappent|frappes)\b")
+# Italia nel mondo: il governo o gli italiani in un fatto estero, militare o europeo. Poi decide comunque la lettura del senso
+ITGOV = re.compile(r"\b(?:meloni|tajani|crosetto|mattarella|farnesina|palazzo chigi|governo italiano|\bcdm\b|consiglio dei ministri|il governo ha approvato|ministr\w+ (?:degli esteri|della difesa) italian\w|italian (?:government|prime minister|pm|foreign minister|defen[cs]e minister|navy|troops))\b|\bl'italia\b|^italia\b|\bitaly\b")
+ITGENTE = re.compile(r"\bitalian\w\b|\bconnazionali\b|\bitalians?\b")
+ESTERO = re.compile(r"ambasciat|ambasciator|embassy|ambassador|missione|mission\b|contingente|militar|soldat|troops|\bbas[ei]\b|sigonella|aviano|camp darby|\bnato\b|\bue\b|\beu\b|unione europea|von der leyen|consiglio europeo|medio oriente|middle east|\bgolfo\b|hormuz|mar rosso|unifil|difesa|guerra|\bwar\b|crisi (?:di governo|internazional|diplomatic|umanitari|in (?:iran|medio|ucraina|libano))|toccat\w dalla crisi|\bpace\b|dazi\b|tariff|gasdott|\bgas\b|\bonu\b|vertice (?:ue|nato|europe|con|tra|internaz)|summit|g7\b|g20\b|trattat|sanzion|coloniali|cannoniere|pellegrini|rimpatri|evacua|rientr\w+ degli italiani|aiuti|embargo|estradi|ostagg|detenut\w+ in|arrestat\w+ in")
+def italia(t):
+    p = piano(t)
+    if SCARTA.search(p): return False
+    altri = [k for k in nominati(t) if k not in ('IT', 'XX')]
+    return bool(ITGOV.search(p) and (altri or ESTERO.search(p)) or ITGENTE.search(p) and ESTERO.search(p))
 def categoria(t):
+    if italia(t) and ITGOV.search(piano(t)): return 'politica'   # non va fusa con la grande notizia estera di cui parla
     c = categoria0(t)   # uno Stato che ne attacca un altro e' sempre un conflitto, comunque sia scritto il titolo
+    if not c and italia(t): return 'politica'
     if c in (None, 'incidente') and not SCARTA.search(piano(t)) and TRASTATI.search(piano(t)) and len(nominati(t)) >= 2: return 'conflitto'
     return c
 def categoria0(t):
@@ -368,9 +379,10 @@ def candidato(e):
     """Puo' essere geopolitica? Regole larghe: la decisione finale spetta alla lettura del senso."""
     c = e['c']; T = piano(e.get('o') or e['t'])
     if e.get('uff') or c in ('sisma', 'meteo', 'salute') or not e.get('naz'): return False
-    if c in GEOCAT: return e['pos'] != 'assente' or e['nf'] >= 2
+    if c in GEOCAT: return e['pos'] != 'assente' or e['nf'] >= 2 or ital(e)
     if c == 'umanitaria': return rilevante(e)
     return bool(STATI.search(T) or (e['iso'] in FRONTI and e['nf'] >= 2)) and (e['pos'] != 'assente' or e['nf'] >= 2)
+def ital(e): return e['c'] in GEOCAT and italia(e.get('o') or e['t'])
 def fascia(e): return 0 if e['nf'] < 2 else 1 if e['nf'] < 5 else 2
 def da_vagliare(e): return candidato(e) and not e.get('seg') and (e.get('gv') or [-1])[0] != fascia(e)
 def mostra(ev):
@@ -378,8 +390,8 @@ def mostra(ev):
     grandi = [e for e in ev if not e.get('uff') and e['nf'] >= 15 and ORA-leggi_iso(e['agg']) < D.timedelta(hours=48)]
     avvenuti = [e for e in ev if not e.get('uff') and e['c'] == 'conflitto' and e['nf'] >= 3 and e['iso'] not in ('UA', 'RU') and ORA-leggi_iso(e['w']) < D.timedelta(hours=72) and fase(e.get('o') or e['t']) == 2]
     for e in ev:
-        ok = rilevante(e); e['seg'] = False
-        if not e.get('uff') and e['nf'] < 3 and not e['m'] and e['c'] in GEOCAT:
+        ok = rilevante(e); e['seg'] = False; it = not e.get('uff') and ital(e)
+        if not e.get('uff') and not it and e['nf'] < 3 and not e['m'] and e['c'] in GEOCAT:
             for M in grandi:   # reazioni e seguiti di una grande notizia gia' in mappa
                 if M['iso'] and M['iso'] not in FRONTI and (M['iso'] in e.get('kk', []) or M['iso'] == e['iso']): e['seg'] = True
         if not e.get('uff') and e['c'] in ('conflitto', 'politica') and fase(e.get('o') or e['t']) == 1:   # annuncio superato dai fatti
@@ -387,7 +399,7 @@ def mostra(ev):
         v = e.get('gv'); cand = candidato(e) and not e['seg']
         # letta dal modello: vale il suo giudizio. Non ancora letta: solo se la riportano almeno due testate e le regole sono nette
         geo = cand and (bool(v[1]) if v else ok and e['nf'] >= 2 and e['c'] in GEOCAT)
-        if geo and v and e['nf'] < 2 and e['pos'] == 'assente' and v[3] < 4: geo = False   # una sola testata e nessun luogo: serve un fatto importante
+        if geo and v and e['nf'] < 2 and e['pos'] == 'assente' and v[3] < 4 and not it: geo = False   # una sola testata e nessun luogo: serve un fatto importante
         e['loc'] = not geo; e['alt'] = ok and not geo and not e['seg'] and (e.get('uff', False) or e['c'] not in GEOCAT)
         e['ita'] = geo and (e['iso'] == 'IT' or 'IT' in e.get('kk', []))
         if e.get('tvk') != segno_titolo(e.get('o') or e['t']): e.pop('tv', None)
@@ -399,11 +411,21 @@ def verifica(e):
 def nota(e, x):
     e.setdefault('h', []).append({'w': iso(ORA), 'x': x}); e['h'] = e['h'][-12:]
 FINI = ('citta', 'regione', 'zona')
+def data_titolo(e):
+    """Quando e' uscito il fatto mostrato nel titolo. 'agg' e' solo l'ultimo articolo, che puo' essere un seguito di giorni dopo."""
+    if e['c'] == 'conflitto' and fase(e.get('o') or e['t']) == 2:
+        d = min((s['w'] for s in e['src'] if s.get('t') and fase(s['t']) == 2), default='')
+        if d and leggi_iso(d)-leggi_iso(e['w']) < D.timedelta(hours=36): return d
+    return e['w']
 TANTI = re.compile(r'(?:dozens|scores|hundreds|decine|centinaia|decenas|cientos|dizaines|dezenas|centenas)(?: of| di| de)?(?: \w+){0,2} (?:dead|killed|die|morti|muert|morts|mort)|(?:kills?|killed|uccid\w+|mata\w*|tuent?) (?:dozens|scores|hundreds|decine|centinaia|decenas|cientos|des dizaines|dezenas)')
 def unisci(e, a, nuovo=False):
     nome = a['n']; prima_v, prima_s = e.get('v'), e.get('s')
     if any(x['u'] == a['u'] for x in e['src']): return False
-    if not any(x['n'] == nome for x in e['src']): e['nf'] += 1
+    if 'ns' not in e:   # archivio precedente: il conteggio oltre le 14 fonti conservate ripeteva le stesse testate
+        e['ns'] = sorted({x['n'] for x in e['src']})
+        if len(e['src']) >= 14: e['nfv'] = True; e['nf'] = max(len(e['ns']), min(e['nf'], 80))
+    altra = nome not in e['ns']
+    if altra: e['ns'].append(nome); e['nf'] += not e.get('nfv')
     e['src'] = (e['src']+[{'n': nome, 'u': a['u'], 'w': iso(a['w']), 't': a.get('ot', a['t'])[:180]}])[-14:]
     p = piano(a['t'])
     e['agg'] = max(e['agg'], iso(a['w'])); e['w'] = min(e['w'], iso(a['w']))
@@ -412,7 +434,7 @@ def unisci(e, a, nuovo=False):
     cnt = e.setdefault('kn', {})
     for x in a.get('kk', []): cnt[x] = cnt.get(x, 0)+1
     e['kk'] = sorted(cnt, key=lambda x: -cnt[x])[:6]; reaz = bool(REAZ.search(p)) and e['c'] != 'disordini'
-    if a.get('nt') and a['nt'] in e.setdefault('nts', []) and not nuovo and nome not in [x['n'] for x in e['src'][:-1]]: e['nf'] -= 1   # testo d'agenzia identico: non e' una conferma in piu'
+    if a.get('nt') and a['nt'] in e.setdefault('nts', []) and not nuovo and altra and not e.get('nfv'): e['nf'] -= 1   # testo d'agenzia identico: non e' una conferma in piu'
     elif a.get('nt'): e['nts'] = (e['nts']+[a['nt']])[-20:]
     if nuovo: e['caut'] = bool(CAUTELA.search(p)); e['prev'] = bool(PREVIS.search(p)) and not a['m']
     else:
@@ -434,10 +456,10 @@ def unisci(e, a, nuovo=False):
         fr = e.setdefault('fr', {}); ks = sorted(a['k'])[:14]
         for x in ks: fr[x] = fr.get(x, 0)+1
         if len(fr) > 120: e['fr'] = fr = dict(sorted(fr.items(), key=lambda x: -x[1])[:80])
-        c = [q, a.get('it') or a['t'], 'it' if a.get('it') or a['l'] == 'it' else a['l'], a['t'] if a.get('it') else '', a['m'], ks]
+        c = [q, a.get('it') or a['t'], 'it' if a.get('it') or a['l'] == 'it' else a['l'], a['t'] if a.get('it') else '', a['m'], ks, iso(a['w'])]
         e['cand'] = sorted(e.get('cand', [])+[c], key=lambda c: -c[0])[:12]
         top = max(fr.values()); val = lambda c: c[0]+4*sum(fr.get(x, 0)/top for x in c[5])/max(4, len(c[5]))-(3 if c[4] < e['m'] else 0)
-        b = max(e['cand'], key=val); e.update(t=b[1], lt=b[2], o=b[3], tr=bool(b[3]))
+        b = max(e['cand'], key=val); e.update(t=b[1], lt=b[2], o=b[3], tr=bool(b[3])); e['wt'] = b[6] if len(b) > 6 else data_titolo(e)
     e['s'] = gravita(e); verifica(e)
     if not nuovo:
         if e['v'] != prima_v: nota(e, {'piu testate': f"Ora riportata da {e['nf']} testate.", 'ampiamente riportato': f"Ampiamente riportata: {e['nf']} testate.", 'da verificare': f"Riportata da {e['nf']} testate, ma con formule di cautela.", 'non confermato': 'Ancora una sola testata.', 'previsione': 'È una previsione.'}[e['v']])
@@ -544,9 +566,15 @@ def main():
     for e in ev:   # stacca da una notizia di soli annunci gli articoli che raccontano il fatto avvenuto: rientrano come notizia propria
         if e['c'] != 'conflitto' or fase(e.get('o') or e['t']) != 1: continue
         via = [s for s in e['src'] if s.get('t') and fase(s['t']) == 2 and ORA-leggi_iso(s['w']) < D.timedelta(hours=40)]
-        if via and len(via) < len(e['src']): e['src'] = [s for s in e['src'] if s not in via]; e['nf'] = max(1, e['nf']-len(via)); e['agg'] = max(s['w'] for s in e['src'])
+        if via and len(via) < len(e['src']): e['src'] = [s for s in e['src'] if s not in via]; no = {s['n'] for s in via}-{s['n'] for s in e['src']}; e['ns'] = [n for n in e.get('ns', []) if n not in no] or sorted({s['n'] for s in e['src']}); e['nf'] = max(1, e['nf']-len(no)); e['agg'] = max(s['w'] for s in e['src'])
+    for e in ev:   # sistema l'archivio creato prima del conteggio per nome
+        if 'ns' not in e:
+            e['ns'] = sorted({x['n'] for x in e['src']})
+            if len(e['src']) >= 14: e['nfv'] = True; e['nf'] = max(len(e['ns']), min(e['nf'], 80))
+            e['h'] = [x for x in e.get('h', []) if not re.search(r'\d{2,} testate', x['x'])]
+        e.setdefault('wt', data_titolo(e))
     salute, art = [], []
-    lavori = [(n, l, u, None) for n, l, u in FONTI['rss']]+[(n, l, u, tuple(z)) for n, l, u, z in FONTI['locali']]
+    lavori = [(n, l, u, None) for n, l, u in FONTI['rss']+FONTI['italia']]+[(n, l, u, tuple(z)) for n, l, u, z in FONTI['locali']]
     with cf.ThreadPoolExecutor(20) as x:
         fg = x.submit(articoli_gdelt); fs = {x.submit(articoli_rss, *j): j for j in lavori}
         for f in list(fs)+[fg]:
@@ -556,7 +584,10 @@ def main():
     uff = ufficiali(salute); ok = sum(1 for s in salute if s[1])
     if not ok: sys.exit('Nessuna fonte ha risposto: lascio in linea la versione precedente.')
     visti = {s['u'] for e in ev for s in e['src']}; nuovi = []
+    solo_it = {n for n, l, u in FONTI['italia']}   # sezioni di politica interna: entra solo cio' che riguarda l'Italia nel mondo
     for a in art:
+        if a['n'] in solo_it: a['n'] = a['n'].replace(' Politica', ''); a['it_'] = True
+        if a.get('it_') and not italia(a['t']): continue
         if a['u'] in visti or not D.timedelta(minutes=-20) < ORA-a['w'] < D.timedelta(hours=48): continue
         visti.add(a['u']); a['c'] = categoria(a['t'])
         if not a['c'] or (locale(a) and a['c'] in ('conflitto', 'politica', 'salute', 'disordini', 'umanitaria')): continue   # le testate locali valgono solo per la cronaca della loro citta'
