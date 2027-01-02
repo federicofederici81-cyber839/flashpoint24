@@ -485,7 +485,7 @@ _E = r"\s*(?:,|-|\u2013|&|\band\b|\bed?\b|\bet\b|\by\b)\s*(?:les |the |gli |l'|d
 DUE = re.compile(r"(?<!\w)(?:"+_US+_E+r"israel\w*|israel\w*"+_E+_US+")")
 COLPO = re.compile(r"\b(?:air ?)?stri(?:kes?|king)\b|\bstruck\b|\battack(?:s|ed|ing)?\b|\battacc(?:o|hi|a|ano|ato)\b|\battaqu\w+|\bata(?:que|ques|can|ca|caram|caron)\b|\bfrapp\w+|\braids?\b|\bbombard\w+|\boffensiv\w+")
 SUBITO = re.compile(r"\b(?:attacks|attacked|strikes|struck|attacca(?:no|to)?|attaquent?|atacan?)\s+(?:the |les |gli |a )?(?="+DUE.pattern+r")|\b(?:on|against|at|contro|contre|contra|sur)\s+(?:the |les |gli |l'|los )?(?="+DUE.pattern+")")   # Usa e Israele sono i colpiti
-SEGUITO = re.compile(r"\b(?:after|following|dopo|apres|despues|tras|apos|amid|reactions?|concern|suspend\w*|oil|petrolio|petrole)\b")
+SEGUITO = re.compile(r"\b(?:retaliat\w+|response|risposta|ripost\w+|rappresagli\w+|after|following|dopo|apres|despues|tras|apos|amid|reactions?|concern|suspend\w*|oil|petrolio|petrole)\b")
 PRECISO = re.compile(r"khamenei|supreme|guida suprema|leaders?\b|minist(?:er|re|ro)\b|nuclea|nucleair|atomic|hospital|ospedale|hopital|school|scuola|ecole|children|bambini|enfants|embass|ambasciat")
 QUASI = re.compile(r"\b(?:nearly|almost|about|around|quasi|circa|casi|cerca de|pres de|environ)\b")
 def _stati(w): return [x for x in nominati(w.split("'")[-1].capitalize()) if x not in ('US', 'IL')]
