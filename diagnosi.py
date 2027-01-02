@@ -12,3 +12,6 @@ for e in prima:
     if e['id'] not in ids and not e.get('uff') and not e.get('loc'): print('@@ SPARITA',e['id'],e['iso'],e['nf'],e['t'][:120])
 for e in dopo:
     if e['id'] not in p and not e.get('uff') and not e.get('loc'): print('@@ NUOVA',e['id'],e['iso'],e['nf'],e['t'][:120])
+for e in dopo:
+    if e['id']=='n0e612aed75': print('@@ CAND',[(round(c[0],1),c[1][:100]) for c in e['cand']])
+    if e['id']=='n1cf137c7dd': print('@@ KHAM',e['nf'],e.get('loc'),e.get('gv'),[s['t'] for s in e['src']])

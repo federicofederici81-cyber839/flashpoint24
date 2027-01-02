@@ -487,6 +487,7 @@ COLPO = re.compile(r"\b(?:air ?)?stri(?:kes?|king)\b|\bstruck\b|\battack(?:s|ed|
 SUBITO = re.compile(r"\b(?:attacks|attacked|strikes|struck|attacca(?:no|to)?|attaquent?|atacan?)\s+(?:the |les |gli |a )?(?="+DUE.pattern+r")|\b(?:on|against|at|contro|contre|contra|sur)\s+(?:the |les |gli |l'|los )?(?="+DUE.pattern+")")   # Usa e Israele sono i colpiti
 SEGUITO = re.compile(r"\b(?:retaliat\w+|response|risposta|ripost\w+|rappresagli\w+|after|following|dopo|apres|despues|tras|apos|amid|reactions?|concern|suspend\w*|oil|petrolio|petrole)\b")
 PRECISO = re.compile(r"khamenei|supreme|guida suprema|leaders?\b|minist(?:er|re|ro)\b|nuclea|nucleair|atomic|hospital|ospedale|hopital|school|scuola|ecole|children|bambini|enfants|embass|ambasciat")
+RISPOSTA = re.compile(r"\b(?:retaliat\w+|ripost\w+|rispo(?:nd|st)\w*|rappresagli\w+|represali\w*|responde\w*|launch\w*|lanz\w+|lanci\w+|lanca\w*|fires?|targets?|missil\w+)\b")
 QUASI = re.compile(r"\b(?:nearly|almost|about|around|quasi|circa|casi|cerca de|pres de|environ)\b")
 def _stati(w): return [x for x in nominati(w.split("'")[-1].capitalize()) if x not in ('US', 'IL')]
 def onda(t, precisi=False):
@@ -612,9 +613,12 @@ def main():
     for e in ev:   # il titolo generale dell'operazione non deve coprire un fatto avvenuto in un altro Paese (la risposta su Tel Aviv, per esempio)
         t = e.get('o') or e['t']; x = onda(t, True) if e['c'] == 'conflitto' else ''; resto = [c for c in e.get('cand', []) if onda(c[3] or c[1], True) != x]
         if x and e['iso'] not in ('', x) and resto:
-            b = max(resto, key=lambda c: c[0]); e.update(t=b[1], lt=b[2], o=b[3], tr=bool(b[3]), cand=resto, wt=b[6] if len(b) > 6 else e['w']); e['wtt'] = e['t']
+            qui = [c for c in resto if (posizione(c[3] or c[1]) or [''])[0] == e['iso'] and RISPOSTA.search(piano(c[3] or c[1]))]; resto = qui or resto   # solo titoli che raccontano il fatto avvenuto li'
+            fr = e.get('fr') or {'': 1}; top = max(fr.values()); b = max(resto, key=lambda c: c[0]+4*sum(fr.get(k, 0)/top for k in c[5])/max(4, len(c[5]))); e.update(t=b[1], lt=b[2], o=b[3], tr=bool(b[3]), cand=resto, wt=b[6] if len(b) > 6 else e['w']); e['wtt'] = e['t']
             for k in ('tit', 'som', 'div', 'somh', 'tv', 'tvk'): e.pop(k, None)
-    for e in ev: e['ond'] = onda_di(e)
+    for e in ev:
+        if e['c'] == 'incidente' and onda(e.get('o') or e['t']) == e['iso'] != '': e['c'] = 'conflitto'   # 'esplosioni' in un attacco non sono un incidente
+        e['ond'] = onda_di(e)
     salute, art = [], []
     lavori = [(n, l, u, None) for n, l, u in FONTI['rss']+FONTI['italia']]+[(n, l, u, tuple(z)) for n, l, u, z in FONTI['locali']]
     with cf.ThreadPoolExecutor(20) as x:
@@ -635,7 +639,7 @@ def main():
         if not a['c'] or (locale(a) and a['c'] in ('conflitto', 'politica', 'salute', 'disordini', 'umanitaria')): continue   # le testate locali valgono solo per la cronaca della loro citta'
         a['w'] = min(a['w'], ORA); a['m'] = vittime(piano(a['t'])); a['t'] = re.sub(r'^(?:POL|FW|BPOL)[\w-]*:\s*(?:\d{4,6}[-\d./ ]*)?', '', a['t']); a['pos'] = posizione(a['t']); z = a.get('z')
         if z and (not a['pos'] or (a['pos'][4] == 'paese' and a['pos'][0] == z[1])): a['pos'] = (z[1], z[0], z[2], z[3], z[4])   # il titolo non dice dove: vale la zona seguita dalla testata
-        a['nt'] = segno_titolo(a['t']); a['kk'] = nominati(a['t']); a['ond'] = onda(a['t']) if a['c'] == 'conflitto' else ''; nuovi.append(a)
+        a['nt'] = segno_titolo(a['t']); a['kk'] = nominati(a['t']); a['ond'] = onda(a['t']) if a['c'] in ('conflitto', 'incidente') else ''; a['c'] = 'conflitto' if a['ond'] else a['c']; nuovi.append(a)
     MINUSCOLE.update(p for a in art if a['l'] == 'en' for p in re.findall(r"(?<= )[a-z][a-z'-]+", a['t']))
     tr = Traduttore()
     for l in ('en', 'es', 'fr', 'pt', 'de'):
