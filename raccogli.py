@@ -447,7 +447,7 @@ def unisci(e, a, nuovo=False):
     else:
         if not CAUTELA.search(p): e['caut'] = False
         if a['m'] or not PREVIS.search(p): e['prev'] = False
-    if a['m'] > e['m']:
+    if a['m'] > e['m'] and not (e['m'] >= .9*a['m'] and QUASI.search(p)):   # 'quasi 100' non supera un 97 preciso
         if not nuovo: nota(e, f"Vittime indicate nei titoli: da {e['m']} a {a['m']}." if e['m'] else f"Prime vittime indicate: {a['m']}.")
         e['m'] = a['m']; e['wm'] = nome
     if a['pos'] and (e['pos'] == 'assente' or (e['pos'] in ('zona', 'regione') and a['pos'][4] == 'citta' and a['pos'][0] == e['iso'] and a['pos'][1] != e['l']) or (e['pos'] == 'paese' and a['pos'][4] in FINI and a['pos'][0] == e['iso'])):
@@ -467,7 +467,7 @@ def unisci(e, a, nuovo=False):
         e['cand'] = sorted(e.get('cand', [])+[c], key=lambda c: -c[0])[:12]
         top = max(fr.values()); val = lambda c: c[0]+4*sum(fr.get(x, 0)/top for x in c[5])/max(4, len(c[5]))-(3 if c[4] < e['m'] else 0)
         b = max(e['cand'], key=val); e.update(t=b[1], lt=b[2], o=b[3], tr=bool(b[3])); e['wt'] = b[6] if len(b) > 6 else e['wt'] if e.get('wt') and e.get('wtt') == e['t'] else data_titolo(e); e['wtt'] = e['t']
-    e['s'] = gravita(e); verifica(e)
+    e['ond'] = onda_di(e); e['s'] = gravita(e); verifica(e)
     if not nuovo:
         if e['v'] != prima_v: nota(e, {'piu testate': f"Ora riportata da {e['nf']} testate.", 'ampiamente riportato': f"Ampiamente riportata: {e['nf']} testate.", 'da verificare': f"Riportata da {e['nf']} testate, ma con formule di cautela.", 'non confermato': 'Ancora una sola testata.', 'previsione': 'È una previsione.'}[e['v']])
         if e['s'] > prima_s: nota(e, 'Gravità alzata a '+{4: 'critico', 3: 'alto', 2: 'medio'}[e['s']]+'.')
@@ -478,11 +478,41 @@ ANNUNCIO = re.compile(r"\b(?:weigh(?:s|ing|ed)?|consider(?:s|ing|ed)?|mulls?|mul
 AVVENUTO = re.compile(r"\b(?:launch(?:es|ed)?|struck|begins?|began|begun|carr(?:y|ies|ied) out|resumes?|resumed|conduct(?:s|ed)?|bombs?|bombed|hits?|attacks? (?:iran|underway)|under ?way|back to striking|fires?|fired|retaliates?|lancia(?:no|to|ti)?|attacca(?:no|to|ti)?|colpisc(?:e|ono)|colpit[oi]|bombarda(?:no|to|ti)?|iniziat[oi]|ripres[oi]|riprendono|lanzan?|atacan?|bombardean?|lancent|frappent|attaquent|explosions?|esplosioni|explosiones)\b")
 def fase(t):
     p = piano(t); return 1 if ANNUNCIO.search(p) else 2 if AVVENUTO.search(p) else 0
+# Una grande operazione di Usa e Israele contro un Paese genera decine di titoli generali: sono una sola notizia.
+# I fatti precisi (una citta', un sito nucleare, un capo ucciso, un'ambasciata) restano voci a parte.
+_US = r"(?:u\.?s\.?a?\b\.?|stati uniti|estados unidos|ee\.? ?uu\b\.?|etats-unis|eua\b|american[oaie]s?\b|americaine?s?\b|estadounidenses?|statunitens[ei])"
+_E = r"\s*(?:,|-|\u2013|&|\band\b|\bed?\b|\bet\b|\by\b)\s*(?:les |the |gli |l'|d')?"
+DUE = re.compile(r"(?<!\w)(?:"+_US+_E+r"israel\w*|israel\w*"+_E+_US+")")
+COLPO = re.compile(r"\b(?:air ?)?stri(?:kes?|king)\b|\bstruck\b|\battack(?:s|ed|ing)?\b|\battacc(?:o|hi|a|ano|ato)\b|\battaqu\w+|\bata(?:que|ques|can|ca|caram|caron)\b|\bfrapp\w+|\braids?\b|\bbombard\w+|\boffensiv\w+")
+SUBITO = re.compile(r"\b(?:attacks|attacked|strikes|struck|attacca(?:no|to)?|attaquent?|atacan?)\s+(?:the |les |gli |a )?(?="+DUE.pattern+r")|\b(?:on|against|at|contro|contre|contra|sur)\s+(?:the |les |gli |l'|los )?(?="+DUE.pattern+")")   # Usa e Israele sono i colpiti
+SEGUITO = re.compile(r"\b(?:retaliat\w+|response|risposta|ripost\w+|rappresagli\w+|after|following|dopo|apres|despues|tras|apos|amid|reactions?|concern|suspend\w*|oil|petrolio|petrole)\b")
+PRECISO = re.compile(r"khamenei|supreme|guida suprema|leaders?\b|minist(?:er|re|ro)\b|nuclea|nucleair|atomic|hospital|ospedale|hopital|school|scuola|ecole|children|bambini|enfants|embass|ambasciat")
+RISPOSTA = re.compile(r"\b(?:retaliat\w+|ripost\w+|rispo(?:nd|st)\w*|rappresagli\w+|represali\w*|responde\w*|launch\w*|lanz\w+|lanci\w+|lanca\w*|fires?|targets?|missil\w+)\b")
+QUASI = re.compile(r"\b(?:nearly|almost|about|around|quasi|circa|casi|cerca de|pres de|environ)\b")
+def _stati(w): return [x for x in nominati(w.split("'")[-1].capitalize()) if x not in ('US', 'IL')]
+def onda(t, precisi=False):
+    """Sigla del Paese colpito, se il titolo parla in generale di un attacco di Usa e Israele; altrimenti vuoto."""
+    p = piano(t).replace('\u2019', "'"); c = COLPO.search(p)
+    if not c or not DUE.search(p) or SEGUITO.search(p[:c.start()]) or SUBITO.search(p) or REAZ.search(p) or (PRECISO.search(p) and not precisi): return ''
+    altri = [x for x in nominati(t) if x not in ('US', 'IL')]
+    # il bersaglio e' il primo Paese nominato dopo il colpo, altrimenti l'unico altro Paese del titolo
+    k = next((x for m in COLPO.finditer(p) for w in re.findall(r"[\w'-]+", p[m.end():m.end()+45]) for x in _stati(w)), altri[0] if len(altri) == 1 else '')
+    z = posizione(t); return '' if k and z and z[0] == k and z[4] in FINI and z[1] not in PORTAVOCE else k
+def onda_di(e):
+    """Operazione di cui parla l'evento: quella del titolo mostrato, oppure quella di almeno un terzo degli articoli."""
+    if e['c'] != 'conflitto' or e.get('uff'): return ''
+    t = e.get('o') or e['t']; x = onda(t)
+    if not x and not PRECISO.search(piano(t)):
+        n = Counter(filter(None, (onda(s.get('t') or '') for s in e['src']))).most_common(1); x = n[0][0] if n and n[0][1] >= max(2, len(e['src'])/3) else ''
+    return x if e['iso'] in ('', x) else ''
 def simile(e, a):
     if e['c'] == 'conflitto' and not e.get('uff') and a.get('t') and {fase(e.get('o') or e['t']), fase(a['t'])} == {1, 2}: return 0
     if not e.get('uff') and a.get('nt') and a['nt'] in e.get('nts', []): return 3   # stesso titolo d'agenzia
     if e.get('uff') or e['c'] != a['c']: return 0
     if a['w']-leggi_iso(e['agg']) > D.timedelta(hours=36) or a['w']-leggi_iso(e['w']) > D.timedelta(days=5) or leggi_iso(e['w'])-a['w'] > D.timedelta(hours=36): return 0
+    if a['c'] == 'conflitto' and e.get('ond'):
+        if a.get('ond') == e['ond']: return 1.5
+        if not a.get('ond') and a['m'] >= 50 and a['pos'] and a['pos'][0] == e['ond'] and a['pos'][4] == 'paese' and abs(a['m']-e['m']) <= .05*e['m']: return 1.5   # stesso grande bilancio, arrotondato
     kk = set(a.get('kk', []))
     if a['c'] == 'conflitto' and e['nf'] >= 5 and e['iso'] in kk and len(kk & set(e.get('kk', [])[:2])) >= 2 and not set(e.get('kk', [])[:2]) <= FRONTI and not a['m'] and not (a['pos'] and a['pos'][4] in FINI and (a['pos'][0] == e['iso'] and a['pos'][1] != e['l'] or a['pos'][0] in FRONTI)): return .52+min(e['nf'], 90)/1000
     pa = a['pos']; ek = set(e['k']); com = len(ek & a['k']); den = max(1, min(len(ek), len(a['k'])))
@@ -580,6 +610,15 @@ def main():
             if len(e['src']) >= 14: e['nfv'] = True; e['nf'] = max(len(e['ns']), min(e['nf'], 80))
             e['h'] = [x for x in e.get('h', []) if not re.search(r'\d{2,} testate', x['x'])]
         e.setdefault('wt', data_titolo(e))
+    for e in ev:   # il titolo generale dell'operazione non deve coprire un fatto avvenuto in un altro Paese (la risposta su Tel Aviv, per esempio)
+        t = e.get('o') or e['t']; x = onda(t, True) if e['c'] == 'conflitto' else ''; resto = [c for c in e.get('cand', []) if onda(c[3] or c[1], True) != x]
+        if x and e['iso'] not in ('', x) and resto:
+            qui = [c for c in resto if (posizione(c[3] or c[1]) or [''])[0] == e['iso'] and RISPOSTA.search(piano(c[3] or c[1]))]; resto = qui or resto   # solo titoli che raccontano il fatto avvenuto li'
+            fr = e.get('fr') or {'': 1}; top = max(fr.values()); b = max(resto, key=lambda c: c[0]+4*sum(fr.get(k, 0)/top for k in c[5])/max(4, len(c[5]))); e.update(t=b[1], lt=b[2], o=b[3], tr=bool(b[3]), cand=resto, wt=b[6] if len(b) > 6 else e['w']); e['wtt'] = e['t']
+            for k in ('tit', 'som', 'div', 'somh', 'tv', 'tvk'): e.pop(k, None)
+    for e in ev:
+        if e['c'] == 'incidente' and onda(e.get('o') or e['t']) == e['iso'] != '': e['c'] = 'conflitto'   # 'esplosioni' in un attacco non sono un incidente
+        e['ond'] = onda_di(e)
     salute, art = [], []
     lavori = [(n, l, u, None) for n, l, u in FONTI['rss']+FONTI['italia']]+[(n, l, u, tuple(z)) for n, l, u, z in FONTI['locali']]
     with cf.ThreadPoolExecutor(20) as x:
@@ -600,7 +639,7 @@ def main():
         if not a['c'] or (locale(a) and a['c'] in ('conflitto', 'politica', 'salute', 'disordini', 'umanitaria')): continue   # le testate locali valgono solo per la cronaca della loro citta'
         a['w'] = min(a['w'], ORA); a['m'] = vittime(piano(a['t'])); a['t'] = re.sub(r'^(?:POL|FW|BPOL)[\w-]*:\s*(?:\d{4,6}[-\d./ ]*)?', '', a['t']); a['pos'] = posizione(a['t']); z = a.get('z')
         if z and (not a['pos'] or (a['pos'][4] == 'paese' and a['pos'][0] == z[1])): a['pos'] = (z[1], z[0], z[2], z[3], z[4])   # il titolo non dice dove: vale la zona seguita dalla testata
-        a['nt'] = segno_titolo(a['t']); a['kk'] = nominati(a['t']); nuovi.append(a)
+        a['nt'] = segno_titolo(a['t']); a['kk'] = nominati(a['t']); a['ond'] = onda(a['t']) if a['c'] in ('conflitto', 'incidente') else ''; a['c'] = 'conflitto' if a['ond'] else a['c']; nuovi.append(a)
     MINUSCOLE.update(p for a in art if a['l'] == 'en' for p in re.findall(r"(?<= )[a-z][a-z'-]+", a['t']))
     tr = Traduttore()
     for l in ('en', 'es', 'fr', 'pt', 'de'):
@@ -629,9 +668,12 @@ def main():
     while i < len(ev):
         j = i+1
         while j < len(ev):
-            a = ev[j]; q = dict(t=a['o'] or a['t'], c=a['c'], w=leggi_iso(a['w']), k=set(a['k']), m=a['m'], kk=a.get('kk', []), pos=None if a['pos'] == 'assente' else (a['iso'], a['l'], a['lat'], a['lon'], a['pos']))
+            if ev[i].get('ond') and ev[i]['ond'] == ev[j].get('ond') and ev[j]['nf'] > ev[i]['nf']: ev[i], ev[j] = ev[j], ev[i]   # resta la voce con piu' conferme
+            a = ev[j]; q = dict(t=a['o'] or a['t'], ond=a.get('ond', ''), c=a['c'], w=leggi_iso(a['w']), k=set(a['k']), m=a['m'], kk=a.get('kk', []), pos=None if a['pos'] == 'assente' else (a['iso'], a['l'], a['lat'], a['lon'], a['pos']))
             if simile(ev[i], q) > .5:
                 for s in a['src']: unisci(ev[i], dict(ot=s.get('t', ''), nt=segno_titolo(s.get('t', '')), kk=[], it=a['t'] if a['tr'] else None, t=a['o'] or a['t'], n=s['n'], u=s['u'], w=leggi_iso(s['w']), l='xx' if a['tr'] else a['lt'], k=set(a['k']), m=a['m'], pos=q['pos'], z=not a.get('naz')))
+                for n in a.get('ns', []):   # anche le testate oltre le 14 conservate
+                    if n not in ev[i]['ns']: ev[i]['ns'].append(n); ev[i]['nf'] += not ev[i].get('nfv')
                 ev.pop(j)
             else: j += 1
         i += 1
