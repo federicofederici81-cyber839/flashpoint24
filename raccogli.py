@@ -107,7 +107,7 @@ _AT = r"(?:air ?strikes?|strikes?|attacks?|drones?|missiles?|raids?|shelling|bom
 ATTDOPO = re.compile(r"[\s-]+(?:(?!in\b|on\b|at\b|city|town|village|capital|region)\w+\s+)?"+_AT+r"\b", re.I)
 ATTPRIMA = re.compile(r"(?:attacc\w+|raid|dron[ei]|missil[ei]|bombardament[oi]|frappes?|ataques?|bombardeos?|misiles?)(?: \w+)? $", re.I)
 def posizione(t):
-    t = re.sub(r'\b(?:U\.?S\.?|American)[-–]Israeli', 'Israeli', t)
+    t = re.sub(r'\b(?:U\.?S\.?|American)(?:[-–]| and | & |, )Israeli', 'Israeli', t)
     """(codice paese, luogo, lat, lon, precisione) oppure None quando il titolo non basta."""
     t = t.replace('’', "'"); punti = {}
     def somma(k, p): punti[k] = punti.get(k, 0)+p
