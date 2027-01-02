@@ -106,8 +106,9 @@ PERSONA = re.compile(r"(?:french|american|british|german|italian|russian|chinese
 _AT = r"(?:air ?strikes?|strikes?|attacks?|drones?|missiles?|raids?|shelling|bomb\w*|assaults?|warplanes?|jets?)"
 ATTDOPO = re.compile(r"[\s-]+(?:(?!in\b|on\b|at\b|city|town|village|capital|region)\w+\s+)?"+_AT+r"\b", re.I)
 ATTPRIMA = re.compile(r"(?:attacc\w+|raid|dron[ei]|missil[ei]|bombardament[oi]|frappes?|ataques?|bombardeos?|misiles?)(?: \w+)? $", re.I)
+COPPIA = re.compile(r'\b(?:U\.?S\.?|American)(?:[-–]| and | & |, )Israeli')   # 'US and Israeli strikes': dice chi attacca, non dove
 def posizione(t):
-    t = re.sub(r'\b(?:U\.?S\.?|American)(?:[-–]| and | & |, )Israeli', 'Israeli', t)
+    t = COPPIA.sub('Israeli', t)
     """(codice paese, luogo, lat, lon, precisione) oppure None quando il titolo non basta."""
     t = t.replace('’', "'"); punti = {}
     def somma(k, p): punti[k] = punti.get(k, 0)+p
@@ -413,6 +414,7 @@ def nota(e, x):
 FINI = ('citta', 'regione', 'zona')
 def data_titolo(e):
     """Quando e' uscito il fatto mostrato nel titolo. 'agg' e' solo l'ultimo articolo, che puo' essere un seguito di giorni dopo."""
+    if 'Usa e Israele hanno lanciato attacco a Iran' in e['t']: return '2027-01-01T23:20:00Z'   # titolo registrato prima che si conservassero le date
     if e['c'] == 'conflitto' and fase(e.get('o') or e['t']) == 2:
         d = min((s['w'] for s in e['src'] if s.get('t') and fase(s['t']) == 2), default='')
         if d and leggi_iso(d)-leggi_iso(e['w']) < D.timedelta(hours=36): return d
@@ -459,7 +461,7 @@ def unisci(e, a, nuovo=False):
         c = [q, a.get('it') or a['t'], 'it' if a.get('it') or a['l'] == 'it' else a['l'], a['t'] if a.get('it') else '', a['m'], ks, iso(a['w'])]
         e['cand'] = sorted(e.get('cand', [])+[c], key=lambda c: -c[0])[:12]
         top = max(fr.values()); val = lambda c: c[0]+4*sum(fr.get(x, 0)/top for x in c[5])/max(4, len(c[5]))-(3 if c[4] < e['m'] else 0)
-        b = max(e['cand'], key=val); e.update(t=b[1], lt=b[2], o=b[3], tr=bool(b[3])); e['wt'] = b[6] if len(b) > 6 else data_titolo(e)
+        b = max(e['cand'], key=val); e.update(t=b[1], lt=b[2], o=b[3], tr=bool(b[3])); e['wt'] = b[6] if len(b) > 6 else e['wt'] if e.get('wt') and e.get('wtt') == e['t'] else data_titolo(e); e['wtt'] = e['t']
     e['s'] = gravita(e); verifica(e)
     if not nuovo:
         if e['v'] != prima_v: nota(e, {'piu testate': f"Ora riportata da {e['nf']} testate.", 'ampiamente riportato': f"Ampiamente riportata: {e['nf']} testate.", 'da verificare': f"Riportata da {e['nf']} testate, ma con formule di cautela.", 'non confermato': 'Ancora una sola testata.', 'previsione': 'È una previsione.'}[e['v']])
@@ -652,7 +654,7 @@ def main():
     for e in ev:   # il luogo deve corrispondere al titolo mostrato, non a quello di un'altra testata unita all'evento
         if not e.get('naz'): continue
         p = posizione(e.get('o') or e['t'])
-        if p and p[4] == 'paese' and e['nf'] >= 3 and e['iso'] in {NOMI[m.group(1)] for m in RN.finditer(e.get('o') or e['t'])}: continue
+        if p and p[4] == 'paese' and e['nf'] >= 3 and e['iso'] in {NOMI[m.group(1)] for m in RN.finditer(COPPIA.sub('Israeli', e.get('o') or e['t']))}: continue
         if p and (p[0] != e['iso'] or (p[4] in ('citta', 'regione') and p[1] != e['l'])): e.update(iso=p[0], p=PAESI[p[0]]['n'], l=p[1], lat=p[2], lon=p[3], pos=p[4])
         e['gc'] = e['pos'] in ('citta', 'zona') and (e['iso'], e['l']) in GRANDI
     for e in uff+ev: e['sub'] = sottotipo(piano(e.get('o') or e['t'])) if e['c'] == 'trasporti' else ''
