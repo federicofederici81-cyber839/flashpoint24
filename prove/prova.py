@@ -50,4 +50,7 @@ assert not next(e for e in d if e['iso']=='CU')['loc'] and all(e['loc'] for e in
 import raccogli as r
 for t in ("Nessun biglietto ai politici, bufera sul concerto di Capodanno","Terremoto nella Lega, Salvini commissaria 18 sezioni"): assert r.categoria(t) is None,t
 assert r.categoria("Bufera di neve su Bologna, strade chiuse")=='meteo' and r.posizione("Uman hospital damaged in Russian attack")[0]=='UA'
+# una grande operazione e' una sola notizia; i fatti precisi e gli attacchi contro Usa e Israele no
+for t in ("U.S. and Israel Launch Airstrikes Against Iran","97 people killed in US-Israeli attacks on Iran","Attacchi Usa-Israele contro l'Iran","Les frappes israélo-américaines en Iran","US and Israel launch new strikes on Iran as Tehran fires back"): assert r.onda(t)=='IR',t
+for t in ("US-Israeli strikes kill 12 in Tabriz, Iran","Khamenei killed in US-Israeli strikes on Iran","Iran attacks US and Israel","Iran attacks US and Israeli bases in Qatar","Iran fires missiles at Israel in retaliation to US-Israeli strikes","Explosions in Erbil after US-Israeli strikes on Iran","Russia strikes Ukraine, US and Israel condemn"): assert r.onda(t)=='',t
 print('TUTTO A POSTO')

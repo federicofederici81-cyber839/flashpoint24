@@ -7,4 +7,4 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: '3.12'}
-      - run: pip install -q feedparser requests && python diagnosi.py https://federicofederici81-cyber839.github.io/flashpoint24
+      - run: pip install -q -r requirements.txt && python diagnosi.py https://federicofederici81-cyber839.github.io/flashpoint24

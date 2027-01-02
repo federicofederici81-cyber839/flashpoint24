@@ -1,5 +1,14 @@
-import raccogli as r, json
-d=r.precedente()
-for e in d['events']:
-    if e.get('uff') or e['c'] not in('conflitto','politica') or e.get('loc'): continue
-    if 'IR' in e.get('kk',[]) or e['iso']=='IR': print('@@'+json.dumps({k:e.get(k) for k in('id','c','iso','l','pos','w','agg','nf','m','t','o','tit','tv','kk','nfv','gv')}|{'src':[[s['n'],s['w'],s.get('t','')] for s in e['src']]},ensure_ascii=False))
+import raccogli as r, json, subprocess, sys, os
+prima=r.precedente()['events']
+def righe(ev,tag):
+    V=[e for e in ev if not e.get('uff') and not e.get('loc') and not e.get('nasc')]; print('@@',tag,'visibili',len(V),'totale',len(ev))
+    for e in sorted(V,key=lambda e:-e['nf']):
+        if e['iso'] in('IR','IL','SA','KW','QA','AE','BH','IQ') or 'IR' in e.get('kk',[]): print('@@',tag,e['id'],e['c'][:4],e['iso'],e['l'],'nf',e['nf'],len(e.get('ns',[])),'m',e['m'],'s',e['s'],e['w'][5:16],(e.get('wt') or '')[5:16],e['agg'][5:16],e.get('ond'),'|',(e.get('tit') or '')[:90],'|',e['t'][:110])
+righe(prima,'PRIMA')
+print(subprocess.run([sys.executable,'raccogli.py',sys.argv[1]],capture_output=True,text=True).stdout[-1500:])
+dopo=json.load(open('sito/eventi.json'))['events']; righe(dopo,'DOPO')
+ids={e['id'] for e in dopo}; p={e['id'] for e in prima}
+for e in prima:
+    if e['id'] not in ids and not e.get('uff') and not e.get('loc'): print('@@ SPARITA',e['id'],e['iso'],e['nf'],e['t'][:120])
+for e in dopo:
+    if e['id'] not in p and not e.get('uff') and not e.get('loc'): print('@@ NUOVA',e['id'],e['iso'],e['nf'],e['t'][:120])
