@@ -25,6 +25,8 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+      - name: Controlla che la pagina funzioni
+        run: python prove/pagina.py
       - run: pip install -q -r requirements.txt
       - name: Modelli di traduzione
         uses: actions/cache@v6
